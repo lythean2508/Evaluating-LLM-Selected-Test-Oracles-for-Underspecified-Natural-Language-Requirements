@@ -1,10 +1,10 @@
 # Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements
 
-[Manuscript source (`paper.tex`)](paper.tex) | [Compiled manuscript PDF (`paper.pdf`)](paper.pdf) | [Current replication release (v1.5.1)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.5.1) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
+[Manuscript source (`paper.tex`)](paper.tex) | [Compiled manuscript PDF (`paper.pdf`)](paper.pdf) | [Current replication release (v1.5.2)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.5.2) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
 
 This repository contains the manuscript and frozen evidence for a diagnostic study of requirement-supported assertion selection. The primary evaluation compares three quantized Qwen2.5 models, deterministic lexical rules, and their intersection on fixed REST API assertion menus on one Windows laptop with the pinned Vulkan build. The archived CPU and threshold pilots remain available as supplemental checks.
 
-GitHub access is currently limited to authorized accounts. Release v1.5.0 added the paired Qwen2.5-14B run. Release v1.5.1 adds the anonymized ratings of 88 FastAPI items by two coauthors, Cohen’s κ, and rescoring under the unanimous labels.
+GitHub access is currently limited to authorized accounts. Release v1.5.2 adds the original annotation rubric, its English translation, and the reported retention ratios under the unanimous labels. The paired Qwen2.5-14B run and the anonymized ratings were introduced in v1.5.0 and v1.5.1, respectively.
 
 Version 1.0.0 preserves the two original pilots as published on 20 November 2026. Version 1.1.1 added the paired Qwen 0.5B/7B Vulkan experiments, held-out TodoApp frozen-rule transfer, and eight-policy label sensitivity analysis. The **v1.2.0 release** (25 November 2026) preserves all frozen experimental archives byte-for-byte while harmonizing CPU vs. Vulkan reporting across Abstract/Results/Conclusion, tabulating all 144 controlled completions (including complete `exact` mutation kills and structural ambiguity breakdowns), adding unvetted compatible-kill and four-part partition tables for RQ4, analyzing cross-step scope leakage on TodoApp `DELETE`, upgrading Figure 1 to vector TikZ, and expanding the bibliography to 48 entries. Version 1.3.0 adds reference-pruned detection, diagnostic baselines, and the revised analysis of support and suite qualification.
 
@@ -21,7 +21,7 @@ Use Python 3.12 or later from the repository root:
 python verify_all.py --output verification-run
 ```
 
-This command verifies 88 SHA-256 digests and reproduces 17 CSVs, including human rating agreement and FastAPI rescoring, as well as the archived pilot scores.
+This command verifies 89 SHA-256 digests and reproduces 17 CSVs, including human rating agreement and FastAPI rescoring, as well as the archived pilot scores.
 
 To replay only the original v1.0.0 archives (`verify_paper_results.py`, `replication-controlled-pilot.zip`, and `replication-restestbench-pilot.zip`):
 
