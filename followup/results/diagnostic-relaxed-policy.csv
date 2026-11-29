@@ -1,0 +1,5 @@
+policy,model,variant,method,supported_selected,supported_available,unsupported_selected,selected,qualified_kills,mutant_opportunities
+r2_vague_admit_http_200,qwen-0.5b,vague,llm,33,51,47,80,2,51
+r2_vague_admit_http_200,qwen-0.5b,vague,llm+gate,18,51,0,18,22,51
+r2_vague_admit_http_200,qwen-7b,vague,llm,37,51,30,67,8,51
+r2_vague_admit_http_200,qwen-7b,vague,llm+gate,20,51,0,20,21,51

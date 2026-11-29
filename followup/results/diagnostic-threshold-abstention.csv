@@ -1,0 +1,4 @@
+variant,probe_group,abstentions,probes
+partial,determined,63,126
+partial,underdetermined,68,126
+exact,determined,128,252

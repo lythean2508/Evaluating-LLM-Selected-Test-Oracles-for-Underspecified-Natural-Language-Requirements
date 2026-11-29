@@ -1,0 +1,7 @@
+model,seed,rules,raw,filtered
+qwen-0.5b,11,denied|http_200|success,denied|http_400|http_401|http_403|http_404|http_422|success,denied|success
+qwen-0.5b,23,denied|http_200|success,http_401|http_404,
+qwen-0.5b,47,denied|http_200|success,denied|http_400|http_403|http_404|http_422|success,denied|success
+qwen-7b,11,denied|http_200|success,denied|http_200|http_422,denied|http_200
+qwen-7b,23,denied|http_200|success,denied|http_200|http_422,denied|http_200
+qwen-7b,47,denied|http_200|success,denied|http_200|http_422,denied|http_200

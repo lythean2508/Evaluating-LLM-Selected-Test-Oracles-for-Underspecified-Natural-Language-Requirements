@@ -34,12 +34,13 @@ def main():
                    check=True, cwd=ROOT)
     published = ROOT / 'followup/results'
     for expected in sorted(published.glob('*.csv')):
-        folder = output if expected.name in ('label-sensitivity.csv', 'support-partition.csv') else output / 'replayed'
+        standalone = expected.name in ('label-sensitivity.csv', 'support-partition.csv')
+        folder = output if standalone or expected.name.startswith('diagnostic-') else output / 'replayed'
         fresh = folder / expected.name
         if expected.read_bytes() != fresh.read_bytes():
             raise ValueError(f'Replayed CSV differs: {expected.name}')
         print(f'MATCH: {expected.name}')
-    print('PASS: archived pilots, paired follow-up, and label-policy sensitivity reproduced.')
+    print('PASS: archived pilots, paired follow-up, sensitivity, and diagnostics reproduced.')
 
 
 if __name__ == '__main__':

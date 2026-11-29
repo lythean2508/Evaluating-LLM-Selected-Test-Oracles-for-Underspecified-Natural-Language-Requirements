@@ -1,18 +1,18 @@
 # Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements
 
-[Read the current paper](paper.pdf) | [Download the full replication package (v1.1.1)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.1.1) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
+[Read the current paper](paper.pdf) | [Download the full replication package (v1.2.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.2.0) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
 
 This repository contains the manuscript and frozen evidence for a diagnostic pilot of requirement-supported assertion selection. Model selection, deterministic text rules, and their intersection are compared. It is not a full end-to-end test generation benchmark.
 
-The current public edition includes the 11-page manuscript and the full replication evidence. Version 1.0.0 preserves the two original pilots as published on 20 November 2026. Version 1.1.1 includes the paired API experiments, eight label policies, and the verification report.
+The current public edition includes the revised manuscript and the replication evidence. Version 1.0.0 preserves the two original pilots. Version 1.1.1 adds the paired API experiments and eight label policies. Version 1.2.0 adds diagnostic comparisons on the archived runs, the revised analysis, and an expanded reference register.
 
 The [paired API follow-up](followup/README.md) adds Qwen2.5-7B-Instruct, a matched 0.5B run, and a frozen-rule evaluation on four held-out TodoApp requirement pairs. The manuscript includes both experiments. The follow-up directory includes the protocol, labels, model completions, and replay command.
 
-The [annotated source guide in Vietnamese](SOURCES.md) maps the study claims to replication evidence and lists the 40 manuscript references. The [comparison with closest work](RELATED-WORK.md) records the search scope and differences in evaluation design.
+The [annotated source guide in Vietnamese](SOURCES.md) lists 48 references and maps the study claims to replication evidence. The [comparison with closest work](RELATED-WORK.md) records the search scope and differences in evaluation design.
 
 ## Recompute the saved results
 
-Use `python verify_all.py --output verification-run` to verify the published file digests and reproduce the archived pilots, the paired follow-up, and the label-policy sensitivity tables. The command uses saved completions and API evidence.
+Use `python verify_all.py --output verification-run` to verify the published file digests and reproduce the archived pilots, the paired follow-up, support-policy sensitivity, and the additional diagnostic tables. The command uses saved completions and API observations.
 
 The [validation record](VALIDATION.md) also documents regeneration of 120 model masks and live re-observation of all 23 FastAPI cases.
 

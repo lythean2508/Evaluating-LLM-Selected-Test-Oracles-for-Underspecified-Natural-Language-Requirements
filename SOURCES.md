@@ -1,6 +1,6 @@
 # Nguồn cho nghiên cứu về lựa chọn test oracle từ yêu cầu chưa rõ ràng
 
-Tài liệu này đối chiếu các nhận định về hai pilot trong *Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements* với gói tái lập, liệt kê đủ 40 tài liệu trong bản thảo và bổ sung các nguồn cho thí nghiệm tiếp theo và việc chọn nơi nộp bài. Thông tin hội nghị được đối chiếu ngày 25/11/2026. [Bản thảo](paper.pdf) · [BibTeX](references.bib) · [Metadata và tác giả](references.json)
+Tài liệu này đối chiếu các nhận định về hai pilot trong *Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements* với gói tái lập, liệt kê đủ 48 tài liệu trong bản thảo và bổ sung các nguồn cho thí nghiệm tiếp theo và việc chọn nơi nộp bài. Thông tin hội nghị được đối chiếu ngày 25/11/2026. [Bản thảo](paper.pdf) · [BibTeX](references.bib) · [Metadata và tác giả](references.json)
 
 ## Bằng chứng cho các nhận định về bản thảo
 
@@ -39,7 +39,7 @@ Lệnh `python verify_paper_results.py score` đã chấm lại thành công d�
 
 Các khoảng 55–70% và 75–85% là ước đoán chưa có nguồn đủ để suy ra xác suất chấp nhận của bản thảo ở bất kỳ track nào. CFP cho biết phạm vi, loại bài và tiêu chí phản biện. Ưu tiên IEEE RE ở đây dựa trên độ khớp chủ đề. [Tiêu chí Research Papers của IEEE RE 2027](https://conf.researchr.org/track/RE-2027/RE-2027-papers)
 
-## Danh mục 40 nguồn trong bản thảo
+## Danh mục 48 nguồn trong bản thảo
 
 Các mục theo thứ tự trong tệp metadata đi kèm. Mục 15 dẫn đúng phiên bản mang tiêu đề mà bản thảo trích và kèm đường dẫn đến phiên bản mới. Bộ SLR-on-RBTG ở mục 33 cung cấp 267 nghiên cứu gốc để mở rộng tìm kiếm. [BibTeX](references.bib) · [Metadata](references.json)
 
@@ -100,6 +100,14 @@ Các mục theo thứ tự trong tệp metadata đi kèm. Mục 15 dẫn đúng 
 38. **LLM-Based Test Oracles: Source-of-Authority Taxonomy—A Systematic Literature Review** (2026). Phân loại 83 nghiên cứu về nguồn căn cứ của test oracle dùng LLM. [Nguồn](https://arxiv.org/abs/2607.05031) · [DOI](https://doi.org/10.1109/ACCESS.2026.3729738)
 39. **TOGLL: Correct and Strong Test Oracle Generation with LLMs** (2025). Đối chiếu theo ngữ cảnh unit test Java, độ chính xác, báo sai và khả năng phát hiện lỗi. [Nguồn](https://arxiv.org/abs/2405.03786)
 40. **TOGBench: A Developer-Written Multi-Variant Dataset and Benchmark Suite for Test Oracle Generation** (2026). Benchmark đánh giá oracle được sinh trong các unit test do lập trình viên viết. [Nguồn](https://2026.aiwareconf.org/details/aiware-2026-benchmark---dataset-track/6/TOGBench-A-Developer-Written-Multi-variant-Dataset-and-Benchmark-Suite-for-Test-Orac) · [DOI](https://doi.org/10.1145/3805760.3814927)
+41. **Ambiguity in Requirements Specification** (2004). Phân loại sự mơ hồ trong đặc tả yêu cầu. [Nguồn](https://doi.org/10.1007/978-1-4615-0465-8_2)
+42. **Automated handling of anaphoric ambiguity in requirements** (2022). Phân tích và xử lý nhiều cách đọc khi tham chiếu trong yêu cầu mơ hồ. [Nguồn](https://doi.org/10.1145/3510003.3510157)
+43. **On the Foundations of Noise-free Selective Classification** (2010). Nền tảng của phân loại với quyền bỏ qua và đánh đổi giữa rủi ro và độ bao phủ. [Nguồn](https://www.jmlr.org/papers/v11/el-yaniv10a.html)
+44. **Know Your Limits: A Survey of Abstention in Large Language Models** (2025). Tổng quan phương pháp và cách đánh giá hành vi bỏ qua của LLM. [Nguồn](https://doi.org/10.1162/tacl_a_00754)
+45. **ClarifyGPT: A Framework for Enhancing LLM-Based Code Generation via Requirements Clarification** (2024). Làm rõ yêu cầu bằng câu hỏi trong quy trình sinh mã. [Nguồn](https://doi.org/10.1145/3660810)
+46. **Breaking the Silence: the Threats of Using LLMs in Software Engineering** (2024). Các giới hạn phương pháp luận và khả năng tái lập khi dùng LLM trong kỹ nghệ phần mềm. [Nguồn](https://doi.org/10.1145/3639476.3639764)
+47. **Mutation-Guided LLM-based Test Generation at Meta** (2025). Sinh test từ mutant để kiểm tra các thuộc tính trong bối cảnh công nghiệp. [Nguồn](https://doi.org/10.1145/3696630.3728544)
+48. **Understanding LLM-Driven Test Oracle Generation** (2025). So sánh ảnh hưởng của ngữ cảnh và prompt đến việc sinh test oracle bằng LLM. [Nguồn](https://doi.org/10.1109/AIware69974.2025.00011)
 
 ## Nguồn đối chiếu bổ sung về test oracle
 

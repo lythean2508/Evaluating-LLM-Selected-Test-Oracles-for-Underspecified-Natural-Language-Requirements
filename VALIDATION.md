@@ -14,3 +14,7 @@ Lượt kiểm tra bắt đầu từ bản clone mới của commit `238468ff2cc
 Lệnh `python verify_all.py --output verification-run` kiểm tra mã băm và tái tạo các bảng từ dữ liệu đã lưu. Để sinh lại mask, xem [lệnh và cấu hình](followup/README.md#regenerate-model-completions). Để thu lại 23 quan sát FastAPI, dùng [hướng dẫn chuẩn bị Docker và chạy observe](api/README.md).
 
 Các phép kiểm tra này xác nhận khả năng tái lập trong môi trường đã ghi. TodoApp chỉ có dữ liệu chọn assertion và nhãn status. Bằng chứng về phát hiện mutant thuộc FastAPI. Phân tích độ nhạy dùng ba cách diễn giải thay thế. Độ đồng thuận giữa người chấm vẫn cần đo độc lập.
+
+## Phân tích từ dữ liệu lưu ngày 29 tháng 11 năm 2026
+
+Bản sửa theo phản biện bổ sung phép đối chứng cắt theo nhãn tham chiếu, phân rã lượt phát hiện trong suite thiếu căn cứ, một chính sách nhãn nới lỏng và các phép đối chứng thăm dò. Các bảng mới được sinh từ những lần chạy đã lưu. Lệnh `verify_all.py` so sánh từng CSV mới với kết quả tái tạo. Không phát sinh lần gọi mô hình, lượt chạy mutant hay nhãn người chấm mới trong bản sửa này.

@@ -19,4 +19,6 @@ Các công trình ngoài bài này mô tả phạm vi và cách đo có liên qu
 
 Lượt tìm mở rộng ngày 25/11/2026 dùng tra cứu học thuật trên web, arXiv, chương trình hội nghị và trang dự án của tác giả. Các nhóm truy vấn kết hợp `natural-language requirements` với `test oracle`, `assertion selection`, `underspecified`, `requirement support`, `specification-oracle gap`, `sufficiency gating`, `retention` và `mutation testing`. Tên và DOI của các công trình gần nhất được tra riêng để đối chiếu bản tác giả và thông tin công bố. Ưu tiên công trình có chung đầu vào yêu cầu, cách quyết định tính đúng của oracle, hoặc thiết kế đo phát hiện lỗi.
 
-[Danh mục 40 tài liệu trong bài](SOURCES.md) là tập nguồn đã đối chiếu cho bản thảo này. Hai điểm xuất phát để tiếp tục sàng lọc là bộ [267 nghiên cứu Requirements-Based Test Generation](https://github.com/aimeenorwind/SLR-on-RBTG) và [gói tái lập của tổng quan nguồn căn cứ oracle](https://zenodo.org/records/21194941).
+[Danh mục 48 tài liệu trong bài](SOURCES.md) là tập nguồn đã đối chiếu cho bản thảo này. Hai điểm xuất phát để tiếp tục sàng lọc là bộ [267 nghiên cứu Requirements-Based Test Generation](https://github.com/aimeenorwind/SLR-on-RBTG) và [gói tái lập của tổng quan nguồn căn cứ oracle](https://zenodo.org/records/21194941).
+
+Ngày 29/11/2026, bản sửa bổ sung tám nguồn về mơ hồ, phân loại có quyền bỏ qua, làm rõ yêu cầu, độ tin cậy thực nghiệm, và kiểm thử theo mutant. Các nguồn này có metadata và DOI hoặc trang tạp chí trong [danh mục nguồn](SOURCES.md).
