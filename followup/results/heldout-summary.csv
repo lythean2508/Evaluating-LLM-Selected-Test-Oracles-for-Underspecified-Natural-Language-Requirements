@@ -11,3 +11,9 @@ qwen-7b,precise,rules,4,8,8,7,1,0,,,,
 qwen-7b,vague,llm,12,33,12,3,30,0,,,,
 qwen-7b,vague,llm+gate,12,0,12,0,0,12,3,3,0,9
 qwen-7b,vague,rules,4,0,4,0,0,4,,,,
+qwen-14b,precise,llm,12,24,24,24,0,0,,,,
+qwen-14b,precise,llm+gate,12,21,24,21,0,0,24,3,0,0
+qwen-14b,precise,rules,4,8,8,7,1,0,,,,
+qwen-14b,vague,llm,12,31,12,9,22,0,,,,
+qwen-14b,vague,llm+gate,12,0,12,0,0,12,9,9,0,3
+qwen-14b,vague,rules,4,0,4,0,0,4,,,,

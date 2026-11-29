@@ -14,7 +14,7 @@ DATASETS = {
     'api': ('id', 'variant', 'seed'),
     'heldout': ('id', 'variant', 'seed'),
 }
-MODELS = ('qwen-0.5b', 'qwen-7b')
+MODELS = ('qwen-0.5b', 'qwen-7b', 'qwen-14b')
 
 
 def matched_runs(directory, keys):
@@ -48,9 +48,9 @@ def write_summary(path, rows):
         writer.writerows(rows)
 
 
-def vague_filtered_rows(output):
+def vague_filtered_rows(output, models):
     metrics = ('supported_selected', 'supported_available', 'killed_if_qualified', 'mutants')
-    for model in MODELS:
+    for model in models:
         grouped = defaultdict(list)
         for row in read_rows(output / model / 'api/comparison.csv'):
             if row['variant'] == 'vague' and row['method'] == 'llm+gate':
@@ -60,19 +60,20 @@ def vague_filtered_rows(output):
                    **{name: sum(int(row[name]) for row in rows) for name in metrics}}
 
 
-def replay(results, output):
+def replay(results, output, models=MODELS):
     verify_frozen()
     dataset, scenarios, spec = evaluation_inputs()
     baseline = ROOT / 'api/restest-extension/results'
     for dataset_name, keys in DATASETS.items():
-        runs = [matched_runs(results / model / dataset_name, keys) for model in MODELS]
-        for model, records in zip(MODELS, runs):
+        runs = [matched_runs(results / model / dataset_name, keys) for model in models]
+        for model, records in zip(models, runs):
             if any(row['response'].get('model') != model for row in records.values()):
                 raise ValueError(f'Model alias does not match output directory for {model}/{dataset_name}')
-        if runs[0].keys() != runs[1].keys():
-            raise ValueError(f'Models cover different tasks in {dataset_name}')
-        if any(runs[0][key]['settings'] != runs[1][key]['settings'] for key in runs[0]):
-            raise ValueError(f'Models use different settings in {dataset_name}')
+        for records in runs[1:]:
+            if runs[0].keys() != records.keys():
+                raise ValueError(f'Models cover different tasks in {dataset_name}')
+            if any(runs[0][key]['settings'] != records[key]['settings'] for key in runs[0]):
+                raise ValueError(f'Models use different settings in {dataset_name}')
         if dataset_name != 'api':
             continue
         for records in runs:
@@ -85,9 +86,9 @@ def replay(results, output):
             raise ValueError(f'Original pilot settings changed in {dataset_name}')
         agreement = sum(archived[key]['response']['content'].strip() ==
                         runs[0][key]['response']['content'].strip() for key in archived)
-        print(f'{dataset_name}: regenerated 0.5B agrees with {agreement}/{len(archived)} archived outputs')
+        print(f'{dataset_name}: {models[0]} agrees with {agreement}/{len(archived)} archived CPU 0.5B outputs')
 
-    for model in MODELS:
+    for model in models:
         for dataset_name in DATASETS:
             directory = output / model / dataset_name
             directory.mkdir(parents=True, exist_ok=True)
@@ -98,20 +99,24 @@ def replay(results, output):
         score_heldout(directory / 'heldout', dataset, scenarios, spec)
 
     for dataset_name in DATASETS:
-        combined = [{'model': model, **row} for model in MODELS
+        combined = [{'model': model, **row} for model in models
                     for row in read_rows(output / model / dataset_name / 'summary.csv')]
         write_summary(output / f'{dataset_name}-summary.csv', combined)
-    write_summary(output / 'api-vague-filtered-by-requirement.csv', list(vague_filtered_rows(output)))
+    write_summary(output / 'api-vague-filtered-by-requirement.csv', list(vague_filtered_rows(output, models)))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--results', type=Path, default=Path(__file__).resolve().parent / 'results')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--models', nargs='+', choices=MODELS,
+                        help='Replay an explicit subset, for example an older two-model archive.')
     args = parser.parse_args()
     if args.results.resolve() == args.output.resolve():
         parser.error('--output must differ from --results')
-    replay(args.results, args.output)
+    if args.models and len(set(args.models)) != len(args.models):
+        parser.error('--models must list distinct model aliases')
+    replay(args.results, args.output, args.models or MODELS)
 
 
 if __name__ == '__main__':

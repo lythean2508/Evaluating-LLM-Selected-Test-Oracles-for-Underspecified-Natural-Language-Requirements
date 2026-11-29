@@ -186,20 +186,21 @@ def matched_filtered_results(replayed):
                           'detected_at_least_once': rule_detections, 'detected_every_seed': '',
                           'evaluations_per_mutant': 1})
         requirements = tuple(sorted(totals))
-        differences = {req: per_model[MODELS[1]][req] - per_model[MODELS[0]][req] for req in requirements}
-        values = sorted(100 * sum(differences[r] for r in sample) / (len(SEEDS) * sum(totals[r] for r in sample))
-                        for sample in product(requirements, repeat=len(requirements)))
+        for smaller, larger in combinations(MODELS, 2):
+            differences = {req: per_model[larger][req] - per_model[smaller][req] for req in requirements}
+            values = sorted(100 * sum(differences[r] for r in sample) / (len(SEEDS) * sum(totals[r] for r in sample))
+                            for sample in product(requirements, repeat=len(requirements)))
 
-        def percentile(fraction):
-            position = fraction * (len(values) - 1)
-            lower = int(position)
-            return values[lower] + (position - lower) * (values[lower + 1] - values[lower])
+            def percentile(fraction):
+                position = fraction * (len(values) - 1)
+                lower = int(position)
+                return values[lower] + (position - lower) * (values[lower + 1] - values[lower])
 
-        intervals.append({'variant': variant, 'requirement_clusters': len(requirements),
-                          'resamples': len(values), 'comparison': 'qwen-7b_minus_qwen-0.5b',
-                          'difference_pp': f'{100 * sum(differences.values()) / (len(SEEDS) * sum(totals.values())):.6f}',
-                          'percentile_2_5_pp': f'{percentile(0.025):.6f}',
-                          'percentile_97_5_pp': f'{percentile(0.975):.6f}'})
+            intervals.append({'variant': variant, 'requirement_clusters': len(requirements),
+                              'resamples': len(values), 'comparison': f'{larger}_minus_{smaller}',
+                              'difference_pp': f'{100 * sum(differences.values()) / (len(SEEDS) * sum(totals.values())):.6f}',
+                              'percentile_2_5_pp': f'{percentile(0.025):.6f}',
+                              'percentile_97_5_pp': f'{percentile(0.975):.6f}'})
     return summaries, intervals
 
 

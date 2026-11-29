@@ -1,3 +1,7 @@
 variant,requirement_clusters,resamples,comparison,difference_pp,percentile_2_5_pp,percentile_97_5_pp
 precise,6,46656,qwen-7b_minus_qwen-0.5b,1.960784,-29.411765,24.074074
+precise,6,46656,qwen-14b_minus_qwen-0.5b,23.529412,3.921569,44.444444
+precise,6,46656,qwen-14b_minus_qwen-7b,21.568627,3.921569,42.592593
 vague,6,46656,qwen-7b_minus_qwen-0.5b,-1.960784,-25.490196,21.568627
+vague,6,46656,qwen-14b_minus_qwen-0.5b,3.921569,-33.333333,27.777778
+vague,6,46656,qwen-14b_minus_qwen-7b,5.882353,-31.111111,29.629630

@@ -33,3 +33,7 @@ Bản v1.3.1 bổ sung bảng bỏ từng yêu cầu FastAPI mơ hồ. Mỗi lư
 Bản thảo giới hạn phạm vi ở lựa chọn assertion từ thực đơn cố định với hai cỡ Qwen2.5. Kết quả chính dùng Vulkan. Hai pilot CPU được lưu ở phụ lục bản công khai. Bốn CSV bổ sung đếm 17 mutant riêng biệt, liệt kê kích thước thực đơn và trình bày hai phép tái tính từ dữ liệu lưu: bootstrap ghép cặp theo cụm yêu cầu và loại dần ứng viên thiếu căn cứ sau khi mô hình đã chọn. Bản này có 52 tài liệu tham khảo; con số 48 phía trên ghi lại lần kiểm tra bản v1.2.0.
 
 Phân tích dùng các lượt chạy và nhãn đã lưu. Khả năng tổng quát hóa quy tắc sang TodoApp mới được đánh giá trên assertion mã trạng thái. Độ đồng thuận giữa người gán nhãn độc lập chưa được đo.
+
+## Kiểm tra bản v1.5.0
+
+Chạy Qwen2.5-14B-Instruct Q4_K_M trên máy Windows với llama.cpp b5046, sau khi đối chiếu SHA-256 của ba shard. Kiểm tra đủ 36 lượt FastAPI và 24 lượt TodoApp, cùng bộ prompt, seed, grammar và quy tắc đã đóng băng. Toàn bộ 15 CSV được tái tính với ba mô hình. Bản thảo có 53 nguồn. Cấu hình và mức chuyển lớp lên Vulkan nằm trong [bản ghi môi trường](followup/environment.json).

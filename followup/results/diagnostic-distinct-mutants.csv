@@ -1,7 +1,9 @@
 variant,selector,distinct_mutants,detected_at_least_once,detected_every_seed,evaluations_per_mutant
 precise,qwen-0.5b,17,16,7,3
 precise,qwen-7b,17,14,11,3
+precise,qwen-14b,17,16,16,3
 precise,rules,17,17,,1
 vague,qwen-0.5b,17,8,6,3
 vague,qwen-7b,17,10,5,3
+vague,qwen-14b,17,8,8,3
 vague,rules,17,10,,1

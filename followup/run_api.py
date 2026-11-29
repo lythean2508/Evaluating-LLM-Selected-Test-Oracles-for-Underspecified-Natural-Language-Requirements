@@ -1,7 +1,7 @@
 """Run both API cohorts against one local llama.cpp server."""
 
 import argparse
-from contextlib import suppress
+from contextlib import contextmanager, suppress
 import json
 from pathlib import Path
 import subprocess
@@ -9,6 +9,7 @@ from time import monotonic, sleep
 from urllib.request import ProxyHandler, build_opener
 
 from heldout import collect, evaluation_inputs, verify_frozen
+import pilot
 
 
 def wait_for_server(server, url):
@@ -23,6 +24,28 @@ def wait_for_server(server, url):
     raise RuntimeError('llama.cpp did not become ready. See server.log in the output directory.')
 
 
+@contextmanager
+def collection_timeout(seconds):
+    """Adjust the local HTTP deadline while leaving the frozen collector unchanged."""
+    original_builder = pilot.build_opener
+
+    def build_client(*handlers):
+        client = original_builder(*handlers)
+        original_open = client.open
+
+        def open_with_deadline(request, *, timeout):
+            return original_open(request, timeout=seconds)
+
+        client.open = open_with_deadline
+        return client
+
+    pilot.build_opener = build_client
+    try:
+        yield
+    finally:
+        pilot.build_opener = original_builder
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--server', type=Path, required=True)
@@ -32,7 +55,11 @@ def main():
     parser.add_argument('--port', type=int, default=18862)
     parser.add_argument('--threads', type=int, default=4)
     parser.add_argument('--gpu-layers', type=int, default=0)
+    parser.add_argument('--request-timeout', type=float, default=100,
+                        help='Local HTTP read timeout per completion in seconds')
     args = parser.parse_args()
+    if args.request_timeout <= 0:
+        parser.error('--request-timeout must be positive')
     verify_frozen()
     dataset, scenarios, spec = evaluation_inputs()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -46,12 +73,13 @@ def main():
                                   creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
         try:
             wait_for_server(server, url)
-            heldout = args.output / 'heldout'
-            heldout.mkdir(exist_ok=True)
-            collect(heldout, url, dataset=dataset, scenarios=scenarios, spec=spec, cache_prompt=True)
-            pilot = args.output / 'api'
-            pilot.mkdir(exist_ok=True)
-            collect(pilot, url, cache_prompt=True)
+            with collection_timeout(args.request_timeout):
+                heldout = args.output / 'heldout'
+                heldout.mkdir(exist_ok=True)
+                collect(heldout, url, dataset=dataset, scenarios=scenarios, spec=spec, cache_prompt=True)
+                fastapi = args.output / 'api'
+                fastapi.mkdir(exist_ok=True)
+                collect(fastapi, url, cache_prompt=True)
         finally:
             if server.poll() is None:
                 server.terminate()

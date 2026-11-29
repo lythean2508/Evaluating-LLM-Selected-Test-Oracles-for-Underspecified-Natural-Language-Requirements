@@ -554,5 +554,16 @@
     "doi": "10.48550/arXiv.2412.15115",
     "kind": "Preprint",
     "role": "Báo cáo kỹ thuật của họ mô hình Qwen2.5."
+  },
+  {
+    "key": "qwen14b2024",
+    "authors": "Qwen Team",
+    "year": "2024",
+    "title": "Qwen2.5-14B-Instruct-GGUF",
+    "venue": "Hugging Face",
+    "url": "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-GGUF",
+    "doi": null,
+    "kind": "Official model card",
+    "role": "Nguồn chính thức cho mô hình 14B được dùng trong thực nghiệm."
   }
 ]

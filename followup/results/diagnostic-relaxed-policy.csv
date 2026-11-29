@@ -3,3 +3,5 @@ r2_vague_admit_http_200,qwen-0.5b,vague,llm,33,51,47,80,2,51
 r2_vague_admit_http_200,qwen-0.5b,vague,llm+gate,18,51,0,18,22,51
 r2_vague_admit_http_200,qwen-7b,vague,llm,37,51,30,67,8,51
 r2_vague_admit_http_200,qwen-7b,vague,llm+gate,20,51,0,20,21,51
+r2_vague_admit_http_200,qwen-14b,vague,llm,42,51,30,72,9,51
+r2_vague_admit_http_200,qwen-14b,vague,llm+gate,24,51,0,24,24,51

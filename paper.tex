@@ -35,7 +35,7 @@
 
 \begin{document}
 \begin{abstract}
-Underspecified requirements can leave some test assertions undecided. We compare two quantized Qwen2.5 models, lexical rules, and their intersection on fixed assertion menus for six FastAPI requirement pairs and four held-out TodoApp pairs. In one pass, rules alone detect 10 of 17 FastAPI mutants for vague requirements using assertions supported by the original labels and passing on the reference service. Intersecting the selectors removes some supported assertions that the rules miss. The size and direction of model differences vary across requirements and depend on how support is defined. On held-out TodoApp, the rules select nothing on vague text and can attach an explicitly stated status code to the wrong request on precise text. The study identifies where assertion selection loses supported checks and shows why agreement alone is insufficient evidence of requirement support.
+Underspecified requirements can leave some test assertions undecided. We compare three quantized Qwen2.5 models (0.5B, 7B, and 14B), lexical rules, and their intersection on fixed assertion menus for six FastAPI requirement pairs and four held-out TodoApp pairs. In one pass, rules alone detect 10 of 17 FastAPI mutants for vague requirements using assertions supported by the original labels and passing on the reference service. Intersecting the selectors removes some supported assertions that the rules miss. The size and direction of model differences vary across requirements and depend on how support is defined. On held-out TodoApp, the rules select nothing on vague text and can attach an explicitly stated status code to the wrong request on precise text. The study identifies where assertion selection loses supported checks and shows why agreement alone is insufficient evidence of requirement support.
 \end{abstract}
 \keywords{Requirements-Based Testing, Large Language Models, Test Oracles, Natural-Language Requirements, Abstention, Mutation Testing, REST APIs}
 \maketitle
@@ -50,11 +50,11 @@ These distinctions matter when evaluating LLM-generated test suites. A suite may
 
 We examine this trade-off in a diagnostic study with a deliberately controlled design. Inputs, API request sequences, and candidate assertion menus are fixed while requirement detail varies. A local instruction-tuned model selects assertions, a deterministic lexical rule selector independently inspects the visible requirement, and their intersection forms the filtered suite. The empirical scope isolates the oracle-selection stage of requirements-based testing.
 
-\textbf{RQ1} asks which unsupported and supported assertions the two Qwen2.5 sizes select or lose on precise and vague FastAPI requirements. \textbf{RQ2} asks how those choices affect qualified mutant detection and how results vary across requirements and support policies. \textbf{RQ3} asks how frozen rules transfer to status assertions on held-out TodoApp requirements.
+\textbf{RQ1} asks which unsupported and supported assertions the three Qwen2.5 sizes select or lose on precise and vague FastAPI requirements. \textbf{RQ2} asks how those choices affect qualified mutant detection and how results vary across requirements and support policies. \textbf{RQ3} asks how frozen rules transfer to status assertions on held-out TodoApp requirements.
 
-The primary evidence comes from the matched Vulkan runs on six FastAPI pairs with 17 RESTestBench mutants and four held-out TodoApp pairs \cite{kogler2026bench,restestrepo}. The archived CPU FastAPI run and the controlled threshold experiment serve as supplemental checks.
+The primary evidence comes from runs with matched prompts and decoding settings on six FastAPI pairs with 17 RESTestBench mutants and four held-out TodoApp pairs \cite{kogler2026bench,restestrepo}. The archived CPU FastAPI run and the controlled threshold experiment serve as supplemental checks.
 
-The study contributes (1) a paired evaluation of assertion selection using the same candidate menus and observations across selectors, (2) a decomposition of supported omissions and compatible mutant detections, including a diagnostic baseline that prunes unsupported assertions, and (3) a matched comparison of two Qwen sizes with frozen-rule transfer and explicitly varied support labels. The contribution is the empirical localization of disagreements and loss, including cases where selector agreement retains an unsupported assertion.
+The study contributes (1) a paired evaluation of assertion selection using the same candidate menus and observations across selectors, (2) a decomposition of supported omissions and compatible mutant detections, including a diagnostic baseline that prunes unsupported assertions, and (3) a matched comparison of three Qwen2.5 sizes with frozen-rule transfer and explicitly varied support labels. The contribution is the empirical localization of disagreements and loss, including cases where selector agreement retains an unsupported assertion.
 
 \section{Background and Problem Formulation}
 \subsection{Expected Behavior, Ambiguity, and Abstention}
@@ -131,7 +131,7 @@ Indeed, if $F(r)=\emptyset$, $\mathcal{K}(F,r)=\emptyset$; if $F(r)\neq\emptyset
 \end{figure}
 
 \subsection{Model Inputs and Constrained Decoding}
-Both configurations use locally served Qwen2.5-Instruct models in \texttt{Q4\_K\_M} GGUF format \cite{qwen2024,qwenreport2024,qwen7b2024} via \texttt{llama.cpp} release \texttt{b5046} \cite{llamacpp}, with temperature $0.3$, top-$k$ $40$, top-$p$ $0.95$, and seeds $11$, $23$, and $47$.
+The three configurations use locally served Qwen2.5-Instruct models in \texttt{Q4\_K\_M} GGUF format \cite{qwen2024,qwenreport2024,qwen7b2024,qwen14b2024} via \texttt{llama.cpp} release \texttt{b5046} \cite{llamacpp}, with temperature $0.3$, top-$k$ $40$, top-$p$ $0.95$, and seeds $11$, $23$, and $47$.
 
 Each API prompt supplies the visible requirement variant, fixed action fixture, numbered assertion menu, and compact OpenAPI operation contract \cite{openapi}, instructing the model to emit comma-separated \texttt{Y}/\texttt{N} decisions without inferring scenario-specific errors from generic schema responses. Returning \texttt{N} operationalizes assertion-level abstention.
 
@@ -170,7 +170,7 @@ Execution records comprise six original-service observations and 17 mutant obser
 The FastAPI menus contain six to eight authored candidates per scenario. The action fixture identifies the request and observation fields to check. The candidates include exact status codes, general success or rejection, and scenario-specific response-field, message, or token checks defined in \nolinkurl{api/restest-extension/design.py}. Some candidates distinguish plausible alternative outcomes. We reuse the same ordered menu for both requirement variants and both model sizes and change the support set with the visible text. For example, R4 offers seven candidates, of which three are supported by the precise variant and one by the vague variant. This design measures selection from a fixed menu. We assess the role of unsupported options with a replay that removes some after selection.
 
 \subsection{Evidence Files and Verification}
-Archived pilots store prompts, raw completions (\texttt{runs.jsonl}), API outcomes, gold labels, per-case scores (\texttt{comparison.csv}), and summaries (\texttt{summary.csv}), verified via SHA-256 digests (\texttt{audit.json}, \texttt{SHA256SUMS.txt}). Running \texttt{verify\_all.py} verifies all published digests and recomputes both original pilots, the matched 0.5B/7B follow-up, held-out TodoApp tables, support partitions, and eight-policy sensitivity sweeps.
+Archived pilots store prompts, raw completions (\texttt{runs.jsonl}), API outcomes, gold labels, per-case scores (\texttt{comparison.csv}), and summaries (\texttt{summary.csv}), verified via SHA-256 digests (\texttt{audit.json}, \texttt{SHA256SUMS.txt}). Running \texttt{verify\_all.py} verifies all published digests and recomputes both original pilots, the paired three-model study, held-out TodoApp tables, support partitions, and eight-policy sensitivity sweeps.
 
 \subsection{Measures and Counting Units}
 \label{sec:measures}
@@ -180,7 +180,7 @@ For selector $S$, supported coverage is $|S\cap G_r|/|G_r|$ and the unsupported 
 \label{sec:followup}
 
 \subsection{Paired Design}
-The primary comparison uses Qwen2.5-0.5B-Instruct and Qwen2.5-7B-Instruct (\texttt{Q4\_K\_M}) \cite{qwen2024,qwen7b2024} under \texttt{llama.cpp} \texttt{b5046} using a matched Windows Vulkan backend, a 2048-token context, prompt-prefix caching (enabled after CPU-only 7B inference exceeded request timeouts), and identical prompts, grammars, sampling hyperparameters, and seeds $(11,23,47)$. Each model produced 36 FastAPI completions scored against the 23 archived HTTP observations.
+We evaluated Qwen2.5-Instruct at 0.5B, 7B, and 14B in \texttt{Q4\_K\_M} \cite{qwen2024,qwen7b2024,qwen14b2024} using \texttt{llama.cpp} \texttt{b5046} on the same Windows laptop. Each run uses a 2048-token context, prompt-prefix caching, and identical prompts, grammars, sampling hyperparameters, and seeds $(11,23,47)$. The 14B run offloads 28 of 49 layers to Vulkan and leaves the other layers on the CPU. The two smaller models use full layer offload. Each model produced 36 FastAPI completions scored against the 23 archived HTTP observations.
 
 Before screening held-out candidates, we froze \texttt{design.py} and \texttt{pilot.py} by SHA-256 in Git and screened all 14 TodoApp (.NET/C\#) requirements from the same RESTestBench commit in ascending ID order. Selecting the first non-auth requirement per distinct HTTP method and route yielded four pairs: rejected creation (ID~2, \texttt{POST /todos}) and successful retrieval (ID~3, \texttt{GET}), deletion (ID~6, \texttt{DELETE}), and update (ID~9, \texttt{PUT}). Requirement texts, fixtures, an eight-item status menu from the frozen rule vocabulary, and one rationale-backed support set were committed prior to running 24 completions per model. TodoApp evaluates status-oracle support and retention; response-body fields and database persistence lie outside its status-only menu.
 
@@ -210,12 +210,12 @@ Expected detail matches & Pass & Fail\\
 
 \section{Discussion}
 \subsection{Selective Risk, Paraphrase Bottlenecks, and Scale}
-The controlled grammar separates wrong labels from missing selections by construction. On vague FastAPI, the matched runs separate cases where a model omits supported options from cases where its supported choices are vetoed by the rules. Plausible paraphrases can therefore lose support at either selection stage. On vague TodoApp, every empty intersection follows from an empty rule set even though both models select some supported candidates.
+The controlled grammar separates wrong labels from missing selections by construction. On vague FastAPI, the matched runs separate cases where a model omits supported options from cases where its supported choices are vetoed by the rules. Plausible paraphrases can therefore lose support at either selection stage. On vague TodoApp, every empty intersection follows from an empty rule set and constrains all three model sizes.
 
-In matched Vulkan runs on vague FastAPI requirements, 7B yields $23/51$ original-compatible detections. Of these, $18$ come from suites containing an unsupported check. Supported checks in those suites also detect $11$ of the $18$ opportunities, while $7$ require an unsupported check. The rules veto $13$ supported model choices at 0.5B and $16$ at 7B. The two models reach the same $29/51$ reference-pruned limit, with opposite per-requirement changes under the lexical filter. The three-seed results describe this sample and do not establish a scaling trend.
+The rules veto 13, 16, and 18 supported model selections across the vague FastAPI runs at 0.5B, 7B, and 14B, respectively. The ceiling applies whenever the rule suite qualifies and limits gains from scaling alone. The per-requirement scores show which selections translate into detections on the shared mutants. These results characterize the six selected requirements and the original support policy.
 
 \subsection{When the Rule-Only Baseline Succeeds and Fails}
-Rules alone attain $17/17$ precise and $10/17$ vague qualified FastAPI detections on the sample used to write them. The rules comparison checks the conditional ceiling in Equation~\ref{eq:bound}. The empirical question is which supported choices the rules exclude and whether the same rules handle requests they were never designed for. The precise TodoApp deletion rule suite contains \texttt{http\_200}, \texttt{success}, and \texttt{denied}. The last check incorrectly targets DELETE; the specified 404 belongs to the follow-up GET. After intersection, 0.5B retains \texttt{success} with \texttt{denied} in two seeds and has one empty suite. The 7B suites retain \texttt{http\_200} with \texttt{denied} in all three seeds.
+Rules alone attain $17/17$ precise and $10/17$ vague qualified FastAPI detections on the sample used to write them. The rules comparison checks the conditional ceiling in Equation~\ref{eq:bound}. The empirical question is which supported choices the rules exclude and whether the same rules handle requests they were never designed for. The precise TodoApp deletion rule suite contains \texttt{http\_200}, \texttt{success}, and \texttt{denied}. The last check incorrectly targets DELETE; the specified 404 belongs to the follow-up GET. After intersection, 0.5B retains \texttt{success} with \texttt{denied} in two seeds and has one empty suite. The 7B suites retain \texttt{http\_200} with \texttt{denied} in all three seeds. The 14B intersection retains \texttt{denied} in 0/3 seeds.
 
 \subsection{From Passive Filtering to Clarification Workflows}
 Our harness fixes setup actions, fixtures, and candidate menus, isolating oracle selection from end-to-end scenario synthesis \cite{ferreira2025,kogler2025restifai,shi2026}. Rather than silently returning an empty filtered suite or vetoing paraphrased field checks, a practical pipeline can combine step-scoped semantic entailment checks with ambiguity-triggered clarification---requesting stakeholder confirmation for undecided status codes, response fields, or boundary rules, as demonstrated for code generation in ClarifyGPT \cite{mu2024clarify} and request-level gating in RSGA \cite{madani2026}.
@@ -229,21 +229,21 @@ The eight-policy replay and one relaxed-policy check describe sensitivity to sup
 Operationalizing requirement support via $G_r$ encodes policy assumptions (e.g., mapping general denial to 4xx). Our eight-policy sensitivity sweep exposes this dependence directly, though human inter-rater reliability remains unmeasured. Fixed candidate menus also bound expressiveness: four vague FastAPI mutants and TodoApp body/persistence properties lie outside the supported menu, which we make explicit via observable-mutant denominators. Finally, qualified kills couple nonemptiness, support, original pass, and mutant failure; reporting raw, compatible, and qualified counts prevents conflating validity repair with assertion strength.
 
 \subsection{Internal Validity}
-FastAPI lexical rules and baseline labels were authored after reading the six FastAPI pairs, favoring in-sample rule precision and motivating the pre-committed TodoApp holdout. Reusing 23 recorded FastAPI observations isolates oracle selection from network/database flakiness, and an earlier Docker re-observation matched all 23 recorded cases (\nolinkurl{VALIDATION.md}). CPU (\nolinkurl{cache_prompt=false}) and Vulkan (\nolinkurl{cache_prompt=true}) agreed on $16/36$ discrete 0.5B masks. Both backend and prompt caching differed, so their individual effects remain unresolved. The primary comparison matches the backend and caching across models \cite{sallou2024}.
+FastAPI lexical rules and baseline labels were authored after reading the six FastAPI pairs, favoring in-sample rule precision and motivating the pre-committed TodoApp holdout. Reusing 23 recorded FastAPI observations isolates oracle selection from network/database flakiness, and an earlier Docker re-observation matched all 23 recorded cases (\nolinkurl{VALIDATION.md}). CPU (\nolinkurl{cache_prompt=false}) and Vulkan (\nolinkurl{cache_prompt=true}) agreed on $16/36$ discrete 0.5B masks. Both backend and prompt caching differed, so their individual effects remain unresolved. The 14B run differs in CPU/GPU layer placement, so numerical effects of placement cannot be separated from model differences \cite{sallou2024}.
 
 \subsection{External and Conclusion Validity}
-The experiments cover two quantized sizes within Qwen2.5, English text, 12 synthetic pairs, six purposive FastAPI pairs with 17 mutants, and four held-out TodoApp pairs with status assertions only. TodoApp was evaluated by support labels, without executing mutants. A closed menu bounds the comparisons and the TodoApp menu shares the rule vocabulary. Training-set overlap remains unmeasured \cite{molinelli2025,sallou2024}. The repeated seeds share requirements and mutant observations. We report paired per-requirement counts, distinct-mutant summaries, and a descriptive requirement-level bootstrap. A third model or family, more paired seeds, independently sampled services, and a step-aware selector would test generality.
+The experiments cover three quantized sizes within Qwen2.5, English text, 12 synthetic pairs, six purposive FastAPI pairs with 17 mutants, and four held-out TodoApp pairs with status assertions only. TodoApp was evaluated by support labels, without executing mutants. A closed menu bounds the comparisons and the TodoApp menu shares the rule vocabulary. Training-set overlap remains unmeasured \cite{molinelli2025,sallou2024}. The repeated seeds share requirements and mutant observations. We report paired per-requirement counts, distinct-mutant summaries, and a descriptive requirement-level bootstrap. An independent model family, more paired seeds, independently sampled services, and a step-aware selector would test generality.
 
 \section{Reproducibility}
 The replication repository provides all prompts, raw completions, HTTP observations, frozen-rule hashes, sensitivity scripts, and portable Docker demonstration sources across three verification tiers: deterministic \emph{rescoring} (\nolinkurl{verify_all.py} and \nolinkurl{verify_paper_results.py}), local LLM \emph{regeneration} (\nolinkurl{followup/run_api.py} with pinned GGUF and \texttt{llama.cpp} SHA-256 digests in \nolinkurl{followup/environment.json}), and isolated \emph{live HTTP execution} (\nolinkurl{http_demo.py}). Appendix~\ref{app:replay} details the replay commands.
 
 \section{Conclusion}
-We evaluated a lexical agreement filter as a diagnostic for assertion selection under underspecification. Under the original FastAPI labels, filtering removes unsupported choices and also excludes supported choices outside the rules. On the vague requirements used to develop the rules, rules alone achieve $10/17$ qualified detections in one pass under the original labels. The filtered models detect eight and ten distinct mutants at least once across three seeds. Their consistency varies across seeds and requirements. Pruning the raw selections with the reference labels gives $29/51$ for both sizes. The ordering of qualified detections depends on which requirements are included, and the coverage ordering depends on the interpretation policy.
+We evaluated a lexical agreement filter as a diagnostic for assertion selection under underspecification. Under the original FastAPI labels, filtering removes unsupported choices and also excludes supported choices outside the rules. On the vague requirements used to develop the rules, rules alone achieve $10/17$ qualified detections in one pass under the original labels. The filtered models detect 8, 10, and 8 distinct vague mutants at least once across three seeds. The detection counts depend on the requirements and the interpretation policy. At 14B, lexical filtering excludes 18 out of the 42 supported selections made on vague FastAPI requirements.
 
 Held-out TodoApp results expose both an empty-rule bottleneck on vague text and a cross-step status mismatch on precise deletion. Together these observations locate failure modes of the evaluated selectors and motivate step-scoped checking, broader service samples, and independent validation of support labels.
 
 \section*{Data Availability Statement}
-The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{author-attributed replication repository} contains the manuscript, archived inputs and observations, paired completions, and deterministic analysis scripts. The repository currently requires authorized GitHub access. Release v1.4.2 archives this manuscript and its replay. Release v1.0.0 preserves the original pilots.
+The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{author-attributed replication repository} contains the manuscript, archived inputs and observations, paired completions, and deterministic analysis scripts. The repository currently requires authorized GitHub access. Release v1.5.0 archives this manuscript and its replay. Release v1.0.0 preserves the original pilots.
 
 \appendix
 \section{Archived CPU Controls}
@@ -369,24 +369,24 @@ Total & 17/48 & 12/18 & 19/51\\
 \caption{Vague FastAPI qualified detections after omitting each requirement in turn.}
 \label{tab:leave-one-requirement-out}
 \centering\small
-\begin{tabular}{lrr}
+\begin{tabular}{lrrr}
 \toprule
-Omitted requirement & 0.5B & 7B\\
+Omitted requirement & 0.5B & 7B & 14B\\
 \midrule
-None & 22/51 & 21/51\\
-R2 & 20/42 & 20/42\\
-R3 & 16/45 & 15/45\\
-R4 & 16/42 & 19/42\\
-R6 & 20/42 & 16/42\\
-R13 & 16/42 & 17/42\\
-R34 & 22/42 & 18/42\\
+None & 22/51 & 21/51 & 24/51\\
+R2 & 20/42 & 20/42 & 21/42\\
+R3 & 16/45 & 15/45 & 24/45\\
+R4 & 16/42 & 19/42 & 18/42\\
+R6 & 20/42 & 16/42 & 18/42\\
+R13 & 16/42 & 17/42 & 18/42\\
+R34 & 22/42 & 18/42 & 21/42\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Replaying the Stored Evidence}
 \label{app:replay}
-With Python 3.12 or later in the repository root, verify all published SHA-256 digests and recompute the archived pilots, paired 0.5B/7B FastAPI and TodoApp tables, four-part support partitions, and eight-policy sensitivity sweeps via:
+With Python 3.12 or later in the repository root, verify all published SHA-256 digests and recompute the archived pilots, the paired FastAPI and TodoApp tables, four-part support partitions, and eight-policy sensitivity sweeps via:
 \begin{quote}\small\ttfamily
 python verify\_all.py --output verification-run
 \end{quote}
@@ -397,7 +397,7 @@ python verify\_paper\_results.py score
 Expected standalone output displays $58/126\to 0/126$, $29/126$, and $42/42$ for incomplete thresholds alongside all six rows of Table~\ref{tab:api}, ending with \texttt{PASS}. For arithmetic cross-checks on Table~\ref{tab:byreq}, vague filtered coverage is $(2+2+2+5+6+0)/48=17/48$, with retention $17/28$ and qualified kills sum to $(2+4+4+3+6+0)/51=(6+8+5)/51=19/51$. With Docker Desktop (Linux Engine), \texttt{python http\_demo.py --interactive} reproduces live HTTP~400 original (\texttt{Not enough permissions}) and mutated (\texttt{Item not found}) responses for requirement~4.
 
 \section{Counting-Unit Audit}
-In the controlled pilot, $252$ (\texttt{exact}) and $126$ (\texttt{partial}) count $84$ and $42$ probe positions across three seeds; $216$ counts $72$ threshold mutants across three seeds. In FastAPI, $81$ and $48$ count $27$ precise and $16$ vague supported candidates across three seeds, and $51$ counts $17$ mutants across three seeds ($39$ for the $13$ vague observable mutants). On TodoApp, $24$ and $12$ count $8$ precise and $4$ vague supported status candidates across three seeds. Zero unsupported assertions in filtered vague FastAPI ($0/17$ CPU; $0/18$ and $0/20$ Vulkan) is conditional on nonempty retained selections alongside $6/18$, $5/18$, and $4/18$ empty suites, respectively.
+In the controlled pilot, $252$ (\texttt{exact}) and $126$ (\texttt{partial}) count $84$ and $42$ probe positions across three seeds; $216$ counts $72$ threshold mutants across three seeds. In FastAPI, $81$ and $48$ count $27$ precise and $16$ vague supported candidates across three seeds, and $51$ counts $17$ mutants across three seeds ($39$ for the $13$ vague observable mutants). On TodoApp, $24$ and $12$ count $8$ precise and $4$ vague supported status candidates across three seeds. Zero unsupported assertions in filtered vague FastAPI is conditional on nonempty retained selections. Empty suites are counted separately.
 
 \section{Support Policy Results}
 \label{app:policies}
@@ -406,27 +406,27 @@ The bits activate explicit wording for the R3 not-found status, R6 PUT response 
 \begin{table}[t]
 \caption{Vague FastAPI filtered coverage and qualified detections across support policies.}
 \label{tab:policies}
-\centering\small
-\begin{tabular}{lrrrr}
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{2}{c}{Coverage} & \multicolumn{2}{c}{Qualified detections}\\
-Policy & 0.5B & 7B & 0.5B & 7B\\
+ & \multicolumn{3}{c}{Coverage} & \multicolumn{3}{c}{Qualified detections}\\
+Policy & 0.5B & 7B & 14B & 0.5B & 7B & 14B\\
 \midrule
-000 & 18/48 & 20/48 & 22/51 & 21/51\\
-001 & 18/48 & 20/48 & 22/51 & 21/51\\
-010 & 16/36 & 14/36 & 20/51 & 16/51\\
-011 & 16/36 & 14/36 & 20/51 & 16/51\\
-100 & 18/45 & 20/45 & 22/51 & 21/51\\
-101 & 18/45 & 20/45 & 22/51 & 21/51\\
-110 & 16/33 & 14/33 & 20/51 & 16/51\\
-111 & 16/33 & 14/33 & 20/51 & 16/51\\
+000 & 18/48 & 20/48 & 24/48 & 22/51 & 21/51 & 24/51\\
+001 & 18/48 & 20/48 & 24/48 & 22/51 & 21/51 & 24/51\\
+010 & 16/36 & 14/36 & 18/36 & 20/51 & 16/51 & 18/51\\
+011 & 16/36 & 14/36 & 18/36 & 20/51 & 16/51 & 18/51\\
+100 & 18/45 & 20/45 & 24/45 & 22/51 & 21/51 & 24/51\\
+101 & 18/45 & 20/45 & 24/45 & 22/51 & 21/51 & 24/51\\
+110 & 16/33 & 14/33 & 18/33 & 20/51 & 16/51 & 18/51\\
+111 & 16/33 & 14/33 & 18/33 & 20/51 & 16/51 & 18/51\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Exploratory FastAPI Baselines}
 \label{app:baselines}
-Selecting every candidate yields zero qualified detections in both variants because every menu includes unsupported checks. Uniform random subsets matched to the size of each raw suite have $0.75/51$ and $1.42/51$ expected vague detections for 0.5B and 7B, estimated by exact subset enumeration. A retrospective majority vote across the three saved seeds gives $0/17$ and $2/17$ vague detections. This vote uses three completions per requirement; its deterministic result can be repeated as $0/51$ and $6/51$ for comparison. These controls describe the observed menus, sizes and labels and use no new model calls.
+Selecting every candidate yields zero qualified detections in both variants because every menu includes unsupported checks. Uniform random subsets matched to raw suite size have 0.75/51, 1.42/51, and 0.45/51 expected vague detections in increasing model-size order, estimated by exact subset enumeration. Retrospective majority vote across the three saved seeds gives 0/17, 2/17, and 3/17 vague detections, counting each mutant once. The controls use the observed menus, sizes, and labels.
 
 \balance
 \begin{thebibliography}{99}
@@ -534,5 +534,6 @@ Selecting every candidate yields zero qualified detections in both variants beca
 \bibitem{motwani2019swami} Manish Motwani, Yuriy Brun. 2019. Automatically Generating Precise Oracles from Structured Natural Language Specifications. \emph{IEEE/ACM International Conference on Software Engineering (ICSE), 188--199}. \url{https://doi.org/10.1109/ICSE.2019.00035}.
 
 \bibitem{qwenreport2024} An Yang, Baosong Yang, Beichen Zhang et al. 2024. Qwen2.5 Technical Report. \emph{arXiv:2412.15115v1}. \url{https://arxiv.org/abs/2412.15115v1}.
+\bibitem{qwen14b2024} Qwen Team. 2024. Qwen2.5-14B-Instruct-GGUF. \emph{Official model card}. \url{https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-GGUF}.
 \end{thebibliography}
 \end{document}
