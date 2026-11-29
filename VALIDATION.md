@@ -15,6 +15,13 @@ Lệnh `python verify_all.py --output verification-run` kiểm tra mã băm và 
 
 Các phép kiểm tra này xác nhận khả năng tái lập trong môi trường đã ghi. TodoApp chỉ có dữ liệu chọn assertion và nhãn status. Bằng chứng về phát hiện mutant thuộc FastAPI. Phân tích độ nhạy dùng ba cách diễn giải thay thế. Độ đồng thuận giữa người chấm vẫn cần đo độc lập.
 
+## Rà soát bản thảo sau v1.2.0
+
+- Chấm lại hai pilot và tái tạo nguyên byte năm CSV follow-up, gồm 32 hàng độ nhạy cho tám chính sách nhãn. Đối chiếu 10 bảng trong bản thảo và 12 tỷ lệ ở Hình 2 với kết quả. Bảng ví dụ R4 kiểm tra riêng mã HTTP và thông điệp lỗi.
+- Đối chiếu với commit RESTestBench được ghim. Sáu tệp yêu cầu FastAPI, đặc tả OpenAPI FastAPI và giấy phép khớp nguyên byte. Bốn cặp TodoApp khớp văn bản và phần đặc tả được trích.
+- Đọc lại dữ liệu của lần tái lập trước. Cả 120 bộ chọn Vulkan khớp theo yêu cầu, biến thể, seed và thiết lập. Cả 23 quan sát HTTP khớp theo yêu cầu và mutant. Lượt rà soát bản thảo này dùng các bản ghi đã lưu.
+- Đối chiếu 48 tài liệu tham khảo và 32 DOI với bản ghi chính thức. Sửa liên kết ClarifyGPT và bài về mơ hồ đại từ của Ezzini et al. Ghim bản arXiv v1 của Konstantinou et al. để tiêu đề khớp với phiên bản trích dẫn.
+
 ## Phân tích từ dữ liệu lưu ngày 29 tháng 11 năm 2026
 
 Bản sửa theo phản biện bổ sung phép đối chứng cắt theo nhãn tham chiếu, phân rã lượt phát hiện trong suite thiếu căn cứ, một chính sách nhãn nới lỏng và các phép đối chứng thăm dò. Các bảng mới được sinh từ những lần chạy đã lưu. Lệnh `verify_all.py` so sánh từng CSV mới với kết quả tái tạo. Không phát sinh lần gọi mô hình, lượt chạy mutant hay nhãn người chấm mới trong bản sửa này.
