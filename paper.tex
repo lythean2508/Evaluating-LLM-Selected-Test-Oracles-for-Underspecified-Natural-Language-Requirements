@@ -35,7 +35,7 @@
 
 \begin{document}
 \begin{abstract}
-Natural-language requirements can leave test assertions undecided. We study assertion selection under underspecification using 12 paired threshold requirements, six paired FastAPI requirements with 17 mutants, and four held-out TodoApp pairs. A filter intersects model selections with frozen lexical rules. In the FastAPI pilot it removed unsupported selections under the original support policy while losing supported assertions. In matched Vulkan runs on vague FastAPI requirements, Qwen2.5-7B-Instruct detects 23/51 mutant opportunities with suites that pass the reference service. Only 5/51 also satisfy suite-level support. A diagnostic baseline that removes unsupported assertions from each model's output reaches 29/51 for both 0.5B and 7B, compared with 22/51 and 21/51 under the lexical filter. Stricter response-field labels reverse their filtered coverage ranking. On held-out TodoApp, both models produce 12/12 empty filtered suites on vague text, and both retain an unsupported status assertion in the precise deletion scenario. The results distinguish omissions by the model, limits imposed by the rules, and sensitivity to the support policy.
+Natural-language requirements can leave test assertions undecided. We evaluate assertion selection under underspecification using 12 paired threshold requirements, six paired FastAPI requirements with 17 mutants, and four held-out TodoApp pairs. An agreement filter keeps only assertions selected by both a model and a lexical rule. On vague FastAPI requirements, rules alone detect 30/51 repeated mutant opportunities under the original support labels. The filter detects 22/51 with Qwen2.5-0.5B-Instruct and 21/51 with Qwen2.5-7B-Instruct under matched settings. A diagnostic replay that removes unsupported model selections using reference labels reaches 29/51 for both sizes. The one-detection difference after filtering changes direction when certain requirements are omitted, and stricter response-field labels change the coverage ordering. On held-out TodoApp, both sizes produce 12/12 empty filtered suites on vague text and retain an unsupported status assertion in the precise deletion scenario. The results locate losses due to the model, the rules, and the interpretation of requirement support.
 \end{abstract}
 \keywords{Requirements-Based Testing, Large Language Models, Test Oracles, Natural-Language Requirements, Abstention, Mutation Testing, REST APIs}
 \maketitle
@@ -73,12 +73,14 @@ Mutation testing evaluates test adequacy via controlled program modifications \c
 \subsection{Search Scope}
 The targeted narrative search used web-indexed scholarly records, publisher pages, author repositories, official model documentation, and research artifact repositories. Queries covered requirements-based testing, oracle generation, ambiguity, selective classification, abstention, clarification, and mutation testing. The search log was last updated on 29 November 2026. It records the scope and closest studies.
 
-The bibliography contains 48 sources. The companion source registers (\texttt{SOURCES.md} and \texttt{RELATED-WORK.md}) document how they relate to this study. The requirements-based test generation survey artifact lists 267 primary studies for further screening \cite{rbtgdata}.
+The companion source registers document how the 52 references relate to this study. The requirements-based test generation survey artifact lists 267 primary studies for further screening \cite{rbtgdata}.
 
 \subsection{From Requirements to Test Artifacts}
 Requirements-based test generation spans formal models, NLP pipelines, and LLM workflows \cite{yang2025,folorunsho2026}, grounded in classical analyses of requirements ambiguity \cite{berry2004} and automated ambiguity handling \cite{ezzini2022}. UMTG derives executable acceptance tests from use cases and domain constraints \cite{wang2022umtg}, while CiRA extracts causal conditionals from informal requirements \cite{fischbach2023}. Industrial LLM studies include retrieval-augmented scenario generation in RAGTAG \cite{arora2024}, user-story-to-Cypress pipelines \cite{ferreira2025}, and prompt-based high-level test generation \cite{masuda2025}. Further extensions apply LoRA fine-tuning \cite{moradi2026}, regulatory auto-formalization in RAFT \cite{xue2026}, and Alloy specification validation \cite{cunha2026}. Rather than varying scenario synthesis, our pilots hold scenarios fixed to isolate assertion support and retention.
 
 \subsection{Oracle Generation, Abstention, and Gating}
+Earlier work derives oracles or executable contracts from natural-language documentation. Toradocu derives exceptional-behavior oracles from Javadoc \cite{goffi2016toradocu}. Jdoctor translates Javadoc comments into procedure specifications \cite{blasi2018jdoctor}. Swami extracts oracles and generates executable tests from structured natural-language specifications \cite{motwani2019swami}. Our study fixes the candidate assertions and compares which assertions remain supported when the visible requirement leaves details open.
+
 Neural and LLM unit-test oracle generators such as TOGA \cite{dinella2022} and TOGLL \cite{togll2025} predict assertions and exceptions from focal code context, while large-scale evaluations examine false alarms, prompt sensitivity, and developer-written benchmarks \cite{hossain2023,bodicoat2025,togbench2026,ouedraogo2024}. Konstantinou et al.\ show that LLM oracles skew toward actual rather than intended program behavior \cite{konstantinou2024}, and Molinelli et al.\ evaluate test oracles written after the models\textquotesingle{} training cutoffs to mitigate contamination \cite{molinelli2025}. Endres et al.\ translate natural-language intent into formal postconditions measured by correctness and bug-discriminating power \cite{endres2024}, and Mughal and Bilal classify LLM oracles by their source of authority \cite{mughal2026}.
 
 When specifications are incomplete, selective classification formalizes the risk--coverage trade-off of abstaining \cite{elyaniv2010}, surveyed for LLMs by Wen et al.\ \cite{wen2025}. In software engineering, ClarifyGPT detects ambiguous prompts via behavioral inconsistency to ask clarifying questions \cite{mu2024clarify}, Madani et al.\ gate entire automation requests on specification sufficiency \cite{madani2026}, Ding audits unstated test expectations in agent benchmarks \cite{ding2026}, and Ma and Eisty generate Java assertions from Defects4J business requirements \cite{ma2026}. Complementing request-level gating and free-form code synthesis, we gate individual candidate assertions via selector intersection and trace selective loss across explicit label policies.
@@ -87,7 +89,7 @@ When specifications are incomplete, selective classification formalizes the risk
 REST API testing must coordinate schemas, authentication, state, and inter-operation dependencies \cite{golmohammadi2024}, as in OpenAPI-driven RESTest \cite{martinlopez2021} and workflow-oriented RESTifAI \cite{kogler2025restifai}. RESTestBench pairs precise and vague requirements with stateful services and requirement-mapped mutants \cite{kogler2026bench}; ReqTestAgent combines requirement interpretation with execution feedback \cite{shi2026}; and Req2Test-Bench contrasts execution pass rates against mutation adequacy \cite{qi2026}. Our study reuses RESTestBench's paired requirements and mutants under frozen execution traces to attribute support, retention, and detection shifts directly to the oracle-selection stage.
 
 \section{Assertion Selection and Filtering}
-\subsection{Selector Intersection, Partition, and Detection Bound}
+\subsection{Selector Intersection and Support Partition}
 Let $L(r)\subseteq C_r$ denote assertions selected by the LLM and $R(r)\subseteq C_r$ those selected by deterministic lexical rules. The agreement filter retains their intersection:
 \begin{equation}
 F(r)=L(r)\cap R(r).
@@ -129,7 +131,7 @@ Indeed, if $F(r)=\emptyset$, $\mathcal{K}(F,r)=\emptyset$; if $F(r)\neq\emptyset
 \end{figure}
 
 \subsection{Model Inputs and Constrained Decoding}
-The primary pilot model is Qwen2.5-0.5B-Instruct (\texttt{Q4\_K\_M} GGUF) \cite{qwen2024}, served locally via \texttt{llama.cpp} release \texttt{b5046} \cite{llamacpp} with temperature $0.3$, top-$k$ $40$, top-$p$ $0.95$, and seeds $11$, $23$, and $47$.
+The primary pilot model is Qwen2.5-0.5B-Instruct (\texttt{Q4\_K\_M} GGUF) \cite{qwen2024,qwenreport2024}, served locally via \texttt{llama.cpp} release \texttt{b5046} \cite{llamacpp} with temperature $0.3$, top-$k$ $40$, top-$p$ $0.95$, and seeds $11$, $23$, and $47$.
 
 In the threshold pilot, the grammar requires seven labels from $\{A,B,C,\texttt{?}\}$, separated by commas. The \emph{direct} prompt asks for a best guess when information is missing; the \emph{abstention} prompt instructs the model to output \texttt{?} whenever multiple labels remain permissible. Because the context-free decoding grammar permits \texttt{?} under both prompts, format validity is guaranteed without forcing non-abstention.
 
@@ -163,7 +165,7 @@ ID & Scenario & $|C|$ & $|G_p|$ & $|G_v|$ & Mut.\\
 4 & Read another user's item & 7 & 3 & 1 & 3\\
 6 & Update an owned item & 8 & 6 & 5 & 3\\
 13 & Wrong-password login & 7 & 4 & 2 & 3\\
-34 & Register new user & 8 & 5 & 1 & 3\\
+34 & Register and check login & 8 & 5 & 1 & 3\\
 \midrule
  & Total & 44 & 27 & 16 & 17\\
 \bottomrule
@@ -350,7 +352,7 @@ The experiments cover two quantized sizes within Qwen2.5, English text, 12 synth
 The replication repository provides all prompts, raw completions, HTTP observations, frozen-rule hashes, sensitivity scripts, and portable Docker demonstration sources across three verification tiers: deterministic \emph{rescoring} (\nolinkurl{verify_all.py} and \nolinkurl{verify_paper_results.py}), local LLM \emph{regeneration} (\nolinkurl{followup/run_api.py} with pinned GGUF and \texttt{llama.cpp} SHA-256 digests in \nolinkurl{followup/environment.json}), and isolated \emph{live HTTP execution} (\nolinkurl{http_demo.py}). Appendix~\ref{app:replay} details the replay commands.
 
 \section{Conclusion}
-We evaluated a lexical agreement filter as a diagnostic for assertion selection under underspecification. It removes unsupported choices under the original FastAPI labels but also excludes supported choices outside the rule set. In matched Vulkan runs, restricting each model's output to reference-supported checks gives $29/51$ qualified detection opportunities for both sizes, compared with $22/51$ and $21/51$ under lexical filtering. The coverage ordering can reverse under stricter support labels.
+We evaluated a lexical agreement filter as a diagnostic for assertion selection under underspecification. Under the original FastAPI labels, filtering removes unsupported choices and also excludes supported choices outside the rules. On the vague requirements used to develop the rules, rules alone achieve $10/17$ qualified detections in one pass ($30/51$ when repeated for comparison), compared with $22/51$ and $21/51$ after filtering the matched 0.5B and 7B selections. Pruning the raw selections with the reference labels gives $29/51$ for both sizes. The ordering of qualified detections depends on which requirements are included, and the coverage ordering depends on the interpretation policy.
 
 Held-out TodoApp results expose both an empty-rule bottleneck on vague text and a cross-step status mismatch on precise deletion. Together these observations locate failure modes of the evaluated selectors and motivate step-scoped checking, broader service samples, and independent validation of support labels.
 
@@ -500,5 +502,13 @@ Selecting every candidate yields zero qualified detections in both variants beca
 \bibitem{harman2025ach} Mark Harman, Jillian Ritchey, Inna Harper et al. 2025. Mutation-Guided LLM-based Test Generation at Meta. \emph{ACM International Conference on the Foundations of Software Engineering (FSE Companion), 180--191}. \url{https://doi.org/10.1145/3696630.3728544}.
 
 \bibitem{bodicoat2025} Adam Bodicoat, Gunel Jahangirova, Valerio Terragni. 2025. Understanding LLM-Driven Test Oracle Generation. \emph{IEEE/ACM International Conference on AI-Powered Software (AIware), 29--39}. \url{https://doi.org/10.1109/AIware69974.2025.00011}.
+
+\bibitem{goffi2016toradocu} Alberto Goffi, Alessandra Gorla, Michael D. Ernst, Mauro Pezz\`e. 2016. Automatic Generation of Oracles for Exceptional Behaviors. \emph{International Symposium on Software Testing and Analysis (ISSTA), 213--224}. \url{https://doi.org/10.1145/2931037.2931061}.
+
+\bibitem{blasi2018jdoctor} Arianna Blasi, Alberto Goffi, Konstantin Kuznetsov et al. 2018. Translating Code Comments to Procedure Specifications. \emph{International Symposium on Software Testing and Analysis (ISSTA), 242--253}. \url{https://doi.org/10.1145/3213846.3213872}.
+
+\bibitem{motwani2019swami} Manish Motwani, Yuriy Brun. 2019. Automatically Generating Precise Oracles from Structured Natural Language Specifications. \emph{IEEE/ACM International Conference on Software Engineering (ICSE), 188--199}. \url{https://doi.org/10.1109/ICSE.2019.00035}.
+
+\bibitem{qwenreport2024} An Yang, Baosong Yang, Beichen Zhang et al. 2024. Qwen2.5 Technical Report. \emph{arXiv:2412.15115v1}. \url{https://arxiv.org/abs/2412.15115v1}.
 \end{thebibliography}
 \end{document}

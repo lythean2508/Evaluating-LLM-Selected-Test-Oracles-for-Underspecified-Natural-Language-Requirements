@@ -25,3 +25,5 @@ Các phép kiểm tra này xác nhận khả năng tái lập trong môi trườ
 ## Phân tích từ dữ liệu lưu ngày 29 tháng 11 năm 2026
 
 Bản sửa theo phản biện bổ sung phép đối chứng cắt theo nhãn tham chiếu, phân rã lượt phát hiện trong suite thiếu căn cứ, một chính sách nhãn nới lỏng và các phép đối chứng thăm dò. Các bảng mới được sinh từ những lần chạy đã lưu. Lệnh `verify_all.py` so sánh từng CSV mới với kết quả tái tạo. Không phát sinh lần gọi mô hình, lượt chạy mutant hay nhãn người chấm mới trong bản sửa này.
+
+Bản v1.3.1 bổ sung bảng bỏ từng yêu cầu FastAPI mơ hồ. Mỗi lượt bỏ cả yêu cầu, mutant và các lần lặp seed tương ứng. Bảng mới dùng dữ liệu lưu và được đối chiếu bằng cùng lệnh kiểm tra.

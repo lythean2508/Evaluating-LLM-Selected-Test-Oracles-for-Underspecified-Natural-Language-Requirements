@@ -1,6 +1,6 @@
 # Nguồn cho nghiên cứu về lựa chọn test oracle từ yêu cầu chưa rõ ràng
 
-Tài liệu này đối chiếu các nhận định về hai pilot và thực nghiệm RQ4 trong *Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements* với gói tái lập, liệt kê đủ 48 tài liệu trong bản thảo (đối chiếu DOI, phiên bản, tác giả và thông tin xuất bản) và tổng hợp định hướng nơi nộp bài. Thông tin được đối chiếu ngày 25/11/2026. [Bản thảo LaTeX](paper.tex) · [BibTeX](references.bib) · [Metadata và tác giả](references.json)
+Tài liệu này đối chiếu các nhận định về hai pilot và thực nghiệm RQ4 trong *Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements* với gói tái lập, liệt kê đủ 52 tài liệu trong bản thảo (đối chiếu DOI, phiên bản, tác giả và thông tin xuất bản) và tổng hợp định hướng nơi nộp bài. Danh mục bổ sung bốn nguồn đã đối chiếu ngày 29/11/2026. [Bản thảo LaTeX](paper.tex) · [BibTeX](references.bib) · [Metadata và tác giả](references.json)
 
 ## Bằng chứng cho các nhận định về bản thảo
 
@@ -22,7 +22,7 @@ Lệnh `python verify_all.py --output verification-run` kiểm tra toàn bộ m�
 | NLP4RE 2027 (cùng REFSQ 2027) | Rất sát chủ đề xử lý mơ hồ/thiếu đặc tả ngôn ngữ tự nhiên khi nối yêu cầu với kiểm thử. Dự kiến tổ chức ngày 12/04/2027 cùng REFSQ. | [Thông báo NLP4RE 2027](https://github.com/nlp4re/2027/blob/main/index.html) · [Lịch REFSQ 2027](https://conf.researchr.org/dates/refsq-2027) |
 | Journal of Systems and Software / Automated Software Engineering | Phù hợp cho phiên bản mở rộng sau khi bổ sung đo độ đồng thuận hai người gán nhãn độc lập (Cohen's $\kappa$) và chạy thực thi mutant trên dịch vụ thứ hai. | [JSS](https://shop.elsevier.com/journals/journal-of-systems-and-software/0164-1212) · [ASE Journal](https://link.springer.com/journal/10515/aims-and-scope) |
 
-## Danh mục 48 nguồn trong bản thảo
+## Danh mục 52 nguồn trong bản thảo
 
 Các mục theo đúng thứ tự trong `paper.tex`, `references.bib` và `references.json`. Các mục có DOI được đối chiếu với bản ghi nhà xuất bản, Crossref hoặc hồ sơ công bố của tác giả. Các bản tiền ấn phẩm và hiện vật dùng trang lưu trữ chính thức.
 
@@ -81,3 +81,7 @@ Các mục theo đúng thứ tự trong `paper.tex`, `references.bib` và `refer
 46. **Breaking the Silence: The Threats of Using LLMs in Software Engineering** (Sallou, Durieux & Panichella, ICSE-NIER 2024). [DOI](https://doi.org/10.1145/3639476.3639764)
 47. **Mutation-Guided LLM-based Test Generation at Meta** (Harman et al., FSE Companion 2025). [DOI](https://doi.org/10.1145/3696630.3728544)
 48. **Understanding LLM-Driven Test Oracle Generation** (Bodicoat, Jahangirova & Terragni, AIware 2025). [DOI](https://doi.org/10.1109/AIware69974.2025.00011)
+49. **Automatic Generation of Oracles for Exceptional Behaviors** (2016). Toradocu suy ra oracle ngoại lệ từ Javadoc. [Nguồn](https://homes.cs.washington.edu/~mernst/pubs/exception-oracles-issta2016-abstract.html)
+50. **Translating Code Comments to Procedure Specifications** (2018). Jdoctor chuyển Javadoc thành đặc tả thủ tục thực thi được. [Nguồn](https://homes.cs.washington.edu/~mernst/pubs/comments-specs-issta2018-abstract.html)
+51. **Automatically Generating Precise Oracles from Structured Natural Language Specifications** (2019). Swami trích oracle và sinh test từ đặc tả tự nhiên có cấu trúc. [Nguồn](https://people.cs.umass.edu/~brun/pubs/pubs/Motwani19icse.pdf)
+52. **Qwen2.5 Technical Report** (2024). Báo cáo kỹ thuật của họ mô hình Qwen2.5. [Nguồn](https://arxiv.org/abs/2412.15115v1)

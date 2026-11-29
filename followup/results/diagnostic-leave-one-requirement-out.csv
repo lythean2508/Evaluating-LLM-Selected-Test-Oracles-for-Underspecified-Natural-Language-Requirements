@@ -1,0 +1,15 @@
+omitted_requirement,model,requirements_remaining,qualified_detections,mutant_opportunities
+none,qwen-0.5b,6,22,51
+none,qwen-7b,6,21,51
+2,qwen-0.5b,5,20,42
+2,qwen-7b,5,20,42
+3,qwen-0.5b,5,16,45
+3,qwen-7b,5,15,45
+4,qwen-0.5b,5,16,42
+4,qwen-7b,5,19,42
+6,qwen-0.5b,5,20,42
+6,qwen-7b,5,16,42
+13,qwen-0.5b,5,16,42
+13,qwen-7b,5,17,42
+34,qwen-0.5b,5,22,42
+34,qwen-7b,5,18,42

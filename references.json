@@ -510,5 +510,49 @@
     "doi": "10.1109/AIware69974.2025.00011",
     "kind": "Conference paper",
     "role": "Thực nghiệm ảnh hưởng của chiến lược prompt và ngữ cảnh đầu vào đến khả năng phát hiện lỗi của LLM oracle."
+  },
+  {
+    "key": "goffi2016toradocu",
+    "authors": "Alberto Goffi and Alessandra Gorla and Michael D. Ernst and Mauro Pezzè",
+    "year": "2016",
+    "title": "Automatic Generation of Oracles for Exceptional Behaviors",
+    "venue": "ACM ISSTA, 213-224",
+    "url": "https://homes.cs.washington.edu/~mernst/pubs/exception-oracles-issta2016-abstract.html",
+    "doi": "10.1145/2931037.2931061",
+    "kind": "Conference paper",
+    "role": "Toradocu suy ra oracle ngoại lệ từ Javadoc."
+  },
+  {
+    "key": "blasi2018jdoctor",
+    "authors": "Arianna Blasi and Alberto Goffi and Konstantin Kuznetsov and Alessandra Gorla and Michael D. Ernst and Mauro Pezzè and Sergio Delgado Castellanos",
+    "year": "2018",
+    "title": "Translating Code Comments to Procedure Specifications",
+    "venue": "ACM ISSTA, 242-253",
+    "url": "https://homes.cs.washington.edu/~mernst/pubs/comments-specs-issta2018-abstract.html",
+    "doi": "10.1145/3213846.3213872",
+    "kind": "Conference paper",
+    "role": "Jdoctor chuyển Javadoc thành đặc tả thủ tục thực thi được."
+  },
+  {
+    "key": "motwani2019swami",
+    "authors": "Manish Motwani and Yuriy Brun",
+    "year": "2019",
+    "title": "Automatically Generating Precise Oracles from Structured Natural Language Specifications",
+    "venue": "IEEE/ACM ICSE, 188-199",
+    "url": "https://people.cs.umass.edu/~brun/pubs/pubs/Motwani19icse.pdf",
+    "doi": "10.1109/ICSE.2019.00035",
+    "kind": "Conference paper",
+    "role": "Swami trích oracle và sinh test từ đặc tả tự nhiên có cấu trúc."
+  },
+  {
+    "key": "qwenreport2024",
+    "authors": "An Yang and Baosong Yang and Beichen Zhang and others",
+    "year": "2024",
+    "title": "Qwen2.5 Technical Report",
+    "venue": "arXiv:2412.15115v1",
+    "url": "https://arxiv.org/abs/2412.15115v1",
+    "doi": "10.48550/arXiv.2412.15115",
+    "kind": "Preprint",
+    "role": "Báo cáo kỹ thuật của họ mô hình Qwen2.5."
   }
 ]

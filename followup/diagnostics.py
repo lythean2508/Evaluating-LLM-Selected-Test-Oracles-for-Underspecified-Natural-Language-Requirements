@@ -145,6 +145,21 @@ def relaxed_policy(replayed):
     return output
 
 
+def leave_one_requirement_out(replayed):
+    """Omit one FastAPI requirement together with its repeated mutant observations."""
+    comparison = read_rows(replayed / 'api-vague-filtered-by-requirement.csv')
+    requirements = sorted({int(row['id']) for row in comparison})
+    rows = []
+    for excluded in (None, *requirements):
+        for model in MODELS:
+            kept = [row for row in comparison if row['model'] == model and int(row['id']) != excluded]
+            rows.append({'omitted_requirement': excluded if excluded is not None else 'none', 'model': model,
+                         'requirements_remaining': len(kept),
+                         'qualified_detections': sum(int(row['killed_if_qualified']) for row in kept),
+                         'mutant_opportunities': sum(int(row['mutants']) for row in kept)})
+    return rows
+
+
 def write_diagnostics(destination):
     api, baselines = api_diagnostics()
     write_summary(destination / 'diagnostic-fastapi.csv', api)
@@ -152,3 +167,5 @@ def write_diagnostics(destination):
     write_summary(destination / 'diagnostic-todoapp-delete.csv', todoapp_deletion())
     write_summary(destination / 'diagnostic-threshold-abstention.csv', threshold_abstention())
     write_summary(destination / 'diagnostic-relaxed-policy.csv', relaxed_policy(destination / 'replayed'))
+    write_summary(destination / 'diagnostic-leave-one-requirement-out.csv',
+                  leave_one_requirement_out(destination / 'replayed'))
