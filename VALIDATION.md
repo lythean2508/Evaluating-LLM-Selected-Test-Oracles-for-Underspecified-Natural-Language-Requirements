@@ -37,3 +37,9 @@ Phân tích dùng các lượt chạy và nhãn đã lưu. Khả năng tổng qu
 ## Kiểm tra bản v1.5.0
 
 Chạy Qwen2.5-14B-Instruct Q4_K_M trên máy Windows với llama.cpp b5046, sau khi đối chiếu SHA-256 của ba shard. Kiểm tra đủ 36 lượt FastAPI và 24 lượt TodoApp, cùng bộ prompt, seed, grammar và quy tắc đã đóng băng. Toàn bộ 15 CSV được tái tính với ba mô hình. Bản thảo có 53 nguồn. Cấu hình và mức chuyển lớp lên Vulkan nằm trong [bản ghi môi trường](followup/environment.json).
+
+## Kiểm tra bản v1.5.1
+
+Hai đồng tác giả nộp riêng bốn phiếu gốc trước khi trao đổi. Người điều phối xác nhận hai người chưa xem nhãn gốc hoặc nhãn do AI chấm. Đã ghép đủ 88 mục theo mã yêu cầu, biến thể và assertion. Hai người cùng chấm 44 mục có căn cứ, 44 mục thiếu căn cứ và đồng thuận 100% với Cohen’s κ = 1,000. Bộ nhãn đã ẩn danh nằm trong [CSV nhãn](followup/annotation-labels.csv).
+
+Bộ nhãn đồng thuận bổ sung đúng một assertion có căn cứ cho yêu cầu mơ hồ R34. Đã chấm lại FastAPI với cùng lựa chọn, quy tắc và phản hồi HTTP đã lưu. Số lượt phát hiện mutant đủ điều kiện sau lọc giữ nguyên trên toàn bộ 51 cơ hội. Phép kiểm tra ghi kết quả vào hai CSV bổ sung.

@@ -7,6 +7,7 @@ from pathlib import Path
 from replay import MODELS, read_rows, replay, write_summary
 from design import SCENARIOS
 from diagnostics import write_diagnostics
+from annotation import write_annotation_results
 from pilot import HERE as PILOT, read_json
 
 HERE = Path(__file__).resolve().parent
@@ -95,6 +96,7 @@ def main():
     write_summary(directory / 'label-sensitivity.csv', results)
     write_summary(directory / 'support-partition.csv', diagnostics)
     write_diagnostics(directory)
+    write_annotation_results(directory)
     print(f'Wrote {len(results)} label-policy rows and {len(diagnostics)} support-partition rows.')
 
 

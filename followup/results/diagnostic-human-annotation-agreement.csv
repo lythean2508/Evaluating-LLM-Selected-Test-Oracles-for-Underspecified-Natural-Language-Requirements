@@ -1,0 +1,4 @@
+variant,items,both_supported,a_only_supported,b_only_supported,both_unsupported,observed_agreement,expected_agreement,cohens_kappa,both_match_baseline
+precise,44,27,0,0,17,1.000000,0.525826,1.000000,44
+vague,44,17,0,0,27,1.000000,0.525826,1.000000,43
+all,88,44,0,0,44,1.000000,0.500000,1.000000,87
