@@ -1,0 +1,3 @@
+variant,requirement_clusters,resamples,comparison,difference_pp,percentile_2_5_pp,percentile_97_5_pp
+precise,6,46656,qwen-7b_minus_qwen-0.5b,1.960784,-29.411765,24.074074
+vague,6,46656,qwen-7b_minus_qwen-0.5b,-1.960784,-25.490196,21.568627

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this replication package, please cite it using the metadata below."
+title: "Selecting Test Assertions from Underspecified REST API Requirements: A Diagnostic Study with Qwen2.5"
+type: software
+authors:
+  - family-names: "Ly"
+    given-names: "The An"
+  - family-names: "Luong"
+    given-names: "Xuan Bao"
+  - family-names: "Nguyen"
+    given-names: "Do Gia Bao"
+  - family-names: "Le"
+    given-names: "Nguyen Thai Binh"
+  - family-names: "Nguyen"
+    given-names: "Thi Thanh Truc"
+version: "1.4.0"
+repository-code: "https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements"
+url: "https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.4.0"

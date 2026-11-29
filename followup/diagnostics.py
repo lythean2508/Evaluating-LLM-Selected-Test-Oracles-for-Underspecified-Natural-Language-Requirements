@@ -1,7 +1,8 @@
 """Rescore the saved observations with additional diagnostic baselines."""
 
 from collections import defaultdict
-from itertools import combinations
+from fractions import Fraction
+from itertools import combinations, product
 from math import comb
 from pathlib import Path
 
@@ -160,6 +161,89 @@ def leave_one_requirement_out(replayed):
     return rows
 
 
+def matched_filtered_results(replayed):
+    """Summarize distinct mutants and resample paired requirement clusters."""
+    paired = {model: read_rows(replayed / model / 'api/comparison.csv') for model in MODELS}
+    summaries, intervals = [], []
+    for variant in ('precise', 'vague'):
+        per_model = {}
+        for model in MODELS:
+            rows = [r for r in paired[model] if r['variant'] == variant and r['method'] == 'llm+gate']
+            counts, totals = defaultdict(int), {}
+            for row in rows:
+                req = int(row['id'])
+                totals[req] = int(row['mutants'])
+                for mutant in range(totals[req]):
+                    counts[req, mutant] += int(bool(int(row['qualified'])) and str(mutant) in row['killed_ids'].split('|'))
+            summaries.append({'variant': variant, 'selector': model, 'distinct_mutants': len(counts),
+                              'detected_at_least_once': sum(n > 0 for n in counts.values()),
+                              'detected_every_seed': sum(n == len(SEEDS) for n in counts.values()),
+                              'evaluations_per_mutant': len(SEEDS)})
+            per_model[model] = {req: sum(counts[req, m] for m in range(n)) for req, n in totals.items()}
+        rules = [r for r in paired[MODELS[0]] if r['variant'] == variant and r['method'] == 'rules']
+        rule_detections = sum(int(row['killed_if_qualified']) for row in rules)
+        summaries.append({'variant': variant, 'selector': 'rules', 'distinct_mutants': sum(totals.values()),
+                          'detected_at_least_once': rule_detections, 'detected_every_seed': '',
+                          'evaluations_per_mutant': 1})
+        requirements = tuple(sorted(totals))
+        differences = {req: per_model[MODELS[1]][req] - per_model[MODELS[0]][req] for req in requirements}
+        values = sorted(100 * sum(differences[r] for r in sample) / (len(SEEDS) * sum(totals[r] for r in sample))
+                        for sample in product(requirements, repeat=len(requirements)))
+
+        def percentile(fraction):
+            position = fraction * (len(values) - 1)
+            lower = int(position)
+            return values[lower] + (position - lower) * (values[lower + 1] - values[lower])
+
+        intervals.append({'variant': variant, 'requirement_clusters': len(requirements),
+                          'resamples': len(values), 'comparison': 'qwen-7b_minus_qwen-0.5b',
+                          'difference_pp': f'{100 * sum(differences.values()) / (len(SEEDS) * sum(totals.values())):.6f}',
+                          'percentile_2_5_pp': f'{percentile(0.025):.6f}',
+                          'percentile_97_5_pp': f'{percentile(0.975):.6f}'})
+    return summaries, intervals
+
+
+def menu_sensitivity(replayed):
+    """Delete unsupported choices after inference and rescore fixed selection masks."""
+    labels = read_json(PILOT / 'semantic_gold.json')
+    originals, mutants = {}, defaultdict(list)
+    for row in read_lines(PILOT / 'results/observations.jsonl'):
+        if row['mutant'] is None:
+            originals[row['id']] = row['checks']
+        else:
+            mutants[row['id']].append(row['checks'])
+    inventory = [{'id': req, 'variant': variant, 'candidates': len(scenario.checks),
+                  'supported': len(labels[str(req)][variant]),
+                  'unsupported': len(scenario.checks) - len(labels[str(req)][variant])}
+                 for req, scenario in SCENARIOS.items() for variant in ('precise', 'vague')]
+    output = []
+    for model in MODELS:
+        rows = read_rows(replayed / model / 'api/comparison.csv')
+        for variant, method, scenario in product(('precise', 'vague'), ('llm', 'llm+gate'), ('none', 'half', 'all')):
+            selected_total = unsupported_total = qualified_total = Fraction(0)
+            opportunities = 0
+            for row in rows:
+                if row['variant'] != variant or row['method'] != method:
+                    continue
+                req = int(row['id'])
+                supported = set(labels[row['id']][variant])
+                unsupported = set(SCENARIOS[req].checks) - supported
+                remove = {'none': 0, 'half': len(unsupported) // 2, 'all': len(unsupported)}[scenario]
+                masks = list(combinations(sorted(unsupported), remove))
+                selected = set(filter(None, row['selected_ids'].split('|')))
+                kept = [selected - set(mask) for mask in masks]
+                selected_total += Fraction(sum(map(len, kept)), len(kept))
+                unsupported_total += Fraction(sum(len(s - supported) for s in kept), len(kept))
+                qualified_total += Fraction(sum(kills(s, originals[req], mutants[req]) for s in kept if s <= supported), len(kept))
+                opportunities += len(mutants[req])
+            output.append({'model': model, 'variant': variant, 'method': method, 'unsupported_removed': scenario,
+                           'expected_selected': f'{float(selected_total):.6f}',
+                           'expected_unsupported': f'{float(unsupported_total):.6f}',
+                           'expected_qualified_detections': f'{float(qualified_total):.6f}',
+                           'mutant_opportunities': opportunities})
+    return inventory, output
+
+
 def write_diagnostics(destination):
     api, baselines = api_diagnostics()
     write_summary(destination / 'diagnostic-fastapi.csv', api)
@@ -169,3 +253,9 @@ def write_diagnostics(destination):
     write_summary(destination / 'diagnostic-relaxed-policy.csv', relaxed_policy(destination / 'replayed'))
     write_summary(destination / 'diagnostic-leave-one-requirement-out.csv',
                   leave_one_requirement_out(destination / 'replayed'))
+    distinct, intervals = matched_filtered_results(destination / 'replayed')
+    inventory, sensitivity = menu_sensitivity(destination / 'replayed')
+    write_summary(destination / 'diagnostic-distinct-mutants.csv', distinct)
+    write_summary(destination / 'diagnostic-paired-cluster-bootstrap.csv', intervals)
+    write_summary(destination / 'diagnostic-menu-inventory.csv', inventory)
+    write_summary(destination / 'diagnostic-fixed-mask-menu-sensitivity.csv', sensitivity)

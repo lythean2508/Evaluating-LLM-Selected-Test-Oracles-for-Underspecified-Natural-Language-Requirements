@@ -1,0 +1,13 @@
+id,variant,candidates,supported,unsupported
+2,precise,8,6,2
+2,vague,8,5,3
+3,precise,6,3,3
+3,vague,6,2,4
+4,precise,7,3,4
+4,vague,7,1,6
+6,precise,8,6,2
+6,vague,8,5,3
+13,precise,7,4,3
+13,vague,7,2,5
+34,precise,8,5,3
+34,vague,8,1,7

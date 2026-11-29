@@ -68,7 +68,9 @@ def score():
         raise ValueError('Controlled results differ from the figures in the paper')
     print('CONTROLLED PILOT (12 paired requirements)')
     print(f'Unsupported guesses: {numeric[0]} -> {numeric[1]} with filtering')
-    print(f'Supported probes retained: {numeric[2]} filtered, {numeric[3]} rules')
+    retained = f"{after['correct_on_decidable']}/{before['correct_on_decidable']}"
+    print(f'Supported coverage: {numeric[2]} filtered, {numeric[3]} rules in one pass')
+    print(f'Filtered retention of supported model choices: {retained}')
     print('\nFASTAPI SUMMARY (6 paired requirements, 17 mutants)')
     print(f'{"Input":<9} {"Method":<10} {"Grounded":>9} {"Unsupported":>12} {"Kills":>8}')
     expected = {

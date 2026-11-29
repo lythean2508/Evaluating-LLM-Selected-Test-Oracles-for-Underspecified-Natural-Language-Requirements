@@ -27,3 +27,9 @@ Các phép kiểm tra này xác nhận khả năng tái lập trong môi trườ
 Bản sửa theo phản biện bổ sung phép đối chứng cắt theo nhãn tham chiếu, phân rã lượt phát hiện trong suite thiếu căn cứ, một chính sách nhãn nới lỏng và các phép đối chứng thăm dò. Các bảng mới được sinh từ những lần chạy đã lưu. Lệnh `verify_all.py` so sánh từng CSV mới với kết quả tái tạo. Không phát sinh lần gọi mô hình, lượt chạy mutant hay nhãn người chấm mới trong bản sửa này.
 
 Bản v1.3.1 bổ sung bảng bỏ từng yêu cầu FastAPI mơ hồ. Mỗi lượt bỏ cả yêu cầu, mutant và các lần lặp seed tương ứng. Bảng mới dùng dữ liệu lưu và được đối chiếu bằng cùng lệnh kiểm tra.
+
+## Kiểm tra bản v1.4.0
+
+Bản thảo giới hạn phạm vi ở lựa chọn assertion từ thực đơn cố định với hai cỡ Qwen2.5. Kết quả chính dùng Vulkan. Hai pilot CPU được lưu ở phụ lục bản công khai. Bốn CSV bổ sung đếm 17 mutant riêng biệt, liệt kê kích thước thực đơn và trình bày hai phép tái tính từ dữ liệu lưu: bootstrap ghép cặp theo cụm yêu cầu và loại dần ứng viên thiếu căn cứ sau khi mô hình đã chọn. Bản này có 52 tài liệu tham khảo; con số 48 phía trên ghi lại lần kiểm tra bản v1.2.0.
+
+Phân tích dùng các lượt chạy và nhãn đã lưu. Khả năng tổng quát hóa quy tắc sang TodoApp mới được đánh giá trên assertion mã trạng thái. Độ đồng thuận giữa người gán nhãn độc lập chưa được đo.

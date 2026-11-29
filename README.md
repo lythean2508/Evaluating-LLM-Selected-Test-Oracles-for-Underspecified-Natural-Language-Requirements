@@ -1,8 +1,8 @@
-# Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements
+# Selecting Test Assertions from Underspecified REST API Requirements: A Diagnostic Study with Qwen2.5
 
-[Manuscript source (`paper.tex`)](paper.tex) | [Compiled manuscript PDF (`paper.pdf`)](paper.pdf) | [Current replication release (v1.3.1)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.3.1) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
+[Manuscript source (`paper.tex`)](paper.tex) | [Compiled manuscript PDF (`paper.pdf`)](paper.pdf) | [Current replication release (v1.4.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.4.0) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
 
-This repository contains the manuscript and frozen evidence for a diagnostic study of requirement-supported assertion selection under natural-language underspecification. Grammar-constrained LLM selection, deterministic lexical rules, and their agreement intersection are compared on shared execution traces. It is not a full end-to-end test generation benchmark.
+This repository contains the manuscript and frozen evidence for a diagnostic study of requirement-supported assertion selection. The primary evaluation compares two quantized Qwen2.5 models, deterministic lexical rules, and their intersection on fixed REST API assertion menus under a matched Vulkan runtime. The archived CPU and threshold pilots remain available as supplemental checks.
 
 Version 1.0.0 preserves the two original pilots as published on 20 November 2026. Version 1.1.1 added the paired Qwen 0.5B/7B Vulkan experiments, held-out TodoApp frozen-rule transfer, and eight-policy label sensitivity analysis. The **v1.2.0 release** (25 November 2026) preserves all frozen experimental archives byte-for-byte while harmonizing CPU vs. Vulkan reporting across Abstract/Results/Conclusion, tabulating all 144 controlled completions (including complete `exact` mutation kills and structural ambiguity breakdowns), adding unvetted compatible-kill and four-part partition tables for RQ4, analyzing cross-step scope leakage on TodoApp `DELETE`, upgrading Figure 1 to vector TikZ, and expanding the bibliography to 48 entries. Version 1.3.0 adds reference-pruned detection, diagnostic baselines, and the revised analysis of support and suite qualification.
 
@@ -19,7 +19,7 @@ Use Python 3.12 or later from the repository root:
 python verify_all.py --output verification-run
 ```
 
-This command verifies 77 SHA-256 digests and replays the original pilots, the paired 0.5B/7B FastAPI and TodoApp summaries, the support partitions, and the eight label policies. It reproduces six diagnostic CSVs, including the relaxed support policy, the TodoApp deletion case, and the FastAPI result after omitting each requirement. Version 1.3.1 clarifies the rules-only comparison and adds the omission analysis.
+This command verifies 82 SHA-256 digests and reproduces 15 CSVs covering the paired FastAPI and TodoApp runs, support partitions, eight label policies, and ten diagnostics. Version 1.4.0 adds distinct-mutant counts, the paired requirement-level bootstrap, the candidate menu inventory, and the fixed-mask menu pruning analysis. The archived pilot scores are also reproduced.
 
 To replay only the original v1.0.0 archives (`verify_paper_results.py`, `replication-controlled-pilot.zip`, and `replication-restestbench-pilot.zip`):
 
@@ -43,4 +43,4 @@ Compile `paper.tex` twice with **XeLaTeX** and the ACM `acmart` class (`xelatex 
 
 ## Contents and third-party material
 
-`SHA256SUMS.txt` records SHA-256 digests for the published artifacts listed in the manifest. Both primary pilot archives preserve their original v1.0.0 bytes and provenance. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream AGPL-3.0 licensing of RESTestBench excerpts.
+`SHA256SUMS.txt` records SHA-256 digests for the published artifacts listed in the manifest. Both pilot archives preserve their original v1.0.0 bytes and provenance. The archived CPU records use the llama.cpp server's default response alias. Pinned launch configurations and weight digests identify Qwen2.5. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream AGPL-3.0 licensing of RESTestBench excerpts and [CITATION.cff](CITATION.cff) for citation metadata.
