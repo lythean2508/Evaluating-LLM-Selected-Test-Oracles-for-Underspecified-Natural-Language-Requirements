@@ -21,3 +21,16 @@ The same rubric appeared in both worksheets for both raters. The Vietnamese text
 | Independent rating | Read each requirement and scenario, then enter the label in the rating column. In the evidence column, record the relevant passage or reasoning, especially when uncertain. Submit the worksheet before discussing the items with the other rater. |
 
 The two worksheets contain 44 candidate assertions for each requirement variant. Both raters labeled all 88 items. The [anonymized ratings](annotation-labels.csv) record the resulting binary decisions by requirement ID, variant, and assertion ID.
+
+## Vague R34 and the follow-up login check
+
+Both raters marked `V-R34.can_login` as supported. This is the only item on which their unanimous labels differ from the frozen reference. The two evidence cells read as follows, with English translations below each original note.
+
+- “Suy ra từ kịch bản 'Observe the signup response and whether the credentials work' kết hợp yêu cầu đăng ký hoạt động đúng mong đợi.”
+  “Inferred from the scenario ‘Observe the signup response and whether the credentials work’ together with the requirement that registration work as expected.”
+- “Suy ra từ yêu cầu "registering a new user works as expected" kết hợp kịch bản "whether the credentials work": tài khoản mới đăng ký phải đăng nhập được và nhận token.”
+  “Inferred from the requirement that ‘registering a new user works as expected’ and the scenario ‘whether the credentials work.’ The newly registered account must be able to log in and receive a token.”
+
+The notes connect the vague expectation that registration work to the scenario’s follow-up check of the submitted credentials. The second note also explicitly infers token receipt. The assertion applies to the follow-up login response. Its token component has a basis in the API contract, where the successful login endpoint returns a `Token` object with a required `access_token` field. The vague requirement and scenario leave token receipt implicit. This distinction explains how the compound check can be supported under a scenario-based inference and omitted under a stricter reading of the requirement. [Requirement](../api/RESTestBench/data/requirements/fastapi/requirement_34.json) · [Scenario, assertion and gate](../api/restest-extension/design.py) · [FastAPI contract](../api/RESTestBench/services/fastapi/spec.json)
+
+The frozen gate looks for the phrase “can login with the generated credentials,” allowing a space in “log in.” The vague text lacks that phrase, so the gate drops `can_login` whenever a model selects it for this variant. The consensus replay increases the supported-coverage denominator from 48 to 51 across the three seeds. Filtered supported counts and qualified detections stay the same. [Frozen reference labels](../api/restest-extension/semantic_gold.json) · [Consensus replay](results/diagnostic-human-annotation-fastapi.csv)

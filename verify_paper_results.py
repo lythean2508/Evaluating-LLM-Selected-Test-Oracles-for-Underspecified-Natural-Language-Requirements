@@ -31,6 +31,8 @@ def live_workspace():
 
 
 def recompute(archive_name, script, summary, destination):
+    # Compare canonical paths, including when Windows supplies a short temporary path.
+    destination = destination.resolve()
     with ZipFile(OUTPUT / archive_name) as archive:
         saved = archive.read(summary)
         for entry in archive.infolist():
