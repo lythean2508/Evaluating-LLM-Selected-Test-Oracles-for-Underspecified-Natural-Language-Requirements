@@ -13,6 +13,6 @@ authors:
     given-names: "Nguyen Thai Binh"
   - family-names: "Nguyen"
     given-names: "Thi Thanh Truc"
-version: "1.6.0"
+version: "1.6.1"
 repository-code: "https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements"
-url: "https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.6.0"
+url: "https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.6.1"
