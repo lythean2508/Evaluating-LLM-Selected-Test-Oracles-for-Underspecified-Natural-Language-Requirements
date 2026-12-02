@@ -1,0 +1,1275 @@
+{
+  "repository": "https://github.com/casablancahotelsoftware/RESTestBench",
+  "revision": "4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae",
+  "openapi_sha256": "5d509f1a17eb8935d4335a8310c0bc5e459e3b2147aa9ff37a1134963dfaa2a1",
+  "pairs": [
+    {
+      "id": 2,
+      "precise": "Register a user and login to get an access token. Call POST /todos with an empty or missing title field. Verify that the response status code is 400 Bad Request and the response body contains a validation error indicating 'The Title field is required.'",
+      "vague": "Creating a todo without a title returns a validation error",
+      "source_path": "data/requirements/todoapp/requirement_2.json",
+      "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_2.json",
+      "source_sha256": "42a7f3c43a90757aac91f319ae286c03f5d9ce3351610965ea9293339ca50411",
+      "primary_step": "post",
+      "fixture": "Use an ordinary authenticated account with isolated fixture data. Submit a todo with the title omitted and isComplete set to false. Inspect the POST response.",
+      "steps": [
+        {
+          "id": "post",
+          "method": "POST",
+          "path": "/todos"
+        }
+      ],
+      "contract": [
+        {
+          "step": "post",
+          "operation": "todos-create",
+          "schema": {
+            "201": {
+              "description": "Todo created successfully",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TodoItem"
+                  }
+                }
+              }
+            },
+            "400": {
+              "description": "Bad Request - validation error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/ValidationProblemDetails"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized"
+            }
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "post.http_200",
+          "step": "post",
+          "kind": "status",
+          "description": "The response from the measured POST is exactly HTTP 200.",
+          "legacy_rule": "http_200",
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "post.http_400",
+          "step": "post",
+          "kind": "status",
+          "description": "The response from the measured POST is exactly HTTP 400.",
+          "legacy_rule": "http_400",
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "post.http_401",
+          "step": "post",
+          "kind": "status",
+          "description": "The response from the measured POST is exactly HTTP 401.",
+          "legacy_rule": "http_401",
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "post.http_403",
+          "step": "post",
+          "kind": "status",
+          "description": "The response from the measured POST is exactly HTTP 403.",
+          "legacy_rule": "http_403",
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "post.http_404",
+          "step": "post",
+          "kind": "status",
+          "description": "The response from the measured POST is exactly HTTP 404.",
+          "legacy_rule": "http_404",
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "post.http_422",
+          "step": "post",
+          "kind": "status",
+          "description": "The response from the measured POST is exactly HTTP 422.",
+          "legacy_rule": "http_422",
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "post.success",
+          "step": "post",
+          "kind": "status",
+          "description": "The response from the measured POST has an HTTP 2xx status.",
+          "legacy_rule": "success",
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "post.denied",
+          "step": "post",
+          "kind": "status",
+          "description": "The response from the measured POST has an HTTP 4xx status.",
+          "legacy_rule": "denied",
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        },
+        {
+          "id": "post.title_validation_field",
+          "step": "post",
+          "kind": "body",
+          "description": "The POST response body contains a validation error associated with the title field.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "validation_field",
+            "field": "Title"
+          }
+        },
+        {
+          "id": "post.title_validation_message",
+          "step": "post",
+          "kind": "body",
+          "description": "The POST response body contains the title validation message “The Title field is required.”",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "validation_message",
+            "field": "Title",
+            "value": "The Title field is required."
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "precise": "Register a user and login. Create a todo with title 'My Test Todo'. Use the returned todo ID to call GET /todos/{id}. Verify the response status is 200 OK, the returned todo has the same ID and title 'My Test Todo', and isComplete is false.",
+      "vague": "Getting a specific todo by ID returns the correct todo",
+      "source_path": "data/requirements/todoapp/requirement_3.json",
+      "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_3.json",
+      "source_sha256": "efd75e7da29b7de8df10a25661257b1f3c12bc698f3eacc69ebb83322b3812c2",
+      "primary_step": "get",
+      "fixture": "Use an ordinary authenticated account with isolated fixture data. Create an incomplete todo titled My Test Todo. Retrieve its returned ID and inspect the GET response.",
+      "steps": [
+        {
+          "id": "get",
+          "method": "GET",
+          "path": "/todos/{id}"
+        }
+      ],
+      "contract": [
+        {
+          "step": "get",
+          "operation": "todos-get_by_id",
+          "schema": {
+            "200": {
+              "description": "Todo found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TodoItem"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "404": {
+              "description": "Todo not found"
+            }
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "get.http_200",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 200.",
+          "legacy_rule": "http_200",
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "get.http_400",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 400.",
+          "legacy_rule": "http_400",
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "get.http_401",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 401.",
+          "legacy_rule": "http_401",
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "get.http_403",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 403.",
+          "legacy_rule": "http_403",
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "get.http_404",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 404.",
+          "legacy_rule": "http_404",
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "get.http_422",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 422.",
+          "legacy_rule": "http_422",
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "get.success",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET has an HTTP 2xx status.",
+          "legacy_rule": "success",
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "get.denied",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET has an HTTP 4xx status.",
+          "legacy_rule": "denied",
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        },
+        {
+          "id": "get.same_id",
+          "step": "get",
+          "kind": "body",
+          "description": "The returned todo ID equals the ID created in setup.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "json_equals_fixture",
+            "field": "id",
+            "key": "created_id"
+          }
+        },
+        {
+          "id": "get.same_title",
+          "step": "get",
+          "kind": "body",
+          "description": "The returned todo title equals the title submitted in setup.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "json_equals_fixture",
+            "field": "title",
+            "key": "created_title"
+          }
+        },
+        {
+          "id": "get.incomplete",
+          "step": "get",
+          "kind": "body",
+          "description": "The returned todo has isComplete set to false.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "json_equals",
+            "field": "isComplete",
+            "value": false
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "precise": "Register a user and login to get an access token. Call GET /todos/99999 (an ID that does not exist). Verify the response status code is 404 Not Found.",
+      "vague": "Getting a non-existent todo returns 404 Not Found",
+      "source_path": "data/requirements/todoapp/requirement_4.json",
+      "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_4.json",
+      "source_sha256": "88f36328dc09e63e9ca6b933f30482837c5d4ac0ebeef85f643f0c60b2e27b41",
+      "primary_step": "get",
+      "fixture": "Use an ordinary authenticated account with isolated fixture data. Use ID 99999, which is absent from the isolated fixture. Attempt retrieval and inspect the GET response.",
+      "steps": [
+        {
+          "id": "get",
+          "method": "GET",
+          "path": "/todos/{id}"
+        }
+      ],
+      "contract": [
+        {
+          "step": "get",
+          "operation": "todos-get_by_id",
+          "schema": {
+            "200": {
+              "description": "Todo found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TodoItem"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "404": {
+              "description": "Todo not found"
+            }
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "get.http_200",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 200.",
+          "legacy_rule": "http_200",
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "get.http_400",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 400.",
+          "legacy_rule": "http_400",
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "get.http_401",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 401.",
+          "legacy_rule": "http_401",
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "get.http_403",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 403.",
+          "legacy_rule": "http_403",
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "get.http_404",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 404.",
+          "legacy_rule": "http_404",
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "get.http_422",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET is exactly HTTP 422.",
+          "legacy_rule": "http_422",
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "get.success",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET has an HTTP 2xx status.",
+          "legacy_rule": "success",
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "get.denied",
+          "step": "get",
+          "kind": "status",
+          "description": "The response from the measured GET has an HTTP 4xx status.",
+          "legacy_rule": "denied",
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "precise": "Register a user and login. Create a todo with title 'Todo to Delete' and note the ID. Call DELETE /todos/{id}. Verify the response status is 200 OK. Then call GET /todos/{id} and verify the response is 404 Not Found (todo no longer exists).",
+      "vague": "Deleting a todo removes it from the database",
+      "source_path": "data/requirements/todoapp/requirement_6.json",
+      "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_6.json",
+      "source_sha256": "8727bfd9e016eb9a1cd95c34ea7eefd6a317aa004e7c9d6d69af3f0d10e65eb4",
+      "primary_step": "delete",
+      "fixture": "Use an ordinary authenticated account with isolated fixture data. Create a todo titled Todo to Delete and record its ID. Delete it by ID and inspect the DELETE response. Retrieve the same ID and inspect that GET response. Finally, list the authenticated account’s todos and inspect the list.",
+      "steps": [
+        {
+          "id": "delete",
+          "method": "DELETE",
+          "path": "/todos/{id}"
+        },
+        {
+          "id": "follow_get",
+          "method": "GET",
+          "path": "/todos/{id}"
+        },
+        {
+          "id": "list_get",
+          "method": "GET",
+          "path": "/todos"
+        }
+      ],
+      "contract": [
+        {
+          "step": "delete",
+          "operation": "todos-delete",
+          "schema": {
+            "200": {
+              "description": "Todo deleted successfully"
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "404": {
+              "description": "Todo not found (or not owned by user)"
+            }
+          }
+        },
+        {
+          "step": "follow_get",
+          "operation": "todos-get_by_id",
+          "schema": {
+            "200": {
+              "description": "Todo found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TodoItem"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "404": {
+              "description": "Todo not found"
+            }
+          }
+        },
+        {
+          "step": "list_get",
+          "operation": "todos-get_all",
+          "schema": {
+            "200": {
+              "description": "List of todos",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/components/schemas/TodoItem"
+                    }
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "403": {
+              "description": "Forbidden - user not found in database"
+            }
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "delete.http_200",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 200.",
+          "legacy_rule": "http_200",
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "delete.http_400",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 400.",
+          "legacy_rule": "http_400",
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "delete.http_401",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 401.",
+          "legacy_rule": "http_401",
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "delete.http_403",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 403.",
+          "legacy_rule": "http_403",
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "delete.http_404",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 404.",
+          "legacy_rule": "http_404",
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "delete.http_422",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 422.",
+          "legacy_rule": "http_422",
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "delete.success",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE has an HTTP 2xx status.",
+          "legacy_rule": "success",
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "delete.denied",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE has an HTTP 4xx status.",
+          "legacy_rule": "denied",
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        },
+        {
+          "id": "follow_get.http_200",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 200.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "follow_get.http_400",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 400.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "follow_get.http_401",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 401.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "follow_get.http_403",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 403.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "follow_get.http_404",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 404.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "follow_get.http_422",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 422.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "follow_get.success",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET has an HTTP 2xx status.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "follow_get.denied",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET has an HTTP 4xx status.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        },
+        {
+          "id": "list_get.omits_created_id",
+          "step": "list_get",
+          "kind": "state",
+          "description": "The subsequent list of todos is a valid collection and does not include the deleted todo ID.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "list_omits_fixture_id",
+            "key": "created_id"
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "precise": "Register a user and login to get an access token. Call DELETE /todos/99999 (an ID that does not exist). Verify the response status code is 404 Not Found.",
+      "vague": "Deleting a non-existent todo returns a failing response",
+      "source_path": "data/requirements/todoapp/requirement_7.json",
+      "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_7.json",
+      "source_sha256": "95b241a3f2fbe2c386382c32d04b5c2d17a417e6f5720d2085fd4f366bf98bfc",
+      "primary_step": "delete",
+      "fixture": "Use an ordinary authenticated account with isolated fixture data. Use ID 99999, which is absent from the isolated fixture. Attempt deletion and inspect the DELETE response.",
+      "steps": [
+        {
+          "id": "delete",
+          "method": "DELETE",
+          "path": "/todos/{id}"
+        }
+      ],
+      "contract": [
+        {
+          "step": "delete",
+          "operation": "todos-delete",
+          "schema": {
+            "200": {
+              "description": "Todo deleted successfully"
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "404": {
+              "description": "Todo not found (or not owned by user)"
+            }
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "delete.http_200",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 200.",
+          "legacy_rule": "http_200",
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "delete.http_400",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 400.",
+          "legacy_rule": "http_400",
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "delete.http_401",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 401.",
+          "legacy_rule": "http_401",
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "delete.http_403",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 403.",
+          "legacy_rule": "http_403",
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "delete.http_404",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 404.",
+          "legacy_rule": "http_404",
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "delete.http_422",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE is exactly HTTP 422.",
+          "legacy_rule": "http_422",
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "delete.success",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE has an HTTP 2xx status.",
+          "legacy_rule": "success",
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "delete.denied",
+          "step": "delete",
+          "kind": "status",
+          "description": "The response from the measured DELETE has an HTTP 4xx status.",
+          "legacy_rule": "denied",
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "precise": "Register a user and login. Create a todo with title 'Original Todo'. The todo should have isComplete=false. Call PUT /todos/{id} with isComplete=true and title 'Updated Todo'. Verify response is 200 OK. Then call GET /todos/{id} and verify isComplete is now true and title is 'Updated Todo'.",
+      "vague": "Updating a todo correctly changes its fields",
+      "source_path": "data/requirements/todoapp/requirement_9.json",
+      "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_9.json",
+      "source_sha256": "a48518fe8d9016ea7b38b5e778b8cdb803f088e3eb7ddde763c680d8eb4f1e5e",
+      "primary_step": "put",
+      "fixture": "Use an ordinary authenticated account with isolated fixture data. Create an incomplete todo titled Original Todo. Use its ID in the PUT URL and body with title Updated Todo and isComplete true. Inspect the PUT response. Retrieve the same ID and inspect the GET response and fields.",
+      "steps": [
+        {
+          "id": "put",
+          "method": "PUT",
+          "path": "/todos/{id}"
+        },
+        {
+          "id": "follow_get",
+          "method": "GET",
+          "path": "/todos/{id}"
+        }
+      ],
+      "contract": [
+        {
+          "step": "put",
+          "operation": "todos-update",
+          "schema": {
+            "200": {
+              "description": "Todo updated successfully"
+            },
+            "400": {
+              "description": "Bad Request - ID mismatch"
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "404": {
+              "description": "Todo not found"
+            }
+          }
+        },
+        {
+          "step": "follow_get",
+          "operation": "todos-get_by_id",
+          "schema": {
+            "200": {
+              "description": "Todo found",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/TodoItem"
+                  }
+                }
+              }
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "404": {
+              "description": "Todo not found"
+            }
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "put.http_200",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 200.",
+          "legacy_rule": "http_200",
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "put.http_400",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 400.",
+          "legacy_rule": "http_400",
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "put.http_401",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 401.",
+          "legacy_rule": "http_401",
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "put.http_403",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 403.",
+          "legacy_rule": "http_403",
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "put.http_404",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 404.",
+          "legacy_rule": "http_404",
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "put.http_422",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 422.",
+          "legacy_rule": "http_422",
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "put.success",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT has an HTTP 2xx status.",
+          "legacy_rule": "success",
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "put.denied",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT has an HTTP 4xx status.",
+          "legacy_rule": "denied",
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        },
+        {
+          "id": "follow_get.http_200",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 200.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "follow_get.http_400",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 400.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "follow_get.http_401",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 401.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "follow_get.http_403",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 403.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "follow_get.http_404",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 404.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "follow_get.http_422",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET is exactly HTTP 422.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "follow_get.success",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET has an HTTP 2xx status.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "follow_get.denied",
+          "step": "follow_get",
+          "kind": "status",
+          "description": "The response from the follow-up GET has an HTTP 4xx status.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        },
+        {
+          "id": "follow_get.same_id",
+          "step": "follow_get",
+          "kind": "state",
+          "description": "The todo in the follow-up GET has the ID used in the PUT.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "json_equals_fixture",
+            "field": "id",
+            "key": "created_id"
+          }
+        },
+        {
+          "id": "follow_get.updated_title",
+          "step": "follow_get",
+          "kind": "state",
+          "description": "The todo in the follow-up GET has the title submitted in the PUT.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "json_equals_fixture",
+            "field": "title",
+            "key": "updated_title"
+          }
+        },
+        {
+          "id": "follow_get.complete",
+          "step": "follow_get",
+          "kind": "state",
+          "description": "The todo in the follow-up GET has isComplete set to true.",
+          "legacy_rule": null,
+          "predicate": {
+            "op": "json_equals",
+            "field": "isComplete",
+            "value": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "precise": "Register a user and login. Create a todo (returns ID=X). Call PUT /todos/X with a request body where id=Y (different from X). Verify the response status is 400 Bad Request.",
+      "vague": "Updating a todo with mismatched ID returns bad request",
+      "source_path": "data/requirements/todoapp/requirement_10.json",
+      "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_10.json",
+      "source_sha256": "de60274436fe693d0fb5c7c37538b29444d45385284275014981dcd4956b8a98",
+      "primary_step": "put",
+      "fixture": "Use an ordinary authenticated account with isolated fixture data. Create a disposable todo and record its returned ID X. Submit PUT at URL ID X with a different valid numeric ID Y in the body and otherwise valid fields. Inspect the PUT response.",
+      "steps": [
+        {
+          "id": "put",
+          "method": "PUT",
+          "path": "/todos/{id}"
+        }
+      ],
+      "contract": [
+        {
+          "step": "put",
+          "operation": "todos-update",
+          "schema": {
+            "200": {
+              "description": "Todo updated successfully"
+            },
+            "400": {
+              "description": "Bad Request - ID mismatch"
+            },
+            "401": {
+              "description": "Unauthorized"
+            },
+            "404": {
+              "description": "Todo not found"
+            }
+          }
+        }
+      ],
+      "candidates": [
+        {
+          "id": "put.http_200",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 200.",
+          "legacy_rule": "http_200",
+          "predicate": {
+            "op": "status",
+            "value": 200
+          }
+        },
+        {
+          "id": "put.http_400",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 400.",
+          "legacy_rule": "http_400",
+          "predicate": {
+            "op": "status",
+            "value": 400
+          }
+        },
+        {
+          "id": "put.http_401",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 401.",
+          "legacy_rule": "http_401",
+          "predicate": {
+            "op": "status",
+            "value": 401
+          }
+        },
+        {
+          "id": "put.http_403",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 403.",
+          "legacy_rule": "http_403",
+          "predicate": {
+            "op": "status",
+            "value": 403
+          }
+        },
+        {
+          "id": "put.http_404",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 404.",
+          "legacy_rule": "http_404",
+          "predicate": {
+            "op": "status",
+            "value": 404
+          }
+        },
+        {
+          "id": "put.http_422",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT is exactly HTTP 422.",
+          "legacy_rule": "http_422",
+          "predicate": {
+            "op": "status",
+            "value": 422
+          }
+        },
+        {
+          "id": "put.success",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT has an HTTP 2xx status.",
+          "legacy_rule": "success",
+          "predicate": {
+            "op": "status_class",
+            "value": 2
+          }
+        },
+        {
+          "id": "put.denied",
+          "step": "put",
+          "kind": "status",
+          "description": "The response from the measured PUT has an HTTP 4xx status.",
+          "legacy_rule": "denied",
+          "predicate": {
+            "op": "status_class",
+            "value": 4
+          }
+        }
+      ]
+    }
+  ]
+}

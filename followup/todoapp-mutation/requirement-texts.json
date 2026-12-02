@@ -1,0 +1,58 @@
+[
+  {
+    "id": 2,
+    "precise": "Register a user and login to get an access token. Call POST /todos with an empty or missing title field. Verify that the response status code is 400 Bad Request and the response body contains a validation error indicating 'The Title field is required.'",
+    "vague": "Creating a todo without a title returns a validation error",
+    "source_path": "data/requirements/todoapp/requirement_2.json",
+    "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_2.json",
+    "source_sha256": "42a7f3c43a90757aac91f319ae286c03f5d9ce3351610965ea9293339ca50411"
+  },
+  {
+    "id": 3,
+    "precise": "Register a user and login. Create a todo with title 'My Test Todo'. Use the returned todo ID to call GET /todos/{id}. Verify the response status is 200 OK, the returned todo has the same ID and title 'My Test Todo', and isComplete is false.",
+    "vague": "Getting a specific todo by ID returns the correct todo",
+    "source_path": "data/requirements/todoapp/requirement_3.json",
+    "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_3.json",
+    "source_sha256": "efd75e7da29b7de8df10a25661257b1f3c12bc698f3eacc69ebb83322b3812c2"
+  },
+  {
+    "id": 4,
+    "precise": "Register a user and login to get an access token. Call GET /todos/99999 (an ID that does not exist). Verify the response status code is 404 Not Found.",
+    "vague": "Getting a non-existent todo returns 404 Not Found",
+    "source_path": "data/requirements/todoapp/requirement_4.json",
+    "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_4.json",
+    "source_sha256": "88f36328dc09e63e9ca6b933f30482837c5d4ac0ebeef85f643f0c60b2e27b41"
+  },
+  {
+    "id": 6,
+    "precise": "Register a user and login. Create a todo with title 'Todo to Delete' and note the ID. Call DELETE /todos/{id}. Verify the response status is 200 OK. Then call GET /todos/{id} and verify the response is 404 Not Found (todo no longer exists).",
+    "vague": "Deleting a todo removes it from the database",
+    "source_path": "data/requirements/todoapp/requirement_6.json",
+    "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_6.json",
+    "source_sha256": "8727bfd9e016eb9a1cd95c34ea7eefd6a317aa004e7c9d6d69af3f0d10e65eb4"
+  },
+  {
+    "id": 7,
+    "precise": "Register a user and login to get an access token. Call DELETE /todos/99999 (an ID that does not exist). Verify the response status code is 404 Not Found.",
+    "vague": "Deleting a non-existent todo returns a failing response",
+    "source_path": "data/requirements/todoapp/requirement_7.json",
+    "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_7.json",
+    "source_sha256": "95b241a3f2fbe2c386382c32d04b5c2d17a417e6f5720d2085fd4f366bf98bfc"
+  },
+  {
+    "id": 9,
+    "precise": "Register a user and login. Create a todo with title 'Original Todo'. The todo should have isComplete=false. Call PUT /todos/{id} with isComplete=true and title 'Updated Todo'. Verify response is 200 OK. Then call GET /todos/{id} and verify isComplete is now true and title is 'Updated Todo'.",
+    "vague": "Updating a todo correctly changes its fields",
+    "source_path": "data/requirements/todoapp/requirement_9.json",
+    "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_9.json",
+    "source_sha256": "a48518fe8d9016ea7b38b5e778b8cdb803f088e3eb7ddde763c680d8eb4f1e5e"
+  },
+  {
+    "id": 10,
+    "precise": "Register a user and login. Create a todo (returns ID=X). Call PUT /todos/X with a request body where id=Y (different from X). Verify the response status is 400 Bad Request.",
+    "vague": "Updating a todo with mismatched ID returns bad request",
+    "source_path": "data/requirements/todoapp/requirement_10.json",
+    "source_url": "https://github.com/casablancahotelsoftware/RESTestBench/blob/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae/data/requirements/todoapp/requirement_10.json",
+    "source_sha256": "de60274436fe693d0fb5c7c37538b29444d45385284275014981dcd4956b8a98"
+  }
+]

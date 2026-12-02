@@ -1,0 +1,125 @@
+{
+  "2": {
+    "precise": {
+      "supported": [
+        "post.http_400",
+        "post.denied",
+        "post.title_validation_field",
+        "post.title_validation_message"
+      ],
+      "rationale": "The measured POST requires a 400 rejection and a validation message identifying the Title field. The stated message fixes the exact text. The structured Title error is its field-level interpretation."
+    },
+    "vague": {
+      "supported": [
+        "post.denied"
+      ],
+      "rationale": "The POST must reject the omission as invalid, using the shared 4xx convention. The wording leaves the exact status and response error structure or wording open."
+    }
+  },
+  "3": {
+    "precise": {
+      "supported": [
+        "get.http_200",
+        "get.success",
+        "get.same_id",
+        "get.same_title",
+        "get.incomplete"
+      ],
+      "rationale": "The GET explicitly returns 200, the matching todo ID and title, and isComplete false."
+    },
+    "vague": {
+      "supported": [
+        "get.success",
+        "get.same_id"
+      ],
+      "rationale": "Returning the correct todo for the requested ID entails success and identity. This reading leaves which additional field values must be checked unspecified."
+    }
+  },
+  "4": {
+    "precise": {
+      "supported": [
+        "get.http_404",
+        "get.denied"
+      ],
+      "rationale": "The GET for the absent ID must return 404, which is 4xx."
+    },
+    "vague": {
+      "supported": [
+        "get.http_404",
+        "get.denied"
+      ],
+      "rationale": "The vague text still explicitly gives 404 for GET of a non-existent todo."
+    }
+  },
+  "6": {
+    "precise": {
+      "supported": [
+        "delete.http_200",
+        "delete.success",
+        "follow_get.http_404",
+        "follow_get.denied",
+        "list_get.omits_created_id"
+      ],
+      "rationale": "The DELETE has status 200; 404 belongs to the follow-up lookup. The statement that the todo no longer exists also supports absence from the authenticated account list when that list is used as corroboration."
+    },
+    "vague": {
+      "supported": [
+        "delete.success",
+        "follow_get.denied",
+        "list_get.omits_created_id"
+      ],
+      "rationale": "Removing the existing todo supports a successful DELETE and subsequent absence. The fixed authenticated lookup and list operationalize absence as class-level lookup rejection and missing ID. The exact codes are unstated."
+    }
+  },
+  "7": {
+    "precise": {
+      "supported": [
+        "delete.http_404",
+        "delete.denied"
+      ],
+      "rationale": "The DELETE for a missing todo explicitly returns 404."
+    },
+    "vague": {
+      "supported": [
+        "delete.denied"
+      ],
+      "rationale": "A failing response for a missing todo is interpreted as a 4xx rejection. No exact code is given."
+    }
+  },
+  "9": {
+    "precise": {
+      "supported": [
+        "put.http_200",
+        "put.success",
+        "follow_get.success",
+        "follow_get.updated_title",
+        "follow_get.complete"
+      ],
+      "rationale": "The PUT explicitly returns 200. The subsequent GET must be successful and expose the new title and completion state. The text does not separately specify an exact GET code or returned ID field."
+    },
+    "vague": {
+      "supported": [
+        "put.success",
+        "follow_get.success",
+        "follow_get.updated_title",
+        "follow_get.complete"
+      ],
+      "rationale": "Correctly changing the fields supports successful update and successful observation of the requested title and completion changes in the fixed follow-up GET. Exact status and the returned ID field are unspecified."
+    }
+  },
+  "10": {
+    "precise": {
+      "supported": [
+        "put.http_400",
+        "put.denied"
+      ],
+      "rationale": "The PUT with distinct path and body IDs explicitly returns 400."
+    },
+    "vague": {
+      "supported": [
+        "put.denied"
+      ],
+      "rationale": "Bad request is interpreted as a class-level rejection under the default explicit-number policy. The alternative policy interprets the standard phrase as exact 400. No postcondition is stated."
+    }
+  }
+}

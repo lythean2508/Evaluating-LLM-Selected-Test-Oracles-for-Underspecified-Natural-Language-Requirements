@@ -1,0 +1,58 @@
+{
+  "strict_observation": {
+    "description": "Require explicitly described observations for disputed inferred fields, steps, and lookup outcomes.",
+    "remove": [
+      {
+        "id": 2,
+        "variant": "precise",
+        "checks": [
+          "post.title_validation_field"
+        ]
+      },
+      {
+        "id": 3,
+        "variant": "vague",
+        "checks": [
+          "get.same_id"
+        ]
+      },
+      {
+        "id": 6,
+        "variant": "precise",
+        "checks": [
+          "list_get.omits_created_id"
+        ]
+      },
+      {
+        "id": 6,
+        "variant": "vague",
+        "checks": [
+          "delete.success",
+          "follow_get.denied"
+        ]
+      },
+      {
+        "id": 9,
+        "variant": "vague",
+        "checks": [
+          "put.success",
+          "follow_get.success"
+        ]
+      }
+    ],
+    "add": []
+  },
+  "standard_bad_request": {
+    "description": "Interpret “returns bad request” as the standard HTTP 400 response name for the measured PUT.",
+    "remove": [],
+    "add": [
+      {
+        "id": 10,
+        "variant": "vague",
+        "checks": [
+          "put.http_400"
+        ]
+      }
+    ]
+  }
+}
