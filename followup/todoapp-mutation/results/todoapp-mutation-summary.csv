@@ -1,0 +1,9 @@
+﻿variant,model,method,requirements,suites,candidate_count,selected_count,supported_available,supported_selected,unsupported_selected,empty,original_compatible,qualified,mutant_opportunities,observable_full,observable_status,observable_body_or_state_only,compatible_detections,qualified_detections,status_supported_available,body_supported_available,state_supported_available,status_supported_selected,body_supported_selected,state_supported_selected,raw_supported,distinct_fixture_mutants,qualified_distinct_fixture_mutants,distinct_observable_full,distinct_observable_status,distinct_observable_body_or_state_only
+precise,qwen-7b,rules,7,7,81,14,25,13,1,0,6,6,12,12,7,5,5,5,17,5,3,13,0,0,,12,5,12,7,5
+precise,qwen-7b,llm,7,21,243,102,75,56,46,0,0,0,36,36,21,15,0,0,51,15,9,35,12,9,56,12,0,12,7,5
+precise,qwen-7b,llm+gate,7,21,243,29,75,26,3,2,16,16,36,36,21,15,13,13,51,15,9,26,0,0,56,12,5,12,7,5
+precise,qwen-7b,llm_status_only,7,21,243,78,75,35,43,0,0,0,36,36,21,15,0,0,51,15,9,35,0,0,56,12,0,12,7,5
+vague,qwen-7b,rules,7,7,81,1,14,1,0,6,1,1,12,10,7,3,1,1,10,1,3,1,0,0,,12,1,10,7,3
+vague,qwen-7b,llm,7,21,243,98,42,38,60,0,1,0,36,30,21,9,1,0,30,3,9,27,3,8,38,12,0,10,7,3
+vague,qwen-7b,llm+gate,7,21,243,0,42,0,0,21,0,0,36,30,21,9,0,0,30,3,9,0,0,0,38,12,0,10,7,3
+vague,qwen-7b,llm_status_only,7,21,243,75,42,27,48,0,1,0,36,30,21,9,1,0,30,3,9,27,0,0,38,12,0,10,7,3

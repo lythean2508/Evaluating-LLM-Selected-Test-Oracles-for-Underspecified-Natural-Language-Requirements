@@ -1,14 +1,15 @@
 # Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements
 
-[Manuscript source (`paper.tex`)](paper.tex) | [Compiled manuscript PDF (`paper.pdf`)](paper.pdf) | [Current replication release (v1.5.4)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.5.4) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
+[Manuscript source (`paper.tex`)](paper.tex) | [Compiled manuscript PDF (`paper.pdf`)](paper.pdf) | [Current replication release (v1.6.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.6.0) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
 
 This repository contains the manuscript and frozen evidence for a diagnostic study of requirement-supported assertion selection. The primary evaluation compares three quantized Qwen2.5 models, deterministic lexical rules, and their intersection on fixed REST API assertion menus on one Windows laptop with the pinned Vulkan build. The archived CPU and threshold pilots remain available as supplemental checks.
 
-The repository and release ZIP are publicly accessible on GitHub. Release v1.5.4 clarifies the API information visible to the models for vague R34. Release v1.5.3 fixed offline verification under Windows short paths, documented the raters' reasoning for vague R34, and named the two rule files frozen before TodoApp screening. Release v1.5.2 added the original annotation rubric, its English translation, and retention under the unanimous labels. The paired Qwen2.5-14B run and the anonymized ratings were introduced in v1.5.0 and v1.5.1, respectively.
+The repository and release ZIP are publicly accessible on GitHub. Release v1.6.0 adds the execution-backed TodoApp study with step-indexed response-body and state assertions. Release v1.5.4 clarified the API information visible to the models for vague R34. Release v1.5.3 fixed offline verification under Windows short paths, documented the raters' reasoning for vague R34, and named the two rule files frozen before TodoApp screening. Release v1.5.2 added the original annotation rubric, its English translation, and retention under the unanimous labels. The paired Qwen2.5-14B run and the anonymized ratings were introduced in v1.5.0 and v1.5.1, respectively.
 
 Version 1.0.0 preserves the two original pilots as published on 20 November 2026. Version 1.1.1 added the paired Qwen 0.5B/7B Vulkan experiments, held-out TodoApp frozen-rule transfer, and eight-policy label sensitivity analysis. The **v1.2.0 release** (25 November 2026) preserves all frozen experimental archives byte-for-byte while harmonizing CPU vs. Vulkan reporting across Abstract/Results/Conclusion, tabulating all 144 controlled completions (including complete `exact` mutation kills and structural ambiguity breakdowns), adding unvetted compatible-kill and four-part partition tables for RQ4, analyzing cross-step scope leakage on TodoApp `DELETE`, upgrading Figure 1 to vector TikZ, and expanding the bibliography to 48 entries. Version 1.3.0 adds reference-pruned detection, diagnostic baselines, and the revised analysis of support and suite qualification.
 
-- [Paired API follow-up (`followup/README.md`)](followup/README.md): Qwen2.5-Instruct at 0.5B, 7B, and 14B under Vulkan, frozen-rule transfer to four held-out TodoApp pairs, and eight-policy sensitivity replay.
+- [Paired API follow-up (`followup/README.md`)](followup/README.md) documents Qwen2.5-Instruct at 0.5B, 7B, and 14B, the archived four-pair TodoApp status study, and eight-policy sensitivity replay.
+- [TodoApp mutation study](followup/todoapp-mutation/README.md) documents frozen fixtures and labels, local observations, step-indexed results and offline replay.
 - [Annotated source guide in Vietnamese (`SOURCES.md`)](SOURCES.md) maps the study claims to replication files and documents all 53 references.
 - [Comparison with closest work (`RELATED-WORK.md`)](RELATED-WORK.md): contrasts selective assertion gating with closest 2024–2026 oracle, abstention, and requirements-gating studies.
 - [Validation record (`VALIDATION.md`)](VALIDATION.md): documents regeneration of 120 model masks and live Docker re-observation of all 23 FastAPI cases.
@@ -21,7 +22,7 @@ Use Python 3.12 or later from the repository root:
 python verify_all.py --output verification-run
 ```
 
-This command verifies 89 SHA-256 digests and reproduces 17 CSVs, including human rating agreement and FastAPI rescoring, as well as the archived pilot scores.
+This command verifies the published SHA-256 manifest and reproduces the 17 previous follow-up CSVs, three TodoApp mutation CSVs, and both pilot scores from saved observations and model responses.
 
 To replay only the original v1.0.0 archives (`verify_paper_results.py`, `replication-controlled-pilot.zip`, and `replication-restestbench-pilot.zip`):
 

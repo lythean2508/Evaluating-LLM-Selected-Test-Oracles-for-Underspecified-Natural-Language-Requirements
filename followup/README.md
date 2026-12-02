@@ -1,6 +1,6 @@
 # Model size and frozen rules results
 
-This follow-up runs Qwen2.5-Instruct at 0.5B, 7B, and 14B on paired API tasks. Each model has 36 completions on the six original FastAPI pairs and 24 on four held-out TodoApp pairs. FastAPI scoring reuses the original service and mutant observations. TodoApp scoring evaluates whether a selected status assertion follows from the visible requirement and its fixed scenario.
+This follow-up runs Qwen2.5-Instruct at 0.5B, 7B, and 14B on paired API tasks. Each model has 36 completions on the six original FastAPI pairs and 24 on four held-out TodoApp pairs. FastAPI scoring reuses the original service and mutant observations. The archived TodoApp stage evaluates status assertions. The [separate TodoApp mutation study](todoapp-mutation/README.md) adds seven pairs with executed reference and mutant observations and step-indexed status, response-body, and state checks.
 
 ## Scope and evidence
 

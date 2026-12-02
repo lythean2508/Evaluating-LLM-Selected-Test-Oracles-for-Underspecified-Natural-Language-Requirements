@@ -124,3 +124,29 @@ We score the saved masks after deleting none, half (rounded down per scenario), 
 Two study coauthors independently rated the same 88 FastAPI requirement-variant and assertion pairs using the visible requirement, the fixed scenario, and a shared binary rubric. The artifact includes the original rubric and an English translation (\nolinkurl{followup/annotation-rubric.md}). The study coordinator confirmed that each rater submitted labels and rationales separately before any discussion between them, and that neither had seen the baseline labels or AI ratings. The two raters agreed on all 88 items before any reconciliation, with 44 jointly supported, 44 jointly unsupported, and zero disagreements. Observed agreement was 100\%, expected agreement was 50\%, and unweighted Cohen's $\kappa$ was 1.000 \cite{cohen1960}.
 
 The two raters' unanimous labels agree with 87 of the 88 frozen labels. For vague R34, both raters support \texttt{can\_login} based on the scenario's credential check. The candidate mentions token receipt. The model prompts include an OpenAPI excerpt that covers signup only. The full specification defines the separate login response schema. The vague requirement leaves token receipt implicit, and the gate omits this check. We re-score the saved suites and HTTP observations under their labels as a separate sensitivity analysis. For vague FastAPI, the supported denominator increases from 48 to 51 across three seeds, and the observable mutant denominator increases from 39 to 42. In order of model size (0.5B, 7B, and 14B), filtering retains 18/32, 20/39, and 24/43 of the supported assertions selected by the raw models. Filtered coverage is 18/51, 20/51, and 24/51. Filtered qualified detections remain 22/51, 21/51, and 24/51 using the full associated mutant denominator. Reference-pruned detections increase to 30/51, 32/51, and 40/51. All precise labels and scores match the baseline.
+
+\subsection{Step-Indexed TodoApp Mutation Study}
+\label{sec:todoapp-mutation}
+We extend the four archived TodoApp status cases with missing-item retrieval (R4), missing-item deletion (R7), and a mismatched-ID update (R10). The seven paired menus contain 81 candidates: 72 status, five response-body, and four API-visible state checks. Each candidate refers to one request; checks after DELETE or PUT can observe absence or persistence. Menus and support rationales were frozen before collecting the new model outputs and mutation observations. Codex drafted the single interpretation from the visible requirements, fixtures, and the announced support rubric. Exact status codes and messages require sufficiently specific wording. The accompanying policies vary disputed inferences while retaining the same runs and observations.
+
+We collected 42 suites with Qwen2.5-7B-Instruct on the pinned Vulkan runtime. Both wording variants use the same fixture, menu and schema excerpts, with seeds 11, 23 and 47. We give the unchanged lexical selector access to the full requirement text and map its predicates to matching primary-step status checks. It abstains on the rest of the menu. We compare the full model suite with its status-only subset across all steps, holding its sampled choices fixed. Qualified detections require a nonempty suite of supported assertions passing on the original and at least one failed assertion on the mutant. The per-requirement artifact also records distinct mutants and each selected assertion's step and kind.
+
+The unmodified TodoApp and all 12 associated CRUD mutants were built from the pinned source with .NET SDK 9.0.200. Each reference fixture and fixture--mutant pair ran twice on loopback with fresh SQLite state. All 38 normalized traces matched within their repeat pairs, and a separate offline evaluator reproduced every predicate from the saved statuses and response bodies. Every check supported by the primary labels passes on the reference. For either wording, supported status checks across all observed steps distinguish 7/12 distinct mutants. Adding supported response-body and state checks raises this to 12/12 on precise and 10/12 on vague text. Two update mutants leave the status sequence unchanged while the later GET exposes a missed title or completion update. One deletion mutant returns DELETE 200 but leaves the item retrievable and present in the collection.
+
+\begin{table}[t]
+\centering\small
+\caption{Qualified detections on seven TodoApp pairs under the primary support labels. Model rows count 12 mutants across three seeds. Rules run once. The status subset prunes each saved model mask to status checks on every measured step.}
+\label{tab:todoapp-mutant}
+\begin{tabular}{lrr}
+\toprule
+Selector & Precise & Vague \\
+\midrule
+LLM, full mask & 0/36 & 0/36 \\
+LLM, status subset & 0/36 & 0/36 \\
+LLM $\cap$ rules & 13/36 & 0/36 \\
+Rules, primary step & 5/12 & 1/12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:todoapp-mutant} shows a gap between observable differences and selected qualified tests. None of the 42 unfiltered model suites qualifies. The precise intersection detects five distinct mutants at least once, all of which the rules also detect. All 21 vague intersections are empty. Under the primary labels, no qualified model suite detects a mutant solely through a body or state check. Neither alternative policy changes the qualified-detection counts. The stricter policy reduces vague observability to 4/12 with status and 7/12 with the full menu, keeping a three-mutant difference.

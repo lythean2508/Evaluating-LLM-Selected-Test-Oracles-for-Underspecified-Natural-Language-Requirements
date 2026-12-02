@@ -1,0 +1,32 @@
+{
+  "model": "qwen-7b",
+  "weights_sha256": {
+    "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+    "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+  },
+  "llama_server_sha256": "7b387a07de66101629d8650a27ead8fbc2a355a9369c1e846def02213a9b0e84",
+  "llama_cpp_revision": "74d4f5b0",
+  "runtime_flags": [
+    "-t",
+    "4",
+    "-c",
+    "2048",
+    "-ngl",
+    "99",
+    "-np",
+    "1"
+  ],
+  "protocol_sha256": "90826d3952ddfd63d2b69331ac4cbbbe926bfd631b3c1319f21c72448d5db11d",
+  "seeds": [
+    11,
+    23,
+    47
+  ],
+  "sampling": {
+    "n_predict": 48,
+    "temperature": 0.3,
+    "top_k": 40,
+    "top_p": 0.95,
+    "cache_prompt": true
+  }
+}

@@ -14,6 +14,8 @@ Tài liệu này đối chiếu các nhận định về hai pilot và thực ng
 
 Lệnh `python verify_all.py --output verification-run` kiểm tra toàn bộ mã băm SHA-256 và tái tạo lại tất cả bảng tổng hợp của hai pilot gốc, thực nghiệm ghép cặp 0.5B/7B, tập giữ lại TodoApp, phân hoạch bốn phần và tám chính sách nhãn.
 
+Thực nghiệm phát hiện mutant mở rộng trên TodoApp dùng 7 cặp và 12 mutant từ đúng bản RESTestBench đã ghim. Assertion trạng thái có căn cứ phân biệt được 7/12 mutant ở mỗi cách diễn đạt. Sau khi bổ sung assertion nội dung và trạng thái có căn cứ, số mutant phân biệt được là 12/12 với yêu cầu chính xác và 10/12 với yêu cầu mơ hồ. Bảng kết quả ghi riêng số phát hiện của các suite đã chọn. [Giao thức và nguồn dữ liệu](followup/todoapp-mutation/README.md) · [Kết quả](followup/todoapp-mutation/results/todoapp-mutation-summary.csv)
+
 ## Hội nghị, workshop và tạp chí phù hợp
 
 | Nơi nộp | Mức phù hợp và lịch đã công bố | Nguồn chính thức |

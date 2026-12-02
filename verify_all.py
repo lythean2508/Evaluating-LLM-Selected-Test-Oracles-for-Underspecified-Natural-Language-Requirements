@@ -23,6 +23,21 @@ def verify_manifest():
     print(f'PASS: {len(entries)} published SHA-256 digests verified.', flush=True)
 
 
+def verify_todoapp_mutation(output):
+    study = ROOT / 'followup/todoapp-mutation'
+    replay = output / 'todoapp-mutation'
+    subprocess.run([sys.executable, str(study / 'verify_observations.py'), '--study', str(study)],
+                   check=True, cwd=ROOT)
+    subprocess.run([sys.executable, str(study / 'run_todoapp_mutation.py'), 'score',
+                    '--repository', str(ROOT), '--study', str(study), '--output', str(replay)],
+                   check=True, cwd=ROOT)
+    for name in ('todoapp-mutation-suites.csv', 'todoapp-mutation-summary.csv',
+                 'todoapp-mutation-by-requirement.csv', 'todoapp-mutation-replay.json'):
+        if (study / 'results' / name).read_bytes() != (replay / name).read_bytes():
+            raise ValueError(f'Replayed TodoApp mutation file differs: {name}')
+        print(f'MATCH: {name}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
@@ -40,7 +55,8 @@ def main():
         if expected.read_bytes() != fresh.read_bytes():
             raise ValueError(f'Replayed CSV differs: {expected.name}')
         print(f'MATCH: {expected.name}')
-    print('PASS: archived pilots, paired follow-up, sensitivity, and diagnostics reproduced.')
+    verify_todoapp_mutation(output)
+    print('PASS: archived pilots, paired follow-up, sensitivity, diagnostics, and TodoApp mutation results reproduced.')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,144 @@
+{
+  "upstream_revision": "4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae",
+  "protocol_sha256": "90826d3952ddfd63d2b69331ac4cbbbe926bfd631b3c1319f21c72448d5db11d",
+  "runtime_version": "9.0.200",
+  "reference_assembly_sha256": "c1b26478849d025364cfee110ef8f7e09c7b04d7f130c8d64fdcc8db33fc0ecc",
+  "repeats": [
+    1,
+    2
+  ],
+  "mutants": [
+    {
+      "id": 2,
+      "mutant": "R2-M1",
+      "definition_index": 1,
+      "source_path": "data/requirements/todoapp/requirement_2.json",
+      "source_sha256": "42a7f3c43a90757aac91f319ae286c03f5d9ce3351610965ea9293339ca50411",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "ef1aa8a1c04bda75be9392f4d5b679d494d4085d6a85ca0bf8458b22389af1ce",
+      "assembly_sha256": "c0e0bcd843bc6715e189c50702e81d3f5f8dc1b022d4efe79b10addee4b3d120"
+    },
+    {
+      "id": 2,
+      "mutant": "R2-M2",
+      "definition_index": 2,
+      "source_path": "data/requirements/todoapp/requirement_2.json",
+      "source_sha256": "42a7f3c43a90757aac91f319ae286c03f5d9ce3351610965ea9293339ca50411",
+      "status": "observed_twice",
+      "file_sha256_original": "112af8f2e812844a6775319d3a7cde7fd3d39d260745d40b75343eb57f2f677f",
+      "file_sha256_applied": "c4c0dbda1dd5594b3dafe63401149cae94f21e6230a823afaf5b8e913b59474b",
+      "assembly_sha256": "c5351febd1f215dcafc49c5fc23e7cc70ceae22cf668cae3ea2cb0c719b9fb80"
+    },
+    {
+      "id": 3,
+      "mutant": "R3-M1",
+      "definition_index": 1,
+      "source_path": "data/requirements/todoapp/requirement_3.json",
+      "source_sha256": "efd75e7da29b7de8df10a25661257b1f3c12bc698f3eacc69ebb83322b3812c2",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "992700dd3bf15db7668cda27da38d452d8df7c347dd218767df5847e8f9a5a61",
+      "assembly_sha256": "f053eebd139faee36dedcaaa67d77417496cdedaf2083486f16bd1feca11b83a"
+    },
+    {
+      "id": 3,
+      "mutant": "R3-M2",
+      "definition_index": 2,
+      "source_path": "data/requirements/todoapp/requirement_3.json",
+      "source_sha256": "efd75e7da29b7de8df10a25661257b1f3c12bc698f3eacc69ebb83322b3812c2",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "f05b216880698468d79f84f506f20581696784b3e2ae4caf48479c1fdd9f428c",
+      "assembly_sha256": "7f1f9f19a55d48feea57d148394cd798c7090634551ec998500dcbc939023120"
+    },
+    {
+      "id": 4,
+      "mutant": "R4-M1",
+      "definition_index": 1,
+      "source_path": "data/requirements/todoapp/requirement_4.json",
+      "source_sha256": "88f36328dc09e63e9ca6b933f30482837c5d4ac0ebeef85f643f0c60b2e27b41",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "ad3722ee306f438161467db6227e6aefea52048e58874d471dc2ba81d2afb152",
+      "assembly_sha256": "e1997c2ef4637227d3e10b6f8875bd79e280255cac4cb4bc360630661a53a8bd"
+    },
+    {
+      "id": 6,
+      "mutant": "R6-M1",
+      "definition_index": 1,
+      "source_path": "data/requirements/todoapp/requirement_6.json",
+      "source_sha256": "8727bfd9e016eb9a1cd95c34ea7eefd6a317aa004e7c9d6d69af3f0d10e65eb4",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "978b6c5be6182868d8ba20685a75c41878ccde2bacd9bcc697f015f28926761b",
+      "assembly_sha256": "4bf3205fbf9a2110329071e052b19f965ca5083f5c4d274d1d80493375b2fdc9"
+    },
+    {
+      "id": 6,
+      "mutant": "R6-M2",
+      "definition_index": 2,
+      "source_path": "data/requirements/todoapp/requirement_6.json",
+      "source_sha256": "8727bfd9e016eb9a1cd95c34ea7eefd6a317aa004e7c9d6d69af3f0d10e65eb4",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "6708894376c227d7a957d1ba5a2aa18f8df08e64bb365fc565b217f3bd154a13",
+      "assembly_sha256": "c05e5cde558bbd323a1bddd4229142686b063c2586b07eb5c6fe014815893b74"
+    },
+    {
+      "id": 7,
+      "mutant": "R7-M1",
+      "definition_index": 1,
+      "source_path": "data/requirements/todoapp/requirement_7.json",
+      "source_sha256": "95b241a3f2fbe2c386382c32d04b5c2d17a417e6f5720d2085fd4f366bf98bfc",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "5ce1598a2cc4107d6d63668621c66cd8c04458e34db59bdb4b1a9a8dc87347d0",
+      "assembly_sha256": "57bb20e4fd92dcb4b53fb5728e60cbee9a54729736331f535d58f9fe42840892"
+    },
+    {
+      "id": 9,
+      "mutant": "R9-M1",
+      "definition_index": 1,
+      "source_path": "data/requirements/todoapp/requirement_9.json",
+      "source_sha256": "a48518fe8d9016ea7b38b5e778b8cdb803f088e3eb7ddde763c680d8eb4f1e5e",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "0a2f10a1fa8524e771bdba79445bb205e757b91a711d32351cf31e5bb57bd19e",
+      "assembly_sha256": "bfb6c8e499146d5827aa624429b5b2e4da2fe677ea1cfa774c1d55a88490c17d"
+    },
+    {
+      "id": 9,
+      "mutant": "R9-M2",
+      "definition_index": 2,
+      "source_path": "data/requirements/todoapp/requirement_9.json",
+      "source_sha256": "a48518fe8d9016ea7b38b5e778b8cdb803f088e3eb7ddde763c680d8eb4f1e5e",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "7f93e5af2ae91fcbd8ed23c302f361e368818a6dbb7d5af162b26059a5a6886d",
+      "assembly_sha256": "927ef3d2ecfae0a37852b146a8d2dd65bd6db1b21a99be7c8f3ff169262bd56e"
+    },
+    {
+      "id": 9,
+      "mutant": "R9-M3",
+      "definition_index": 3,
+      "source_path": "data/requirements/todoapp/requirement_9.json",
+      "source_sha256": "a48518fe8d9016ea7b38b5e778b8cdb803f088e3eb7ddde763c680d8eb4f1e5e",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "23910f844c2162291f6644637bdb4aeb0b8089bbc218694a6b7b823c05dc6d29",
+      "assembly_sha256": "9b4e8a6e7802be98362d7ed28e5994c468acd96bdf737cf37814882ee253a227"
+    },
+    {
+      "id": 10,
+      "mutant": "R10-M1",
+      "definition_index": 1,
+      "source_path": "data/requirements/todoapp/requirement_10.json",
+      "source_sha256": "de60274436fe693d0fb5c7c37538b29444d45385284275014981dcd4956b8a98",
+      "status": "observed_twice",
+      "file_sha256_original": "05bcf26c8e525cca0fe5a1889217da9d64708301c90551081485d7073a9fd136",
+      "file_sha256_applied": "a3211a836e430e8ce70c873fc619c2d64fde02eeb61fb6ac24de5accaab687cc",
+      "assembly_sha256": "205f00474644f7fc0f0e8fd21f6c29ed95d3aa0ce5a7a0fc8cebc9da51d6919d"
+    }
+  ]
+}
