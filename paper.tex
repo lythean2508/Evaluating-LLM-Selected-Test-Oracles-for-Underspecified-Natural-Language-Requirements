@@ -254,7 +254,7 @@ The TodoApp status study exposes an empty-rule bottleneck and a cross-step misma
 The SmolLM2 and Gemini runs extend the retention finding on the archived tasks, and the precise TodoApp deletion case shows that the shared error depends on the selector. The semantic gate reduces empty suites and admits unsupported checks on vague TodoApp, while qualified detections fall on vague FastAPI. These findings support evaluating abstention, requirement support, and mutation adequacy together.
 
 \section*{Data Availability Statement}
-The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{public replication repository} contains the manuscript, archived inputs and observations, model outputs, anonymized FastAPI ratings, and deterministic analysis scripts. \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.7.0}{Release v1.7.0} includes the TodoApp fixtures and replays for the local and hosted model comparisons and semantic validator. Release v1.0.0 preserves the original pilots.
+The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{public replication repository} contains the manuscript, archived inputs and observations, model outputs, anonymized FastAPI ratings, and deterministic analysis scripts. \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.7.1}{Release v1.7.1} includes the TodoApp fixtures and replays for the local and hosted model comparisons and semantic validator. Release v1.0.0 preserves the original pilots.
 
 \section*{Acknowledgment}
 This research was supported by The VNUHCM-University of Information Technology's Scientific Research Support Fund.
@@ -378,11 +378,13 @@ Total & 17/48 & 12/18 & 19/51\\
 \end{tabular}
 \end{table}
 
+% Keep the appendix heading, table, and reading note in the same column.
+\noindent\begin{minipage}{\columnwidth}
 \section{Omitting One FastAPI Requirement}
-\begin{table}[t]
-\caption{Vague FastAPI qualified detections after omitting each requirement in turn.}
+{\centering
+\captionof{table}{Vague FastAPI qualified detections after omitting each requirement in turn.}
 \label{tab:leave-one-requirement-out}
-\centering\small
+\small
 \begin{tabular}{lrrr}
 \toprule
 Omitted requirement & 0.5B & 7B & 14B\\
@@ -396,7 +398,10 @@ R13 & 16/42 & 17/42 & 18/42\\
 R34 & 22/42 & 18/42 & 21/42\\
 \bottomrule
 \end{tabular}
-\end{table}
+\par}
+\smallskip
+\noindent Each cell gives filtered qualified detections over mutant opportunities across three seeds, with \emph{None} including all six requirements and each other row excluding the named one.
+\end{minipage}\par
 
 \section{Replaying the Stored Evidence}
 \label{app:replay}
