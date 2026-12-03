@@ -240,16 +240,19 @@ The experiments cover English text, 12 synthetic pairs, six purposive FastAPI pa
 \section{Reproducibility}
 The replication repository provides all prompts, raw completions, HTTP observations, frozen-rule hashes, sensitivity scripts, and portable Docker demonstration sources across three verification tiers: deterministic \emph{rescoring} (\nolinkurl{verify_all.py} and \nolinkurl{verify_paper_results.py}), local LLM \emph{regeneration} (\nolinkurl{followup/run_api.py} with pinned GGUF and \texttt{llama.cpp} SHA-256 digests in \nolinkurl{followup/environment.json}), and isolated \emph{live HTTP execution} (\nolinkurl{http_demo.py}). Appendix~\ref{app:replay} details the replay commands.
 
+% AI-use disclosure for the IEEE acknowledgment.
+OpenAI Codex assisted with manuscript drafting and editing, implementation of the replication scripts, and drafting the TodoApp support rubric and labels before data collection (Section~\ref{sec:todoapp-mutation}). Google Gemini assisted with earlier manuscript editing and repository checks.
+
 \section{Conclusion}
 We evaluated a lexical agreement filter as a diagnostic for assertion selection under underspecification. Under the original FastAPI labels, filtering removes unsupported choices and also excludes supported choices outside the rules. On the vague requirements used to develop the rules, rules alone achieve $10/17$ qualified detections in one pass under the original labels. The filtered models detect 8, 10, and 8 distinct vague mutants at least once across three seeds. The detection counts depend on the requirements and the interpretation policy. At 14B, lexical filtering excludes 18 out of the 42 supported selections made on vague FastAPI requirements.
 
 The TodoApp status study exposes an empty-rule bottleneck and a cross-step mismatch. In the mutation extension, step-indexed body and state assertions make additional mutants distinguishable in the supported menu. Under the primary labels, the 7B model does not achieve qualified detections from those additional checks. This gap motivates step-scoped selection and independent TodoApp support ratings.
 
 \section*{Data Availability Statement}
-The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{public replication repository} contains the manuscript, archived inputs and observations, paired completions, anonymized FastAPI ratings, the rating rubric and R34 notes, and deterministic analysis scripts. \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.6.3}{Release v1.6.3} includes the TodoApp fixtures, support rationales, execution observations, and replay. Release v1.0.0 preserves the original pilots.
+The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{public replication repository} contains the manuscript, archived inputs and observations, paired completions, anonymized FastAPI ratings, the rating rubric and R34 notes, and deterministic analysis scripts. \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.6.4}{Release v1.6.4} includes the TodoApp fixtures, support rationales, execution observations, and replay. Release v1.0.0 preserves the original pilots.
 
 \section*{Acknowledgment}
-OpenAI Codex assisted with manuscript drafting and editing, implementation of the replication scripts, and drafting the TodoApp support rubric and labels before data collection (Section~\ref{sec:todoapp-mutation}). Google Gemini assisted with earlier manuscript editing and repository checks.
+This research was supported by The VNUHCM-University of Information Technology's Scientific Research Support Fund.
 
 \appendix
 \section{Archived CPU Controls}
