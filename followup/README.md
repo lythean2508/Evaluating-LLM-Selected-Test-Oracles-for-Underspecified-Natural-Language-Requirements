@@ -2,6 +2,8 @@
 
 This follow-up runs Qwen2.5-Instruct at 0.5B, 7B, and 14B on paired API tasks. Each model has 36 completions on the six original FastAPI pairs and 24 on four held-out TodoApp pairs. FastAPI scoring reuses the original service and mutant observations. The archived TodoApp stage evaluates status assertions. The [separate TodoApp mutation study](todoapp-mutation/README.md) adds seven pairs with executed reference and mutant observations and step-indexed status, response-body, and state checks.
 
+The [SmolLM2 comparison](multimodel/README.md) repeats the six FastAPI and four TodoApp status-only tasks with another local model family. The [hosted Gemini comparison](multimodel/commercial/README.md) repeats the same cases through the Gemini API. The [semantic-validator comparison](semantic-validator/README.md) applies a second gate to the archived Qwen choices on those same cases.
+
 ## Scope and evidence
 
 - [Protocol freeze](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/commit/54e9872988ad72da2082a1e876759c48decfb5b0) records SHA-256 digests for `api/restest-extension/design.py` and `controlled/study.py` and the selection criteria before the TodoApp text was screened.

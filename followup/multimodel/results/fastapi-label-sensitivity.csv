@@ -1,0 +1,13 @@
+label_set,model,variant,method,suites,selected,supported_available,supported_selected,unsupported_selected,qualified_suites,qualified_detections,mutant_opportunities,observable_mutant_opportunities,reference_pruned_detections
+baseline,smollm2-1.7b,precise,llm,18,32,81,26,6,4,4,51,51,16
+baseline,smollm2-1.7b,precise,llm+gate,18,26,81,26,0,9,16,51,51,
+baseline,rules,precise,rules,6,27,27,27,0,6,17,17,17,
+baseline,smollm2-1.7b,vague,llm,18,43,48,21,22,0,0,51,39,16
+baseline,smollm2-1.7b,vague,llm+gate,18,8,48,8,0,7,8,51,39,
+baseline,rules,vague,rules,6,9,16,9,0,6,10,17,13,
+human_consensus,smollm2-1.7b,precise,llm,18,32,81,26,6,4,4,51,51,16
+human_consensus,smollm2-1.7b,precise,llm+gate,18,26,81,26,0,9,16,51,51,
+human_consensus,rules,precise,rules,6,27,27,27,0,6,17,17,17,
+human_consensus,smollm2-1.7b,vague,llm,18,43,51,23,20,0,0,51,42,18
+human_consensus,smollm2-1.7b,vague,llm+gate,18,8,51,8,0,7,8,51,42,
+human_consensus,rules,vague,rules,6,9,17,9,0,6,10,17,14,

@@ -1,0 +1,7 @@
+model,id,seed_evaluations,supported_selected,supported_available,killed_if_qualified,mutants
+smollm2-1.7b,2,3,3,15,3,9
+smollm2-1.7b,3,3,0,6,0,6
+smollm2-1.7b,4,3,0,3,0,9
+smollm2-1.7b,6,3,2,15,2,9
+smollm2-1.7b,13,3,0,6,0,9
+smollm2-1.7b,34,3,3,3,3,9

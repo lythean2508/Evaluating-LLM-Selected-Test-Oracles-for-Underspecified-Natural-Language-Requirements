@@ -1,0 +1,44 @@
+{
+  "model": {
+    "alias": "smollm2-1.7b",
+    "name": "SmolLM2-1.7B-Instruct",
+    "quantization": "Q4_K_M",
+    "license": "Apache-2.0",
+    "source": "HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF",
+    "revision": "2d4a76a30b4af41ecd395c35725ac11688d4cfe4",
+    "path": "smollm2-1.7b-instruct-q4_k_m.gguf",
+    "size": 1055609536,
+    "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33"
+  },
+  "runtime": {
+    "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b5046",
+    "revision": "74d4f5b0",
+    "asset": "llama-b5046-bin-win-vulkan-x64.zip",
+    "asset_sha256": "41733c0015c96e513e61058527695047ebfdeb87223e013d3e91666e08265aa4",
+    "server_sha256": "7b387a07de66101629d8650a27ead8fbc2a355a9369c1e846def02213a9b0e84",
+    "cpu": "Intel Core i7-13620H",
+    "gpu": "Intel UHD Graphics",
+    "gpu_driver": "32.0.101.7076",
+    "runtime_options": [
+      "-t",
+      "4",
+      "-c",
+      "2048",
+      "-ngl",
+      "99",
+      "-np",
+      "1"
+    ],
+    "gpu_layers_offloaded": 25,
+    "runtime_layers_including_output": 25
+  },
+  "matched_native_prompts": 20,
+  "selections": {
+    "api": 36,
+    "heldout": 24
+  },
+  "archived_runs_sha256": {
+    "api": "51b9e01234859c611469a5c54462bbbec6d38048da4df7f74598e94558959d88",
+    "heldout": "354b7ca2d6535560174c237687f979fe1564a1eac6fd9d11e3f0ed22df3bf303"
+  }
+}

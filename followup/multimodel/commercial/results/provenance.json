@@ -1,0 +1,20 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "model_versions": {
+    "gemini-3.5-flash-lite": 60
+  },
+  "records_without_model_version": 0,
+  "records_with_response_id": 60,
+  "records": 60,
+  "repeats": [
+    1,
+    2,
+    3
+  ],
+  "run_sha256": "304112405768eb024894780951721f82fbb5d8b3307df4524aa0fb7332083be8",
+  "archived_inputs_sha256": {
+    "api": "3dfa25da3f2a41d1a77b686f3a0cfc777c9f8029b130503f4a656860db15b0b3",
+    "heldout": "963df6f7207f092b17727238ed3df109bc49b9fa37a91d72a30ee74072bcab22"
+  }
+}

@@ -1,0 +1,10 @@
+model,variant,method,suites,selected,supported_available,supported_selected,unsupported_available,unsupported_selected,empty,passes_original,qualified,mutants,observable_mutants,killed_if_passes_original,killed_if_qualified
+smollm2-1.7b,precise,llm,18,32,81,26,51,6,9,4,4,51,51,4,4
+smollm2-1.7b,precise,llm+gate,18,26,81,26,51,0,9,9,9,51,51,16,16
+smollm2-1.7b,precise,rules,6,27,27,27,17,0,0,6,6,17,17,17,17
+smollm2-1.7b,vague,llm,18,43,48,21,84,22,8,5,0,51,39,13,0
+smollm2-1.7b,vague,llm+gate,18,8,48,8,84,0,11,7,7,51,39,8,8
+smollm2-1.7b,vague,rules,6,9,16,9,28,0,0,6,6,17,13,10,10
+smollm2-1.7b,all,llm,36,75,129,47,135,28,17,9,4,102,90,17,4
+smollm2-1.7b,all,llm+gate,36,34,129,34,135,0,20,16,16,102,90,24,24
+smollm2-1.7b,all,rules,12,36,43,36,45,0,0,12,12,34,30,27,27

@@ -5,6 +5,7 @@ from hashlib import file_digest
 from pathlib import Path
 import subprocess
 import sys
+from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parent
 
@@ -38,6 +39,34 @@ def verify_todoapp_mutation(output):
         print(f'MATCH: {name}')
 
 
+def verify_exploratory_comparisons(output):
+    multimodel = ROOT / 'followup/multimodel'
+    replay = output / 'multimodel'
+    subprocess.run([sys.executable, str(multimodel / 'run-family-api.py'), 'score', '--output', str(replay)],
+                   check=True, cwd=ROOT)
+    for name in ('api-summary.csv', 'api-vague-filtered-by-requirement.csv', 'heldout-summary.csv',
+                 'fastapi-label-sensitivity.csv'):
+        if (multimodel / 'results' / name).read_bytes() != (replay / name).read_bytes():
+            raise ValueError(f'Replayed model-family comparison differs: {name}')
+        print(f'MATCH: multimodel/{name}')
+    semantic = ROOT / 'followup/semantic-validator'
+    subprocess.run([sys.executable, str(semantic / 'verify.py'), '--output', str(output / 'semantic-validator')],
+                   check=True, cwd=ROOT)
+
+
+def verify_hosted_comparison(output):
+    commercial = ROOT / 'followup/multimodel/commercial'
+    replay = output / f'gemini-{uuid4().hex}'
+    subprocess.run([sys.executable, str(commercial / 'gemini_pilot.py'), 'score',
+                    '--runs', str(commercial / 'runs.jsonl'), '--output', str(replay)],
+                   check=True, cwd=ROOT)
+    for name in ('provenance.json', 'api/comparison.csv', 'api/summary.csv',
+                 'heldout/comparison.csv', 'heldout/summary.csv'):
+        if (commercial / 'results' / name).read_bytes() != (replay / name).read_bytes():
+            raise ValueError(f'Replayed Gemini comparison differs: {name}')
+        print(f'MATCH: commercial/{name}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
@@ -56,7 +85,9 @@ def main():
             raise ValueError(f'Replayed CSV differs: {expected.name}')
         print(f'MATCH: {expected.name}')
     verify_todoapp_mutation(output)
-    print('PASS: archived pilots, paired follow-up, sensitivity, diagnostics, and TodoApp mutation results reproduced.')
+    verify_exploratory_comparisons(output)
+    verify_hosted_comparison(output)
+    print('PASS: archived pilots and follow-up results, including all exploratory comparisons, reproduced.')
 
 
 if __name__ == '__main__':

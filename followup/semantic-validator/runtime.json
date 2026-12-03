@@ -1,0 +1,27 @@
+{
+  "server_command": [
+    "LLAMA_SERVER_PATH",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18913",
+    "-t",
+    "4",
+    "-c",
+    "2048",
+    "-ngl",
+    "99",
+    "-np",
+    "1",
+    "--alias",
+    "qwen-7b-semantic",
+    "-m",
+    "FIRST_GGUF_SHARD_PATH"
+  ],
+  "input_sha256": "04e3d56546a2e09d415375a43ccf9eab650fcf5b820e796bb91fa67bba4a8953",
+  "runtime_log_excerpt": [
+    "build: 5046 (74d4f5b0) with MSVC 19.43.34808.0 for x64",
+    "system info: n_threads = 4, n_threads_batch = 4, total_threads = 16",
+    "load_tensors: offloaded 29/29 layers to GPU"
+  ]
+}

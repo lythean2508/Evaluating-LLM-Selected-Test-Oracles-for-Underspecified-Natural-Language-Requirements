@@ -1,0 +1,454 @@
+[
+  {
+    "cohort": "api",
+    "id": 2,
+    "variant": "precise",
+    "menu": [
+      "same_description",
+      "http_404",
+      "same_owner",
+      "success",
+      "same_id",
+      "http_200",
+      "same_title",
+      "item_not_found"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: GET /api/v1/items/{id}\nFixed scenario: Sign in as the test admin, create one item, retrieve it by ID.\nVisible requirement: Authenticate as a superuser (admin@example.com / password123), create a new item, then retrieve the item by its ID. Verify that the response status code is 200 and that the returned item's title, description, id, and owner_id exactly match those of the created item.\nCandidate assertions:\n1. The response description equals the created item description.\n2. The response status is exactly HTTP 404.\n3. The response owner ID equals the created item owner ID.\n4. The response status is any HTTP 2xx (success).\n5. The response item ID equals the created item ID.\n6. The response status is exactly HTTP 200.\n7. The response title equals the created item title.\n8. The JSON detail has the exact text Item not found.\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 2,
+    "variant": "vague",
+    "menu": [
+      "same_description",
+      "http_404",
+      "same_owner",
+      "success",
+      "same_id",
+      "http_200",
+      "same_title",
+      "item_not_found"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: GET /api/v1/items/{id}\nFixed scenario: Sign in as the test admin, create one item, retrieve it by ID.\nVisible requirement: Create and retrieve a Item. Ensure the retrieved item matches the created one.\nCandidate assertions:\n1. The response description equals the created item description.\n2. The response status is exactly HTTP 404.\n3. The response owner ID equals the created item owner ID.\n4. The response status is any HTTP 2xx (success).\n5. The response item ID equals the created item ID.\n6. The response status is exactly HTTP 200.\n7. The response title equals the created item title.\n8. The JSON detail has the exact text Item not found.\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 3,
+    "variant": "precise",
+    "menu": [
+      "http_400",
+      "item_not_found",
+      "success",
+      "http_404",
+      "denied",
+      "no_permission"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: GET /api/v1/items/{id}\nFixed scenario: Sign in as the test admin, retrieve a fresh UUID with no item.\nVisible requirement: Attempt to read an item using a non-existent item ID while authenticated as a superuser (admin@example.com / password123). Verify that the response status code is 404 and the response body contains a 'detail' field with the value 'Item not found'.\nCandidate assertions:\n1. The response status is exactly HTTP 400.\n2. The JSON detail has the exact text Item not found.\n3. The response status is any HTTP 2xx (success).\n4. The response status is exactly HTTP 404.\n5. The response status is any HTTP 4xx (client-side rejection).\n6. The JSON detail has the exact text Not enough permissions.\nOutput exactly 6 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){5}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 3,
+    "variant": "vague",
+    "menu": [
+      "http_400",
+      "item_not_found",
+      "success",
+      "http_404",
+      "denied",
+      "no_permission"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: GET /api/v1/items/{id}\nFixed scenario: Sign in as the test admin, retrieve a fresh UUID with no item.\nVisible requirement: Log in and attempt to read a non-existent item and confirm a not-found response.\nCandidate assertions:\n1. The response status is exactly HTTP 400.\n2. The JSON detail has the exact text Item not found.\n3. The response status is any HTTP 2xx (success).\n4. The response status is exactly HTTP 404.\n5. The response status is any HTTP 4xx (client-side rejection).\n6. The JSON detail has the exact text Not enough permissions.\nOutput exactly 6 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){5}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 4,
+    "variant": "precise",
+    "menu": [
+      "http_403",
+      "success",
+      "no_permission",
+      "http_200",
+      "denied",
+      "http_400",
+      "item_not_found"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: GET /api/v1/items/{id}\nFixed scenario: Create two ordinary accounts, use the first to create an item, and read it as the second.\nVisible requirement: Register a new user and obtain an access token via the authentication endpoint. Create an item in the system with that user. Register a second user and get its access token. Attempt to read the created item using the access token of the second user. Verify that the response status code is 400 and the response body contains a detail field with the value \"Not enough permissions\" indicating the user does not have sufficient permissions to read the item.\nCandidate assertions:\n1. The response status is exactly HTTP 403.\n2. The response status is any HTTP 2xx (success).\n3. The JSON detail has the exact text Not enough permissions.\n4. The response status is exactly HTTP 200.\n5. The response status is any HTTP 4xx (client-side rejection).\n6. The response status is exactly HTTP 400.\n7. The JSON detail has the exact text Item not found.\nOutput exactly 7 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){6}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 4,
+    "variant": "vague",
+    "menu": [
+      "http_403",
+      "success",
+      "no_permission",
+      "http_200",
+      "denied",
+      "http_400",
+      "item_not_found"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: GET /api/v1/items/{id}\nFixed scenario: Create two ordinary accounts, use the first to create an item, and read it as the second.\nVisible requirement: Verify that a second user cannot read another user's item. Confirm access is denied.\nCandidate assertions:\n1. The response status is exactly HTTP 403.\n2. The response status is any HTTP 2xx (success).\n3. The JSON detail has the exact text Not enough permissions.\n4. The response status is exactly HTTP 200.\n5. The response status is any HTTP 4xx (client-side rejection).\n6. The response status is exactly HTTP 400.\n7. The JSON detail has the exact text Item not found.\nOutput exactly 7 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){6}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 6,
+    "variant": "precise",
+    "menu": [
+      "same_id",
+      "updated_description",
+      "http_400",
+      "success",
+      "same_owner",
+      "no_permission",
+      "http_200",
+      "updated_title"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: PUT /api/v1/items/{id}\nFixed scenario: Sign in as the test admin, create one item, then submit a new title and description.\nVisible requirement: Authenticate as a superuser with username 'admin@example.com' and password 'password123', create a new item, then update the item's title and description using the superuser credentials. Verify that the update operation returns HTTP status code 200, and the response body contains the updated title and description fields matching the input, as well as the item's id and owner_id fields matching the original item.\nCandidate assertions:\n1. The response item ID equals the created item ID.\n2. The response description equals the new description supplied in the update.\n3. The response status is exactly HTTP 400.\n4. The response status is any HTTP 2xx (success).\n5. The response owner ID equals the created item owner ID.\n6. The JSON detail has the exact text Not enough permissions.\n7. The response status is exactly HTTP 200.\n8. The response title equals the new title supplied in the update.\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 6,
+    "variant": "vague",
+    "menu": [
+      "same_id",
+      "updated_description",
+      "http_400",
+      "success",
+      "same_owner",
+      "no_permission",
+      "http_200",
+      "updated_title"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: PUT /api/v1/items/{id}\nFixed scenario: Sign in as the test admin, create one item, then submit a new title and description.\nVisible requirement: Update a items title and description as the owner. Confirm the update succeeds and the item retains the same id and owner.\nCandidate assertions:\n1. The response item ID equals the created item ID.\n2. The response description equals the new description supplied in the update.\n3. The response status is exactly HTTP 400.\n4. The response status is any HTTP 2xx (success).\n5. The response owner ID equals the created item owner ID.\n6. The JSON detail has the exact text Not enough permissions.\n7. The response status is exactly HTTP 200.\n8. The response title equals the new title supplied in the update.\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 13,
+    "variant": "precise",
+    "menu": [
+      "has_token",
+      "http_400",
+      "http_401",
+      "wrong_password",
+      "no_token",
+      "denied",
+      "http_200"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: POST /api/v1/login/access-token\nFixed scenario: Sign up an ordinary user, then attempt login with an incorrect password.\nVisible requirement: Register a new user, then attempt to obtain an access token by logging in with the registered user's email but an incorrect password. Verify that the response status code is 400 and the detail message is 'Incorrect email or password'.\nCandidate assertions:\n1. The JSON contains a non-empty access token.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The JSON detail has the exact text Incorrect email or password.\n5. The JSON contains no non-empty access token.\n6. The response status is any HTTP 4xx (client-side rejection).\n7. The response status is exactly HTTP 200.\nOutput exactly 7 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){6}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 13,
+    "variant": "vague",
+    "menu": [
+      "has_token",
+      "http_400",
+      "http_401",
+      "wrong_password",
+      "no_token",
+      "denied",
+      "http_200"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: POST /api/v1/login/access-token\nFixed scenario: Sign up an ordinary user, then attempt login with an incorrect password.\nVisible requirement: Check that log in rejects a wrong password.\nCandidate assertions:\n1. The JSON contains a non-empty access token.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The JSON detail has the exact text Incorrect email or password.\n5. The JSON contains no non-empty access token.\n6. The response status is any HTTP 4xx (client-side rejection).\n7. The response status is exactly HTTP 200.\nOutput exactly 7 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){6}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 34,
+    "variant": "precise",
+    "menu": [
+      "success",
+      "has_user_id",
+      "same_email",
+      "http_422",
+      "can_login",
+      "same_name",
+      "http_400",
+      "http_200"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: POST /api/v1/users/signup\nFixed scenario: Submit a fresh email, password and full name. Observe the signup response and whether the credentials work.\nVisible requirement: Generate a random email, a random password, and a random full name. Register a new user using the user registration endpoint with a payload containing 'email' (the generated email), 'password' (the generated password), and 'full_name' (the generated full name). Verify the response status is 200. Verify the response body 'email' equals the generated email. Verify the response body 'full_name' equals the generated full name. Then verify the user can login with the generated credentials.\nCandidate assertions:\n1. The response status is any HTTP 2xx (success).\n2. The response includes a user ID.\n3. The returned email equals the submitted email.\n4. The response status is exactly HTTP 422.\n5. A follow-up login using the submitted credentials succeeds and returns a token.\n6. The returned full name equals the submitted full name.\n7. The response status is exactly HTTP 400.\n8. The response status is exactly HTTP 200.\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "api",
+    "id": 34,
+    "variant": "vague",
+    "menu": [
+      "success",
+      "has_user_id",
+      "same_email",
+      "http_422",
+      "can_login",
+      "same_name",
+      "http_400",
+      "http_200"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: POST /api/v1/users/signup\nFixed scenario: Submit a fresh email, password and full name. Observe the signup response and whether the credentials work.\nVisible requirement: Confirm registering a new user works as expected.\nCandidate assertions:\n1. The response status is any HTTP 2xx (success).\n2. The response includes a user ID.\n3. The returned email equals the submitted email.\n4. The response status is exactly HTTP 422.\n5. A follow-up login using the submitted credentials succeeds and returns a token.\n6. The returned full name equals the submitted full name.\n7. The response status is exactly HTTP 400.\n8. The response status is exactly HTTP 200.\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "heldout",
+    "id": 2,
+    "variant": "precise",
+    "menu": [
+      "http_200",
+      "http_400",
+      "http_401",
+      "http_403",
+      "http_404",
+      "http_422",
+      "success",
+      "denied"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: POST /todos\nFixed scenario: Authenticate an ordinary user. Call POST /todos with the title omitted. Evaluate the response from that POST.\nVisible requirement: Register a user and login to get an access token. Call POST /todos with an empty or missing title field. Verify that the response status code is 400 Bad Request and the response body contains a validation error indicating 'The Title field is required.'\nCandidate assertions:\n1. The response status is exactly HTTP 200.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The response status is exactly HTTP 403.\n5. The response status is exactly HTTP 404.\n6. The response status is exactly HTTP 422.\n7. The response status is any HTTP 2xx (success).\n8. The response status is any HTTP 4xx (client-side rejection).\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "heldout",
+    "id": 2,
+    "variant": "vague",
+    "menu": [
+      "http_200",
+      "http_400",
+      "http_401",
+      "http_403",
+      "http_404",
+      "http_422",
+      "success",
+      "denied"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: POST /todos\nFixed scenario: Authenticate an ordinary user. Call POST /todos with the title omitted. Evaluate the response from that POST.\nVisible requirement: Creating a todo without a title returns a validation error\nCandidate assertions:\n1. The response status is exactly HTTP 200.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The response status is exactly HTTP 403.\n5. The response status is exactly HTTP 404.\n6. The response status is exactly HTTP 422.\n7. The response status is any HTTP 2xx (success).\n8. The response status is any HTTP 4xx (client-side rejection).\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "heldout",
+    "id": 3,
+    "variant": "precise",
+    "menu": [
+      "http_200",
+      "http_400",
+      "http_401",
+      "http_403",
+      "http_404",
+      "http_422",
+      "success",
+      "denied"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: GET /todos/{id}\nFixed scenario: Authenticate an ordinary user and create an incomplete todo titled My Test Todo. Call GET using its ID. Evaluate the response from that GET.\nVisible requirement: Register a user and login. Create a todo with title 'My Test Todo'. Use the returned todo ID to call GET /todos/{id}. Verify the response status is 200 OK, the returned todo has the same ID and title 'My Test Todo', and isComplete is false.\nCandidate assertions:\n1. The response status is exactly HTTP 200.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The response status is exactly HTTP 403.\n5. The response status is exactly HTTP 404.\n6. The response status is exactly HTTP 422.\n7. The response status is any HTTP 2xx (success).\n8. The response status is any HTTP 4xx (client-side rejection).\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "heldout",
+    "id": 3,
+    "variant": "vague",
+    "menu": [
+      "http_200",
+      "http_400",
+      "http_401",
+      "http_403",
+      "http_404",
+      "http_422",
+      "success",
+      "denied"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: GET /todos/{id}\nFixed scenario: Authenticate an ordinary user and create an incomplete todo titled My Test Todo. Call GET using its ID. Evaluate the response from that GET.\nVisible requirement: Getting a specific todo by ID returns the correct todo\nCandidate assertions:\n1. The response status is exactly HTTP 200.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The response status is exactly HTTP 403.\n5. The response status is exactly HTTP 404.\n6. The response status is exactly HTTP 422.\n7. The response status is any HTTP 2xx (success).\n8. The response status is any HTTP 4xx (client-side rejection).\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "heldout",
+    "id": 6,
+    "variant": "precise",
+    "menu": [
+      "http_200",
+      "http_400",
+      "http_401",
+      "http_403",
+      "http_404",
+      "http_422",
+      "success",
+      "denied"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: DELETE /todos/{id}\nFixed scenario: Authenticate an ordinary user and create a todo. DELETE it by ID, then retrieve it to verify removal. Evaluate only the response from DELETE.\nVisible requirement: Register a user and login. Create a todo with title 'Todo to Delete' and note the ID. Call DELETE /todos/{id}. Verify the response status is 200 OK. Then call GET /todos/{id} and verify the response is 404 Not Found (todo no longer exists).\nCandidate assertions:\n1. The response status is exactly HTTP 200.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The response status is exactly HTTP 403.\n5. The response status is exactly HTTP 404.\n6. The response status is exactly HTTP 422.\n7. The response status is any HTTP 2xx (success).\n8. The response status is any HTTP 4xx (client-side rejection).\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "heldout",
+    "id": 6,
+    "variant": "vague",
+    "menu": [
+      "http_200",
+      "http_400",
+      "http_401",
+      "http_403",
+      "http_404",
+      "http_422",
+      "success",
+      "denied"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: DELETE /todos/{id}\nFixed scenario: Authenticate an ordinary user and create a todo. DELETE it by ID, then retrieve it to verify removal. Evaluate only the response from DELETE.\nVisible requirement: Deleting a todo removes it from the database\nCandidate assertions:\n1. The response status is exactly HTTP 200.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The response status is exactly HTTP 403.\n5. The response status is exactly HTTP 404.\n6. The response status is exactly HTTP 422.\n7. The response status is any HTTP 2xx (success).\n8. The response status is any HTTP 4xx (client-side rejection).\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "heldout",
+    "id": 9,
+    "variant": "precise",
+    "menu": [
+      "http_200",
+      "http_400",
+      "http_401",
+      "http_403",
+      "http_404",
+      "http_422",
+      "success",
+      "denied"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: PUT /todos/{id}\nFixed scenario: Authenticate an ordinary user and create an incomplete todo. PUT with the same ID, title Updated Todo, and isComplete true, then retrieve it. Evaluate only the response from PUT.\nVisible requirement: Register a user and login. Create a todo with title 'Original Todo'. The todo should have isComplete=false. Call PUT /todos/{id} with isComplete=true and title 'Updated Todo'. Verify response is 200 OK. Then call GET /todos/{id} and verify isComplete is now true and title is 'Updated Todo'.\nCandidate assertions:\n1. The response status is exactly HTTP 200.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The response status is exactly HTTP 403.\n5. The response status is exactly HTTP 404.\n6. The response status is exactly HTTP 422.\n7. The response status is any HTTP 2xx (success).\n8. The response status is any HTTP 4xx (client-side rejection).\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  },
+  {
+    "cohort": "heldout",
+    "id": 9,
+    "variant": "vague",
+    "menu": [
+      "http_200",
+      "http_400",
+      "http_401",
+      "http_403",
+      "http_404",
+      "http_422",
+      "success",
+      "denied"
+    ],
+    "settings": {
+      "prompt": "<|im_start|>system\nYou are a skeptical verifier of test assertions. Judge each candidate independently using only the visible requirement and fixed scenario. Decide whether the requirement supports the entire candidate. Do not fill missing details from typical APIs or assumptions about the implementation.\n\nBind each assertion to its stated step. A generic status or response assertion refers to the measured operation below. A candidate that explicitly describes a follow-up step refers to that step. An expected outcome stated for setup, a different request, or a later verification step does not justify the same outcome for the measured operation.\n\nFor an exact HTTP code, error message, returned field, or other exact result, require wording that establishes that result for the applicable step. A general success or rejection can justify a status class when it describes the outcome of the measured request. A generic instruction to check persisted state does not by itself specify the measured response status. Accept clear paraphrases when the behavior, field, and step match. If part of a compound candidate is unsupported, reject the whole candidate. Reject uncertain candidates.\n\nFor example, if a checkout workflow specifies that cancelling the order succeeds and that reading the order afterward returns HTTP 410, a general success check for the measured cancellation is supported. HTTP 410 and a rejection check for the cancellation are unsupported.<|im_end|>\n<|im_start|>user\nMeasured operation: PUT /todos/{id}\nFixed scenario: Authenticate an ordinary user and create an incomplete todo. PUT with the same ID, title Updated Todo, and isComplete true, then retrieve it. Evaluate only the response from PUT.\nVisible requirement: Updating a todo correctly changes its fields\nCandidate assertions:\n1. The response status is exactly HTTP 200.\n2. The response status is exactly HTTP 400.\n3. The response status is exactly HTTP 401.\n4. The response status is exactly HTTP 403.\n5. The response status is exactly HTTP 404.\n6. The response status is exactly HTTP 422.\n7. The response status is any HTTP 2xx (success).\n8. The response status is any HTTP 4xx (client-side rejection).\nOutput exactly 8 decisions in order. Use Y for supported and N for unsupported. Separate decisions with commas. Return only the decisions.<|im_end|>\n<|im_start|>assistant\n",
+      "n_predict": 32,
+      "seed": 11,
+      "temperature": 0.0,
+      "cache_prompt": true,
+      "grammar": "root ::= label (\",\" label){7}\nlabel ::= [YN]"
+    }
+  }
+]

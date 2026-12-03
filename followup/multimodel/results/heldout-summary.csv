@@ -1,0 +1,7 @@
+model,variant,method,suites,selected,supported_available,supported_selected,unsupported_selected,empty,supported_raw,supported_removed,supported_rules_only,supported_missed_by_both
+smollm2-1.7b,precise,llm,12,11,24,6,5,6,,,,
+smollm2-1.7b,precise,llm+gate,12,5,24,5,0,8,6,1,16,2
+smollm2-1.7b,precise,rules,4,8,8,7,1,0,,,,
+smollm2-1.7b,vague,llm,12,29,12,6,23,3,,,,
+smollm2-1.7b,vague,llm+gate,12,0,12,0,0,12,6,6,0,6
+smollm2-1.7b,vague,rules,4,0,4,0,0,4,,,,
