@@ -1,0 +1,10 @@
+﻿policy,variant,method,suites,supported_retention_denominator,selected,supported_available,supported_selected,unsupported_selected,empty,passes_original,qualified,mutant_opportunities,observable_mutants,qualified_detections
+frozen,vague,llm,18,,52,27,18,34,0,14,3,42,24,3
+frozen,vague,llm+gate,18,18,0,27,0,0,18,0,0,42,24,0
+frozen,vague,rules,6,,0,9,0,0,6,0,0,14,8,0
+explicit-r7-code,vague,llm,18,,52,24,15,37,0,14,0,42,24,0
+explicit-r7-code,vague,llm+gate,18,15,0,24,0,0,18,0,0,42,24,0
+explicit-r7-code,vague,rules,6,,0,8,0,0,6,0,0,14,8,0
+r53-no-creation,vague,llm,18,,52,30,18,34,0,14,3,42,24,3
+r53-no-creation,vague,llm+gate,18,18,0,30,0,0,18,0,0,42,24,0
+r53-no-creation,vague,rules,6,,0,10,0,0,6,0,0,14,8,0

@@ -1,0 +1,169 @@
+{
+  "by_cohort_variant": [
+    {
+      "cohort": "api",
+      "variant": "precise",
+      "gate_masks": 6,
+      "candidate_decisions": 44,
+      "approved_checks": 14,
+      "gate_masks_with_unsupported_approvals": 1,
+      "unique_unsupported_approvals": 1,
+      "unique_unsupported_approvals_in_intersections": 1,
+      "intersected_suites": 54,
+      "intersected_checks": 97,
+      "unsupported_intersections": 8
+    },
+    {
+      "cohort": "api",
+      "variant": "vague",
+      "gate_masks": 6,
+      "candidate_decisions": 44,
+      "approved_checks": 17,
+      "gate_masks_with_unsupported_approvals": 5,
+      "unique_unsupported_approvals": 8,
+      "unique_unsupported_approvals_in_intersections": 8,
+      "intersected_suites": 54,
+      "intersected_checks": 113,
+      "unsupported_intersections": 51
+    },
+    {
+      "cohort": "api",
+      "variant": "all",
+      "gate_masks": 12,
+      "candidate_decisions": 88,
+      "approved_checks": 31,
+      "gate_masks_with_unsupported_approvals": 6,
+      "unique_unsupported_approvals": 9,
+      "unique_unsupported_approvals_in_intersections": 9,
+      "intersected_suites": 108,
+      "intersected_checks": 210,
+      "unsupported_intersections": 59
+    },
+    {
+      "cohort": "heldout",
+      "variant": "precise",
+      "gate_masks": 4,
+      "candidate_decisions": 32,
+      "approved_checks": 8,
+      "gate_masks_with_unsupported_approvals": 4,
+      "unique_unsupported_approvals": 6,
+      "unique_unsupported_approvals_in_intersections": 6,
+      "intersected_suites": 36,
+      "intersected_checks": 35,
+      "unsupported_intersections": 25
+    },
+    {
+      "cohort": "heldout",
+      "variant": "vague",
+      "gate_masks": 4,
+      "candidate_decisions": 32,
+      "approved_checks": 9,
+      "gate_masks_with_unsupported_approvals": 4,
+      "unique_unsupported_approvals": 7,
+      "unique_unsupported_approvals_in_intersections": 7,
+      "intersected_suites": 36,
+      "intersected_checks": 36,
+      "unsupported_intersections": 28
+    },
+    {
+      "cohort": "heldout",
+      "variant": "all",
+      "gate_masks": 8,
+      "candidate_decisions": 64,
+      "approved_checks": 17,
+      "gate_masks_with_unsupported_approvals": 8,
+      "unique_unsupported_approvals": 13,
+      "unique_unsupported_approvals_in_intersections": 13,
+      "intersected_suites": 72,
+      "intersected_checks": 71,
+      "unsupported_intersections": 53
+    },
+    {
+      "cohort": "all",
+      "variant": "all",
+      "gate_masks": 20,
+      "candidate_decisions": 152,
+      "approved_checks": 48,
+      "gate_masks_with_unsupported_approvals": 14,
+      "unique_unsupported_approvals": 22,
+      "unique_unsupported_approvals_in_intersections": 22,
+      "intersected_suites": 180,
+      "intersected_checks": 281,
+      "unsupported_intersections": 112
+    }
+  ],
+  "by_category": [
+    {
+      "category": "different_request_step",
+      "cohort": "api",
+      "unique_unsupported_approvals": 0,
+      "unsupported_intersections": 0
+    },
+    {
+      "category": "different_request_step",
+      "cohort": "heldout",
+      "unique_unsupported_approvals": 2,
+      "unsupported_intersections": 8
+    },
+    {
+      "category": "different_request_step",
+      "cohort": "all",
+      "unique_unsupported_approvals": 2,
+      "unsupported_intersections": 8
+    },
+    {
+      "category": "measured_outcome_conflict",
+      "cohort": "api",
+      "unique_unsupported_approvals": 4,
+      "unsupported_intersections": 23
+    },
+    {
+      "category": "measured_outcome_conflict",
+      "cohort": "heldout",
+      "unique_unsupported_approvals": 10,
+      "unsupported_intersections": 44
+    },
+    {
+      "category": "measured_outcome_conflict",
+      "cohort": "all",
+      "unique_unsupported_approvals": 14,
+      "unsupported_intersections": 67
+    },
+    {
+      "category": "exact_code_unspecified",
+      "cohort": "api",
+      "unique_unsupported_approvals": 3,
+      "unsupported_intersections": 22
+    },
+    {
+      "category": "exact_code_unspecified",
+      "cohort": "heldout",
+      "unique_unsupported_approvals": 1,
+      "unsupported_intersections": 1
+    },
+    {
+      "category": "exact_code_unspecified",
+      "cohort": "all",
+      "unique_unsupported_approvals": 4,
+      "unsupported_intersections": 23
+    },
+    {
+      "category": "response_field_unspecified",
+      "cohort": "api",
+      "unique_unsupported_approvals": 2,
+      "unsupported_intersections": 14
+    },
+    {
+      "category": "response_field_unspecified",
+      "cohort": "heldout",
+      "unique_unsupported_approvals": 0,
+      "unsupported_intersections": 0
+    },
+    {
+      "category": "response_field_unspecified",
+      "cohort": "all",
+      "unique_unsupported_approvals": 2,
+      "unsupported_intersections": 14
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "gate": {
+    "overall": {
+      "cases": 20,
+      "candidates": 152,
+      "lexical_median_us": {
+        "min": 41.4766,
+        "median": 138.447125,
+        "p95": 356.4871,
+        "max": 400.30575,
+        "total": 3670.0161
+      },
+      "semantic_client_ms": {
+        "min": 13438.6401,
+        "median": 14816.48615,
+        "p95": 22158.3654,
+        "max": 33079.8929,
+        "total": 339443.9869
+      },
+      "semantic_prompt_eval_ms": {
+        "min": 11416.209,
+        "median": 12681.3315,
+        "p95": 19889.723,
+        "max": 30793.744,
+        "total": 299006.585
+      },
+      "semantic_decode_ms": {
+        "min": 1559.13,
+        "median": 2035.1485,
+        "p95": 2242.7,
+        "max": 2382.239,
+        "total": 39943.227
+      },
+      "semantic_unallocated_ms": {
+        "min": 11.7129,
+        "median": 23.3169,
+        "p95": 35.7095,
+        "max": 43.4489,
+        "total": 494.1749
+      },
+      "prompt_tokens": {
+        "min": 431,
+        "median": 468.0,
+        "p95": 529,
+        "max": 539,
+        "total": 9574
+      },
+      "cached_prefix_tokens": {
+        "min": 0,
+        "median": 291.0,
+        "p95": 307,
+        "max": 315,
+        "total": 5463
+      },
+      "evaluated_prompt_tokens": {
+        "min": 134,
+        "median": 174.5,
+        "p95": 267,
+        "max": 495,
+        "total": 4111
+      },
+      "generated_tokens": {
+        "min": 7,
+        "median": 9.0,
+        "p95": 9,
+        "max": 9,
+        "total": 172
+      }
+    },
+    "api": {
+      "cases": 12,
+      "candidates": 88,
+      "lexical_median_us": {
+        "min": 41.4766,
+        "median": 138.447125,
+        "p95": 400.30575,
+        "max": 400.30575,
+        "total": 2106.279
+      },
+      "semantic_client_ms": {
+        "min": 13438.6401,
+        "median": 14388.4435,
+        "p95": 33079.8929,
+        "max": 33079.8929,
+        "total": 208980.7113
+      },
+      "semantic_prompt_eval_ms": {
+        "min": 11416.209,
+        "median": 12424.1795,
+        "p95": 30793.744,
+        "max": 30793.744,
+        "total": 185343.67
+      },
+      "semantic_decode_ms": {
+        "min": 1559.13,
+        "median": 1940.4035,
+        "p95": 2242.7,
+        "max": 2242.7,
+        "total": 23308.669
+      },
+      "semantic_unallocated_ms": {
+        "min": 17.4507,
+        "median": 28.00755,
+        "p95": 43.4489,
+        "max": 43.4489,
+        "total": 328.3723
+      },
+      "prompt_tokens": {
+        "min": 431,
+        "median": 468.0,
+        "p95": 539,
+        "max": 539,
+        "total": 5692
+      },
+      "cached_prefix_tokens": {
+        "min": 0,
+        "median": 291.0,
+        "p95": 302,
+        "max": 302,
+        "total": 3167
+      },
+      "evaluated_prompt_tokens": {
+        "min": 134,
+        "median": 174.5,
+        "p95": 495,
+        "max": 495,
+        "total": 2525
+      },
+      "generated_tokens": {
+        "min": 7,
+        "median": 8.5,
+        "p95": 9,
+        "max": 9,
+        "total": 100
+      }
+    },
+    "heldout": {
+      "cases": 8,
+      "candidates": 64,
+      "lexical_median_us": {
+        "min": 68.50495,
+        "median": 186.577,
+        "p95": 356.4871,
+        "max": 356.4871,
+        "total": 1563.7371
+      },
+      "semantic_client_ms": {
+        "min": 13495.7199,
+        "median": 15931.43035,
+        "p95": 21762.0299,
+        "max": 21762.0299,
+        "total": 130463.2756
+      },
+      "semantic_prompt_eval_ms": {
+        "min": 11416.861,
+        "median": 13876.309,
+        "p95": 19733.286,
+        "max": 19733.286,
+        "total": 113662.915
+      },
+      "semantic_decode_ms": {
+        "min": 1999.016,
+        "median": 2048.027,
+        "p95": 2382.239,
+        "max": 2382.239,
+        "total": 16634.558
+      },
+      "semantic_unallocated_ms": {
+        "min": 11.7129,
+        "median": 19.5283,
+        "p95": 35.7095,
+        "max": 35.7095,
+        "total": 165.8026
+      },
+      "prompt_tokens": {
+        "min": 452,
+        "median": 479.5,
+        "p95": 529,
+        "max": 529,
+        "total": 3882
+      },
+      "cached_prefix_tokens": {
+        "min": 267,
+        "median": 283.5,
+        "p95": 315,
+        "max": 315,
+        "total": 2296
+      },
+      "evaluated_prompt_tokens": {
+        "min": 151,
+        "median": 189.0,
+        "p95": 262,
+        "max": 262,
+        "total": 1586
+      },
+      "generated_tokens": {
+        "min": 9,
+        "median": 9.0,
+        "p95": 9,
+        "max": 9,
+        "total": 72
+      }
+    }
+  },
+  "shared_selector": {
+    "qwen-0.5b": {
+      "api": {
+        "requests": 36,
+        "client_seconds": {
+          "min": 0.967694,
+          "median": 2.265992,
+          "p95": 4.048334,
+          "max": 4.198103,
+          "total": 88.298145
+        }
+      },
+      "heldout": {
+        "requests": 24,
+        "client_seconds": {
+          "min": 1.167808,
+          "median": 1.943751,
+          "p95": 4.714981,
+          "max": 5.932677,
+          "total": 61.653387
+        }
+      }
+    },
+    "qwen-7b": {
+      "api": {
+        "requests": 36,
+        "client_seconds": {
+          "min": 1.396233,
+          "median": 1.853091,
+          "p95": 17.329559,
+          "max": 20.723068,
+          "total": 192.810552
+        }
+      },
+      "heldout": {
+        "requests": 24,
+        "client_seconds": {
+          "min": 2.053029,
+          "median": 2.834436,
+          "p95": 23.385207,
+          "max": 30.645305,
+          "total": 198.61279
+        }
+      }
+    },
+    "qwen-14b": {
+      "api": {
+        "requests": 36,
+        "client_seconds": {
+          "min": 3.278746,
+          "median": 4.692449,
+          "p95": 39.39473,
+          "max": 39.839292,
+          "total": 457.807171
+        }
+      },
+      "heldout": {
+        "requests": 24,
+        "client_seconds": {
+          "min": 3.82217,
+          "median": 4.833719,
+          "p95": 39.62639,
+          "max": 44.717593,
+          "total": 338.404382
+        }
+      }
+    }
+  }
+}

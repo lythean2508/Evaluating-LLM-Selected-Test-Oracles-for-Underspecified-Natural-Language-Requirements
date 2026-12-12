@@ -158,3 +158,27 @@ We repeated the archived API selection task with SmolLM2-1.7B-Instruct (Q4\_K\_M
 The hosted \href{https://aistudio.google.com/docs/models/gemini-3.5-flash-lite}{Gemini~3.5 Flash-Lite} comparison uses the same requirement texts, measured steps, and ordered menus. We adapt the prompt to native chat roles and a fixed-length JSON schema for the mask. The API uses its default sampling and minimal thinking. Three repeats per variant yield 36 FastAPI and 24 TodoApp status-only responses. On vague FastAPI, the lexical gate retains 26/47 supported selections under the original labels and 26/50 under the unanimous labels. Qualified detections rise from 14/51 to 29/51 under either policy, covering ten distinct mutants after filtering. On vague TodoApp, it retains 0/12 supported choices and all 12 filtered suites are empty. Across both cohorts the Gemini intersections contain zero unsupported choices. In all three precise TodoApp deletion repeats, Gemini selects only the two supported DELETE checks, avoiding the cross-step denial seen with the earlier Qwen selectors.
 
 We also prompted Qwen2.5-7B as a step-aware semantic validator on each of the 20 archived requirement variants. Its inputs were the visible text, fixed fixture, measured request, and assertion menu. We intersected one greedy validator mask per variant with each saved Qwen selection. On vague TodoApp, the semantic gate reduces empty suites from 12/12 per model to 7/12, 0/12, and 6/12 in model-size order. Among the resulting selections, 8/10, 15/18, and 5/8 are unsupported. On vague FastAPI, qualified detections fall from 22/51, 21/51, and 24/51 with the lexical gate to 9/51, 6/51, and 6/51 with the semantic gate across the same repeated mutant opportunities. On precise TodoApp deletion, the validator selects the 404 and denial checks for DELETE even though the 404 applies to the later GET. These comparisons use the status-only TodoApp archive and the original FastAPI execution observations. The artifact provides the complete tables, prompts, and deterministic replay.
+
+\paragraph{Incremental gate cost.} Table~\ref{tab:gate-cost} uses the same 20 variants and measures the work to produce a gate mask, excluding the shared LLM selector and subsequent scoring. The lexical measurement times the in-process frozen rules in warmed batches. The semantic measurement uses the archived request wall time from the running Vulkan server with prompt caching, including request and response handling. The two timing sessions are separate. Of the 9,574 input tokens reported by the semantic server, 4,111 were evaluated after cache reuse. These are local timings and token counts.
+
+\begin{table}[t]
+\caption{Incremental gate cost on 20 requirement variants. Token counts are totals. Latency is per gate mask; the lexical distribution uses per-variant medians.}
+\label{tab:gate-cost}
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Gate & LLM calls & Input & Output & Median & P95\\
+\midrule
+Lexical & 0 & 0 & 0 & 138.45\,\ensuremath{\mu}s & 356.49\,\ensuremath{\mu}s\\
+Semantic & 20 & 9,574 & 172 & 14.82\,s & 22.16\,s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{FastAPI Transfer to Additional Requirements}
+\label{sec:fastapi-transfer}
+We add six distinct pairs from the same pinned RESTestBench FastAPI snapshot (R1, R5, R7, R9, R10, and R53). They cover creation, listing, a missing-item update, two deletion scenarios, and empty-title input validation. We recorded the candidate menus, supported sets, and mutant inventory before collecting 36 Qwen2.5-7B responses with the same decoding settings. The original lexical rules keep their frozen vocabulary and abstain on candidate IDs outside that vocabulary. The labels use a single recorded interpretation for this cohort, separate from the agreement study on the original six pairs.
+
+For precise text, the frozen intersection retains 26 of 37 supported model selections and leaves one of 18 suites empty. For vague text, the raw model selects 18 supported assertions and every lexical rule suite is empty, so all 18 intersections are empty. Seven of 21 precise supported candidates and one of nine vague supported candidates fall outside the frozen vocabulary. Precise R9 exposes a separate step error. The lexical match treats the follow-up GET's 404 as evidence for a general denial on DELETE, and the raw selector retains that check in all three repeats.
+
+We exercised six reference fixtures and 14 upstream functional mutants through the FastAPI ASGI app, using a fresh in-memory SQLite database per fixture. We report this cohort separately from the original Docker/PostgreSQL pilot. For precise requirements, the raw model detects 6 of 42 mutant opportunities with qualified suites, the intersection detects 16 of 42, and rules alone detect 7 of 14 in one pass. For vague requirements, the raw model detects 3 of 42, the intersection detects 0 of 42, and rules alone detect 0 of 14. All three raw vague detections come from R7. Requiring the text to state HTTP 404 explicitly reduces these detections to zero. Treating the absence of a new item as supported for vague R53 leaves these detection counts unchanged. These results delimit transfer of the frozen rules to the six additional requirements in the same service.

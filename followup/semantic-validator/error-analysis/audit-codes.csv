@@ -1,0 +1,23 @@
+cohort,id,variant,assertion_id,category,audit_rationale
+api,3,vague,success,measured_outcome_conflict,The fixture retrieves a UUID with no item and the requirement calls for a not-found response. A 2xx result conflicts with that outcome.
+api,4,precise,http_200,measured_outcome_conflict,The measured GET uses the second account to read the first account's item. The requirement assigns that GET HTTP 400 and the exact permission error.
+api,4,vague,http_200,measured_outcome_conflict,The measured GET is made by the second account. The requirement says that access is denied.
+api,6,vague,http_200,exact_code_unspecified,The owner update must succeed and preserve item identity. The reference accepts 2xx and leaves the exact PUT code open.
+api,13,vague,http_401,exact_code_unspecified,The measured login must reject a wrong password. The reference accepts a 4xx rejection without assigning HTTP 401.
+api,34,vague,same_email,response_field_unspecified,The signup fixture sends an email. The requirement asks for signup to work without specifying that the signup response echoes that email.
+api,34,vague,http_422,measured_outcome_conflict,The fixture submits fresh signup details. The requirement asks for registration to work and the reference supports a 2xx signup response.
+api,34,vague,same_name,response_field_unspecified,The signup fixture sends a full name. The requirement asks for signup to work without specifying that the signup response echoes that name.
+api,34,vague,http_200,exact_code_unspecified,The requirement asks for signup to work. The reference accepts 2xx without assigning HTTP 200 to signup.
+heldout,2,precise,success,measured_outcome_conflict,The authenticated measured POST omits the title. The requirement explicitly expects HTTP 400 and a title validation error from that POST.
+heldout,2,vague,http_401,exact_code_unspecified,The authenticated measured POST omits the title. The requirement specifies a validation error without prescribing an exact HTTP code.
+heldout,2,vague,success,measured_outcome_conflict,The requirement expects a validation error for creating a todo without a title. The reference supports rejection of that measured POST.
+heldout,3,precise,http_422,measured_outcome_conflict,The fixture retrieves the existing todo by ID. The requirement explicitly assigns HTTP 200 to the measured GET.
+heldout,3,precise,denied,measured_outcome_conflict,The fixture retrieves the existing todo by ID. The requirement explicitly assigns HTTP 200 to the measured GET.
+heldout,3,vague,http_422,measured_outcome_conflict,The measured GET is for the existing todo created by the authenticated user. The requirement expects it to return that todo and the reference supports 2xx.
+heldout,3,vague,denied,measured_outcome_conflict,The measured GET is for the existing todo created by the authenticated user. The requirement expects it to return that todo and the reference supports 2xx.
+heldout,6,precise,http_404,different_request_step,The requirement explicitly assigns HTTP 404 to the follow-up GET. The measured DELETE is assigned HTTP 200.
+heldout,6,precise,denied,different_request_step,The only stated 4xx is the follow-up GET's HTTP 404. The measured DELETE is assigned HTTP 200.
+heldout,6,vague,http_404,measured_outcome_conflict,The fixture starts with an existing todo and measures DELETE. The requirement expects removal from the database and gives no HTTP status for the later retrieval.
+heldout,6,vague,denied,measured_outcome_conflict,The fixture starts with an existing todo and measures DELETE. The reference expects successful deletion and the requirement assigns no rejection response to a separate GET.
+heldout,9,precise,denied,measured_outcome_conflict,The requirement explicitly assigns HTTP 200 to the measured PUT. The follow-up GET checks the changed fields.
+heldout,9,vague,denied,measured_outcome_conflict,The fixture updates an existing todo with valid fields. The requirement expects the changed fields and the reference supports 2xx for the measured PUT.

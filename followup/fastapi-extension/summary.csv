@@ -1,0 +1,7 @@
+﻿variant,method,suites,supported_retention_denominator,selected,supported_available,supported_selected,unsupported_selected,empty,passes_original,qualified,mutant_opportunities,observable_mutants,qualified_detections
+precise,llm,18,,56,63,37,19,0,6,5,42,36,6
+precise,llm+gate,18,37,29,63,26,3,1,14,14,42,36,16
+precise,rules,6,,15,21,14,1,0,5,5,14,12,7
+vague,llm,18,,52,27,18,34,0,14,3,42,24,3
+vague,llm+gate,18,18,0,27,0,0,18,0,0,42,24,0
+vague,rules,6,,0,9,0,0,6,0,0,14,8,0

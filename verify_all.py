@@ -52,6 +52,9 @@ def verify_exploratory_comparisons(output):
     semantic = ROOT / 'followup/semantic-validator'
     subprocess.run([sys.executable, str(semantic / 'verify.py'), '--output', str(output / 'semantic-validator')],
                    check=True, cwd=ROOT)
+    subprocess.run([sys.executable, str(semantic / 'cost' / 'measure.py'), 'verify'], check=True, cwd=ROOT)
+    subprocess.run([sys.executable, str(semantic / 'error-analysis' / 'analyze.py'), '--check'],
+                   check=True, cwd=ROOT)
 
 
 def verify_hosted_comparison(output):
@@ -65,6 +68,18 @@ def verify_hosted_comparison(output):
         if (commercial / 'results' / name).read_bytes() != (replay / name).read_bytes():
             raise ValueError(f'Replayed Gemini comparison differs: {name}')
         print(f'MATCH: commercial/{name}')
+
+
+def verify_fastapi_transfer(output):
+    study = ROOT / 'followup/fastapi-extension'
+    replay = output / 'fastapi-extension'
+    subprocess.run([sys.executable, str(study / 'observe.py'), '--verify'], check=True, cwd=ROOT)
+    subprocess.run([sys.executable, str(study / 'model_study.py'), 'score', '--output', str(replay)],
+                   check=True, cwd=ROOT)
+    for name in ('comparison.csv', 'summary.csv', 'label-sensitivity.csv'):
+        if (study / name).read_bytes() != (replay / name).read_bytes():
+            raise ValueError(f'Replayed FastAPI transfer table differs: {name}')
+        print(f'MATCH: fastapi-extension/{name}')
 
 
 def main():
@@ -87,6 +102,7 @@ def main():
     verify_todoapp_mutation(output)
     verify_exploratory_comparisons(output)
     verify_hosted_comparison(output)
+    verify_fastapi_transfer(output)
     print('PASS: archived pilots and follow-up results, including all exploratory comparisons, reproduced.')
 
 

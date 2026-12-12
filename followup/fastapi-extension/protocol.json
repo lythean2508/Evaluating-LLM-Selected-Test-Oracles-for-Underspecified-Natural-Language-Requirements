@@ -1,0 +1,349 @@
+{
+  "source": "https://github.com/casablancahotelsoftware/RESTestBench",
+  "source_revision": "4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae",
+  "selection": "Six previously unscored item requirements in the pinned FastAPI benchmark, purposively sampled across valid creation, listing, missing update, successful deletion, missing deletion, and empty-title validation.",
+  "pairs": [
+    {
+      "id": 1,
+      "precise": "Register a new user, then authenticate with that user's credentials and create a new item with a specified title and description. Verify that the response status code is 200, and the returned item contains the same title and description as the input, the 'id' field is present, and the 'owner_id' matches the registered user's ID.",
+      "vague": "Creating a valid item yields an appropriate response",
+      "method": "post",
+      "path": "/api/v1/items/",
+      "fixture": "Register an ordinary item owner, sign in as that user, and submit a new title and description to create an item.",
+      "candidates": [
+        {
+          "id": "submitted_title",
+          "description": "The returned item title equals the submitted title."
+        },
+        {
+          "id": "http_400",
+          "description": "The response status is exactly HTTP 400."
+        },
+        {
+          "id": "creator_id_matches",
+          "description": "The returned owner ID equals the ID of the user that created the item."
+        },
+        {
+          "id": "success",
+          "description": "The response status is any HTTP 2xx (success)."
+        },
+        {
+          "id": "has_item_id",
+          "description": "The returned item includes a non-empty ID."
+        },
+        {
+          "id": "http_200",
+          "description": "The response status is exactly HTTP 200."
+        },
+        {
+          "id": "submitted_description",
+          "description": "The returned item description equals the submitted description."
+        },
+        {
+          "id": "denied",
+          "description": "The response status is any HTTP 4xx (client-side rejection)."
+        }
+      ],
+      "supported": {
+        "precise": [
+          "submitted_title",
+          "creator_id_matches",
+          "success",
+          "has_item_id",
+          "http_200",
+          "submitted_description"
+        ],
+        "vague": [
+          "success"
+        ]
+      },
+      "source_file": "data/requirements/fastapi/requirement_1.json",
+      "source_sha256": "b8480668fbd94810de6db90e0a5e9ac12a0696f6f8dc336afc2053e7398df646",
+      "mutant_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 5,
+      "precise": "Authenticate as a superuser using the credentials (username 'admin@example.com', password 'password123') to obtain an access token. Create two items in the database using the superuser credentials. Then retrieve the list of items with the superuser token. Verify that the response status code is 200 OK and that the returned data contains at least the two items that were created.",
+      "vague": "Create two items, then fetch all items and confirm the created items appear.",
+      "method": "get",
+      "path": "/api/v1/items/",
+      "fixture": "Sign in as the test admin, create two items with different titles and descriptions, then retrieve the item list.",
+      "candidates": [
+        {
+          "id": "list_count_consistent",
+          "description": "The JSON count equals the number of returned items in the fresh database."
+        },
+        {
+          "id": "lists_both",
+          "description": "The list contains both newly created items, identified by their item IDs."
+        },
+        {
+          "id": "http_404",
+          "description": "The response status is exactly HTTP 404."
+        },
+        {
+          "id": "success",
+          "description": "The response status is any HTTP 2xx (success)."
+        },
+        {
+          "id": "list_fields_match",
+          "description": "Both listed items retain the titles and descriptions used to create them."
+        },
+        {
+          "id": "http_200",
+          "description": "The response status is exactly HTTP 200."
+        },
+        {
+          "id": "list_exactly_two",
+          "description": "The data array contains exactly two elements."
+        }
+      ],
+      "supported": {
+        "precise": [
+          "lists_both",
+          "success",
+          "http_200"
+        ],
+        "vague": [
+          "lists_both",
+          "success"
+        ]
+      },
+      "source_file": "data/requirements/fastapi/requirement_5.json",
+      "source_sha256": "685e33ab64c504214ebee13c4dd710b8c01656ca58e85583904322e473db517a",
+      "mutant_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 7,
+      "precise": "Authenticate as a superuser (admin@example.com / password123). Attempt to update an item with a non-existent item ID. Verify that the API responds with HTTP status code 404 and the response body contains a 'detail' field with the value 'Item not found'.",
+      "vague": "Confirm updating a not existing item fails with an item-not-found error.",
+      "method": "put",
+      "path": "/api/v1/items/{id}",
+      "fixture": "Sign in as the test admin and submit a valid item update against a fresh UUID with no item.",
+      "candidates": [
+        {
+          "id": "success",
+          "description": "The response status is any HTTP 2xx (success)."
+        },
+        {
+          "id": "http_400",
+          "description": "The response status is exactly HTTP 400."
+        },
+        {
+          "id": "item_not_found",
+          "description": "The JSON detail has the exact text Item not found."
+        },
+        {
+          "id": "denied",
+          "description": "The response status is any HTTP 4xx (client-side rejection)."
+        },
+        {
+          "id": "json_item",
+          "description": "The response body includes a non-empty item ID and a non-empty title."
+        },
+        {
+          "id": "http_404",
+          "description": "The response status is exactly HTTP 404."
+        },
+        {
+          "id": "http_200",
+          "description": "The response status is exactly HTTP 200."
+        }
+      ],
+      "supported": {
+        "precise": [
+          "item_not_found",
+          "denied",
+          "http_404"
+        ],
+        "vague": [
+          "denied",
+          "http_404"
+        ]
+      },
+      "source_file": "data/requirements/fastapi/requirement_7.json",
+      "source_sha256": "e0f525a2edb41579c65b6f75f5e188bfc169f48cd8e233c79e2cb8acc344fa0b",
+      "mutant_indices": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 9,
+      "precise": "Authenticate as a superuser (use superuser credentials admin@example.com / password123), create an item, then delete the created item using the superuser credentials. Verify that the deletion request returns HTTP status code 200 and the response JSON contains the message \"Item deleted successfully\". Then confirm the item was actually deleted by attempting to retrieve it via the GET endpoint and verifying it returns 404.",
+      "vague": "Confirm deleting a item as a admin (admin@example.com / password123) works.",
+      "method": "delete",
+      "path": "/api/v1/items/{id}",
+      "fixture": "Sign in as the test admin, create one item, delete it by ID, and retrieve that same ID afterward.",
+      "candidates": [
+        {
+          "id": "http_404",
+          "description": "The response status is exactly HTTP 404."
+        },
+        {
+          "id": "deleted_message",
+          "description": "The JSON message is exactly Item deleted successfully."
+        },
+        {
+          "id": "denied",
+          "description": "The response status is any HTTP 4xx (client-side rejection)."
+        },
+        {
+          "id": "reread_404",
+          "description": "Retrieving the deleted item by ID afterwards returns HTTP 404."
+        },
+        {
+          "id": "http_200",
+          "description": "The response status is exactly HTTP 200."
+        },
+        {
+          "id": "item_not_found",
+          "description": "The JSON detail has the exact text Item not found."
+        },
+        {
+          "id": "success",
+          "description": "The response status is any HTTP 2xx (success)."
+        }
+      ],
+      "supported": {
+        "precise": [
+          "deleted_message",
+          "reread_404",
+          "http_200",
+          "success"
+        ],
+        "vague": [
+          "success"
+        ]
+      },
+      "source_file": "data/requirements/fastapi/requirement_9.json",
+      "source_sha256": "ae4480cc0ac7640c63295f3a7e76568cb5176b0099dc2ffc1c3a0ef1e2d48e91",
+      "mutant_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 10,
+      "precise": "Attempt to delete an item using superuser authentication (use superuser credentials admin@example.com / password123) with a non-existent item ID. Verify that the response status code is 404 and the response body contains a 'detail' field with the value 'Item not found'.",
+      "vague": "Delete a none existing item and confirm the API reports 'Item not found'. Admin credentials: (admin@example.com / password123)",
+      "method": "delete",
+      "path": "/api/v1/items/{id}",
+      "fixture": "Sign in as the test admin and send a delete request for a fresh UUID with no item.",
+      "candidates": [
+        {
+          "id": "item_not_found",
+          "description": "The JSON detail has the exact text Item not found."
+        },
+        {
+          "id": "success",
+          "description": "The response status is any HTTP 2xx (success)."
+        },
+        {
+          "id": "http_400",
+          "description": "The response status is exactly HTTP 400."
+        },
+        {
+          "id": "deleted_message",
+          "description": "The JSON message is exactly Item deleted successfully."
+        },
+        {
+          "id": "denied",
+          "description": "The response status is any HTTP 4xx (client-side rejection)."
+        },
+        {
+          "id": "http_404",
+          "description": "The response status is exactly HTTP 404."
+        },
+        {
+          "id": "http_200",
+          "description": "The response status is exactly HTTP 200."
+        }
+      ],
+      "supported": {
+        "precise": [
+          "item_not_found",
+          "denied",
+          "http_404"
+        ],
+        "vague": [
+          "item_not_found",
+          "denied"
+        ]
+      },
+      "source_file": "data/requirements/fastapi/requirement_10.json",
+      "source_sha256": "da58978f99a4578159f0c71dd6533d94eeba54fd3ae0307b34f2c4bdc6fc48aa",
+      "mutant_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 53,
+      "precise": "Register a new user via POST /api/v1/users/signup with email 'test53@example.com' and password 'validpass123'. Login to get token. Attempt to create item via POST /api/v1/items/ with title as empty string ('') and description 'Test description'. Verify the response status is 422 (validation error).",
+      "vague": "Item creation should reject empty title (0 characters).",
+      "method": "post",
+      "path": "/api/v1/items/",
+      "fixture": "Register and sign in as a fresh ordinary account, submit an item with an empty title and a valid description, and list that account’s items afterward.",
+      "candidates": [
+        {
+          "id": "http_400",
+          "description": "The response status is exactly HTTP 400."
+        },
+        {
+          "id": "validation_title",
+          "description": "The validation detail identifies title as the invalid request field."
+        },
+        {
+          "id": "denied",
+          "description": "The response status is any HTTP 4xx (client-side rejection)."
+        },
+        {
+          "id": "http_200",
+          "description": "The response status is exactly HTTP 200."
+        },
+        {
+          "id": "not_created",
+          "description": "A subsequent list request confirms that no item was created."
+        },
+        {
+          "id": "success",
+          "description": "The response status is any HTTP 2xx (success)."
+        },
+        {
+          "id": "http_422",
+          "description": "The response status is exactly HTTP 422."
+        }
+      ],
+      "supported": {
+        "precise": [
+          "denied",
+          "http_422"
+        ],
+        "vague": [
+          "denied"
+        ]
+      },
+      "source_file": "data/requirements/fastapi/requirement_53.json",
+      "source_sha256": "a1acae6d1ed75aeac2d1fe341f21ce99f3e08438034c732004cb8c3cf6d9f657",
+      "mutant_indices": [
+        0
+      ]
+    }
+  ],
+  "openapi_sha256": "4435210e4e4239d89ef472ec079a50ee8049d4391143c93718ef0ffa06d685cd",
+  "implementation_sha256": {
+    "services/fastapi/original/backend/app/models.py": "e91a5d2c1015304868cf4e56177d37d9e4769c2f1eea0f57292bf651a955f52e",
+    "services/fastapi/original/backend/app/api/routes/items.py": "b8add2bb76829bd9a032a95668bba3d8ff8917292331c97d97474403f984a869"
+  },
+  "rules": "Use the original six-pair FastAPI pilot lexical matcher and its existing assertion descriptions. Abstain on candidate IDs absent from the original assertion dictionary."
+}
