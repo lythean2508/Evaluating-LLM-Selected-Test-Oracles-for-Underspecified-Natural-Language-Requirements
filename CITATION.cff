@@ -13,6 +13,6 @@ authors:
     given-names: "Bao"
   - family-names: "Le"
     given-names: "Binh"
-version: "1.8.0"
+version: "1.8.1"
 repository-code: "https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements"
-url: "https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.8.0"
+url: "https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.8.1"

@@ -79,7 +79,7 @@ These distinctions matter when evaluating LLM-generated test suites. A suite may
 
 We examine this trade-off in a diagnostic study with a deliberately controlled design. Inputs, API request sequences, and candidate assertion menus are fixed while requirement detail varies. A local instruction-tuned model selects assertions, a deterministic lexical rule selector independently inspects the visible requirement, and their intersection forms the filtered suite. The empirical scope isolates the oracle-selection stage of requirements-based testing.
 
-\textbf{RQ1} asks which unsupported and supported assertions the three Qwen2.5 sizes select or lose on precise and vague FastAPI requirements. \textbf{RQ2} asks how those choices affect qualified mutant detection and how results vary across requirements and support policies. \textbf{RQ3} asks how frozen rules transfer to held-out TodoApp and how step-specific response-body and state assertions affect qualified detection there.
+\textbf{RQ1} asks which unsupported and supported assertions the three Qwen2.5 sizes select or lose on precise and vague FastAPI requirements. \textbf{RQ2} asks how those choices affect qualified mutant detection and how results vary across requirements and support policies. \textbf{RQ3} asks how the frozen lexical rules transfer to six additional requirements in the same FastAPI service and to the held-out TodoApp service, and how step-specific response-body and state assertions affect qualified detection in TodoApp.
 
 The primary evidence includes runs with matched prompts and decoding settings on six FastAPI pairs with 17 RESTestBench mutants and four held-out TodoApp status-only pairs \cite{kogler2026bench,restestrepo}. A separate execution-backed TodoApp extension compares step-indexed assertions on seven pairs. The FastAPI transfer experiment adds six pairs from the same service and reuses the frozen lexical vocabulary. Exploratory analyses repeat the original API tasks with local SmolLM2 and hosted Gemini~3.5 Flash-Lite and compare a step-aware semantic gate with the lexical gate. The archived CPU FastAPI run and the controlled threshold experiment serve as supplemental checks.
 
@@ -273,7 +273,7 @@ The TodoApp status study exposes an empty-rule bottleneck and a cross-step misma
 The SmolLM2 and Gemini runs extend the retention finding on the archived tasks, and the precise TodoApp deletion case shows that the shared error depends on the selector. The six additional FastAPI pairs show that the frozen lexical rules can yield empty suites even when the raw model selects supported checks. The semantic gate reduces empty suites and admits unsupported checks on vague TodoApp, while qualified detections fall on vague FastAPI. These findings support evaluating abstention, requirement support, mutation adequacy, and gate cost together.
 
 \section*{Data Availability Statement}
-The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{public replication repository} contains the manuscript, archived inputs and observations, model outputs, anonymized FastAPI ratings, and deterministic analysis scripts. \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.8.0}{Release v1.8.0} includes the TodoApp fixtures, model comparisons, semantic-gate cost and error records, and the additional FastAPI inputs and observations. Release v1.0.0 preserves the original pilots.
+The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{public replication repository} contains the manuscript, archived inputs and observations, model outputs, anonymized FastAPI ratings, and deterministic analysis scripts. \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.8.1}{Release v1.8.1} includes the TodoApp fixtures, model comparisons, semantic-gate cost and error records, and the additional FastAPI inputs and observations. Release v1.0.0 preserves the original pilots.
 
 \section*{Acknowledgment}
 This research was supported by The VNUHCM-University of Information Technology's Scientific Research Support Fund.
@@ -468,6 +468,7 @@ Selecting every candidate yields zero qualified detections in both variants beca
 
 \balance
 \begin{thebibliography}{99}
+\interlinepenalty=10000\relax
 \raggedright
 \bibitem{barr2015} Earl T. Barr, Mark Harman, Phil McMinn et al. 2015. The Oracle Problem in Software Testing: A Survey. \emph{IEEE Transactions on Software Engineering 41(5), 507--525}. \url{https://doi.org/10.1109/TSE.2014.2372785}.
 

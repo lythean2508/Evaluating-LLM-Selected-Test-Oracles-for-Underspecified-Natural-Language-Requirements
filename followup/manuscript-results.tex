@@ -165,7 +165,7 @@ We also prompted Qwen2.5-7B as a step-aware semantic validator on each of the 20
 \caption{Incremental gate cost on 20 requirement variants. Token counts are totals. Latency is per gate mask; the lexical distribution uses per-variant medians.}
 \label{tab:gate-cost}
 \centering\small
-\begin{tabular}{lrrrrr}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 Gate & LLM calls & Input & Output & Median & P95\\
 \midrule
@@ -177,7 +177,7 @@ Semantic & 20 & 9,574 & 172 & 14.82\,s & 22.16\,s\\
 
 \subsection{FastAPI Transfer to Additional Requirements}
 \label{sec:fastapi-transfer}
-We add six distinct pairs from the same pinned RESTestBench FastAPI snapshot (R1, R5, R7, R9, R10, and R53). They cover creation, listing, a missing-item update, two deletion scenarios, and empty-title input validation. We recorded the candidate menus, supported sets, and mutant inventory before collecting 36 Qwen2.5-7B responses with the same decoding settings. The original lexical rules keep their frozen vocabulary and abstain on candidate IDs outside that vocabulary. The labels use a single recorded interpretation for this cohort, separate from the agreement study on the original six pairs.
+For RQ3, we add six distinct pairs from the same pinned RESTestBench FastAPI snapshot (R1, R5, R7, R9, R10, and R53). They cover creation, listing, a missing-item update, two deletion scenarios, and empty-title input validation. We recorded the candidate menus, supported sets, and mutant inventory before collecting 36 Qwen2.5-7B responses with the same decoding settings. The original lexical rules keep their frozen vocabulary and abstain on candidate IDs outside that vocabulary. The labels use a single recorded interpretation for this cohort, separate from the agreement study on the original six pairs.
 
 For precise text, the frozen intersection retains 26 of 37 supported model selections and leaves one of 18 suites empty. For vague text, the raw model selects 18 supported assertions and every lexical rule suite is empty, so all 18 intersections are empty. Seven of 21 precise supported candidates and one of nine vague supported candidates fall outside the frozen vocabulary. Precise R9 exposes a separate step error. The lexical match treats the follow-up GET's 404 as evidence for a general denial on DELETE, and the raw selector retains that check in all three repeats.
 
