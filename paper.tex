@@ -178,19 +178,16 @@ The API pilot uses six purposively selected FastAPI pairs (IDs 2, 3, 4, 6, 13, a
 \caption{Frozen FastAPI sample. $|G_p|$ and $|G_v|$ count baseline supported candidates for precise and vague variants in one pass.}
 \label{tab:sample}
 \centering\small
-\begin{tabular}{r l r r r r}
-\toprule
-ID & Scenario & $|C|$ & $|G_p|$ & $|G_v|$ & Mut.\\
-\midrule
-2 & Retrieve created item & 8 & 6 & 5 & 3\\
-3 & Retrieve missing item & 6 & 3 & 2 & 2\\
-4 & Read another user's item & 7 & 3 & 1 & 3\\
-6 & Update an owned item & 8 & 6 & 5 & 3\\
-13 & Wrong-password login & 7 & 4 & 2 & 3\\
-34 & Register and check login & 8 & 5 & 1 & 3\\
-\midrule
- & Total & 44 & 27 & 16 & 17\\
-\bottomrule
+\begin{tabular}{|r|l|r|r|r|r|}
+\hline
+ID & Scenario & $|C|$ & $|G_p|$ & $|G_v|$ & Mut.\\ \hline
+2 & Retrieve created item & 8 & 6 & 5 & 3\\ \hline
+3 & Retrieve missing item & 6 & 3 & 2 & 2\\ \hline
+4 & Read another user's item & 7 & 3 & 1 & 3\\ \hline
+6 & Update an owned item & 8 & 6 & 5 & 3\\ \hline
+13 & Wrong-password login & 7 & 4 & 2 & 3\\ \hline
+34 & Register and check login & 8 & 5 & 1 & 3\\ \hline
+ & Total & 44 & 27 & 16 & 17\\ \hline
 \end{tabular}
 \end{table}
 
@@ -224,16 +221,15 @@ On the original FastAPI service, the cross-user \texttt{GET} returns HTTP~400 wi
 \caption{Requirement 4 message-changing mutant. Both variants support the 4xx check. Only the precise variant supports the exact status and detail checks, and the detail check distinguishes the mutant.}
 \label{tab:example}
 \centering\small
-\begin{tabular}{@{}p{0.41\columnwidth} p{0.24\columnwidth} p{0.24\columnwidth}@{}}
-\toprule
-Observation or check & Original & Mutant\\
-\midrule
-HTTP status & 400 & 400\\
-JSON detail & {\raggedright Not enough permissions\par} & {\raggedright Item not found\par}\\
-Status is 4xx (\texttt{denied}) & Pass & Pass\\
-Status is 400 & Pass & Pass\\
-Expected detail matches & Pass & Fail\\
-\bottomrule
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{|p{0.41\columnwidth}|p{0.24\columnwidth}|p{0.24\columnwidth}|}
+\hline
+Observation or check & Original & Mutant\\ \hline
+HTTP status & 400 & 400\\ \hline
+JSON detail & {\raggedright Not enough permissions\par} & {\raggedright Item not found\par}\\ \hline
+Status is 4xx (\texttt{denied}) & Pass & Pass\\ \hline
+Status is 400 & Pass & Pass\\ \hline
+Expected detail matches & Pass & Fail\\ \hline
 \end{tabular}
 \end{table}
 
@@ -273,7 +269,7 @@ The TodoApp status study exposes an empty-rule bottleneck and a cross-step misma
 The SmolLM2 and Gemini runs extend the retention finding on the archived tasks, and the precise TodoApp deletion case shows that the shared error depends on the selector. The six additional FastAPI pairs show that the frozen lexical rules can yield empty suites even when the raw model selects supported checks. The semantic gate reduces empty suites and admits unsupported checks on vague TodoApp, while qualified detections fall on vague FastAPI. These findings support evaluating abstention, requirement support, mutation adequacy, and gate cost together.
 
 \section*{Data Availability Statement}
-The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{public replication repository} contains the manuscript, archived inputs and observations, model outputs, anonymized FastAPI ratings, and deterministic analysis scripts. \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.8.1}{Release v1.8.1} includes the TodoApp fixtures, model comparisons, semantic-gate cost and error records, and the additional FastAPI inputs and observations. Release v1.0.0 preserves the original pilots.
+The \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements}{public replication repository} contains the manuscript, archived inputs and observations, model outputs, anonymized FastAPI ratings, and deterministic analysis scripts. \href{https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.8.2}{Release v1.8.2} includes the TodoApp fixtures, model comparisons, semantic-gate cost and error records, and the additional FastAPI inputs and observations. Release v1.0.0 preserves the original pilots.
 
 \section*{Acknowledgment}
 This research was supported by The VNUHCM-University of Information Technology's Scientific Research Support Fund.
@@ -296,19 +292,17 @@ Table~\ref{tab:threshold} reports incomplete threshold requirements. Explicit in
 \caption{Incomplete (\texttt{partial}) threshold requirements across three seeds (Rules: one deterministic pass). Filtered intersects Abstention with Rules. Indented rows break down the Abstention prompt.}
 \label{tab:threshold}
 \centering\small
-\begin{tabular}{l r r r}
-\toprule
-Method / Omission & Supported & Wrong on & Output on\\
- & retained & determined & underdetermined\\
-\midrule
-Direct & 30/126 & 45/126 & 62/126\\
-Abstention & 29/126 & 34/126 & 58/126\\
-\quad\emph{-- Comparator} & 18/72 & 16/72 & 3/12\\
-\quad\emph{-- Cutoff} & 2/12 & 7/12 & 31/72\\
-\quad\emph{-- Fallback} & 9/42 & 11/42 & 24/42\\
-Filtered & 29/126 & 0/126 & 0/126\\
-Rules & 42/42 & 0/42 & 0/42\\
-\bottomrule
+\begin{tabular}{|l|r|r|r|}
+\hline
+Method / Omission & Supported & Wrong on & Output on\\ \hline
+ & retained & determined & underdetermined\\ \hline
+Direct & 30/126 & 45/126 & 62/126\\ \hline
+Abstention & 29/126 & 34/126 & 58/126\\ \hline
+\quad\emph{-- Comparator} & 18/72 & 16/72 & 3/12\\ \hline
+\quad\emph{-- Cutoff} & 2/12 & 7/12 & 31/72\\ \hline
+\quad\emph{-- Fallback} & 9/42 & 11/42 & 24/42\\ \hline
+Filtered & 29/126 & 0/126 & 0/126\\ \hline
+Rules & 42/42 & 0/42 & 0/42\\ \hline
 \end{tabular}
 \end{table}
 
@@ -319,15 +313,13 @@ Table~\ref{tab:threshold-exact} completes the controlled pilot by reporting the 
 \label{tab:threshold-exact}
 \centering\small
 \setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{l r r r r}
-\toprule
-Method & Correct & Wrong & False alarms & Qualified kills\\
-\midrule
-Direct & 57/252 & 93/252 & 36/36 & 0/216\\
-Abstention & 69/252 & 55/252 & 33/36 & 9/216\\
-Filtered & 69/252 & 0/252 & 0/36 & 115/216\\
-Rules & 84/84 & 0/84 & 0/12 & 68/72\\
-\bottomrule
+\begin{tabular}{|l|r|r|r|r|}
+\hline
+Method & Correct & Wrong & False alarms & Qualified kills\\ \hline
+Direct & 57/252 & 93/252 & 36/36 & 0/216\\ \hline
+Abstention & 69/252 & 55/252 & 33/36 & 9/216\\ \hline
+Filtered & 69/252 & 0/252 & 0/36 & 115/216\\ \hline
+Rules & 84/84 & 0/84 & 0/12 & 68/72\\ \hline
 \end{tabular}
 \end{table}
 
@@ -337,18 +329,15 @@ In the archived CPU FastAPI pilot, raw selections contain $26/73$ unsupported as
 \caption{Oracle selection and qualified fault detection on FastAPI (archived CPU pilot). Supported is selected/available. Unsupported is unsupported/all selected. Original pass and qualified suites count nonempty suites. Model-based rows cover 18 suites and 51 mutant opportunities; Rules cover six suites and 17 mutants.}
 \label{tab:api}
 \centering\small
-\begin{tabular}{llrrrrrr}
-\toprule
-Requirement & Method & Supported & Unsupported & Empty & Original pass & Qualified suites & Qualified kills\\
-\midrule
-Precise & LLM & 47/81 & 26/73 & 2/18 & 2/18 & 2/18 & 2/51\\
-Precise & Filtered & 47/81 & 0/47 & 3/18 & 15/18 & 15/18 & 32/51\\
-Precise & Rules & 27/27 & 0/27 & 0/6 & 6/6 & 6/6 & 17/17\\
-\midrule
-Vague & LLM & 28/48 & 56/84 & 0/18 & 2/18 & 0/18 & 0/51\\
-Vague & Filtered & 17/48 & 0/17 & 6/18 & 12/18 & 12/18 & 19/51\\
-Vague & Rules & 9/16 & 0/9 & 0/6 & 6/6 & 6/6 & 10/17\\
-\bottomrule
+\begin{tabular}{|l|l|r|r|r|r|r|r|}
+\hline
+Requirement & Method & Supported & Unsupported & Empty & Original pass & Qualified suites & Qualified kills\\ \hline
+Precise & LLM & 47/81 & 26/73 & 2/18 & 2/18 & 2/18 & 2/51\\ \hline
+Precise & Filtered & 47/81 & 0/47 & 3/18 & 15/18 & 15/18 & 32/51\\ \hline
+Precise & Rules & 27/27 & 0/27 & 0/6 & 6/6 & 6/6 & 17/17\\ \hline
+Vague & LLM & 28/48 & 56/84 & 0/18 & 2/18 & 0/18 & 0/51\\ \hline
+Vague & Filtered & 17/48 & 0/17 & 6/18 & 12/18 & 12/18 & 19/51\\ \hline
+Vague & Rules & 9/16 & 0/9 & 0/6 & 6/6 & 6/6 & 10/17\\ \hline
 \end{tabular}
 \end{table*}
 
@@ -381,19 +370,16 @@ Table~\ref{tab:byreq} decomposes the vague filtered FastAPI row, exposing two di
 \caption{Archived vague filtered selections by FastAPI requirement across three seeds.}
 \label{tab:byreq}
 \centering\small
-\begin{tabular}{rrrr}
-\toprule
-ID & Supported & Qualified & Qualified kills\\
-\midrule
-2 & 2/15 & 2/3 & 2/9\\
-3 & 2/6 & 2/3 & 4/6\\
-4 & 2/3 & 2/3 & 4/9\\
-6 & 5/15 & 3/3 & 3/9\\
-13 & 6/6 & 3/3 & 6/9\\
-34 & 0/3 & 0/3 & 0/9\\
-\midrule
-Total & 17/48 & 12/18 & 19/51\\
-\bottomrule
+\begin{tabular}{|r|r|r|r|}
+\hline
+ID & Supported & Qualified & Qualified kills\\ \hline
+2 & 2/15 & 2/3 & 2/9\\ \hline
+3 & 2/6 & 2/3 & 4/6\\ \hline
+4 & 2/3 & 2/3 & 4/9\\ \hline
+6 & 5/15 & 3/3 & 3/9\\ \hline
+13 & 6/6 & 3/3 & 6/9\\ \hline
+34 & 0/3 & 0/3 & 0/9\\ \hline
+Total & 17/48 & 12/18 & 19/51\\ \hline
 \end{tabular}
 \end{table}
 
@@ -404,18 +390,16 @@ Total & 17/48 & 12/18 & 19/51\\
 \captionof{table}{Vague FastAPI qualified detections after omitting each requirement in turn.}
 \label{tab:leave-one-requirement-out}
 \small
-\begin{tabular}{lrrr}
-\toprule
-Omitted requirement & 0.5B & 7B & 14B\\
-\midrule
-None & 22/51 & 21/51 & 24/51\\
-R2 & 20/42 & 20/42 & 21/42\\
-R3 & 16/45 & 15/45 & 24/45\\
-R4 & 16/42 & 19/42 & 18/42\\
-R6 & 20/42 & 16/42 & 18/42\\
-R13 & 16/42 & 17/42 & 18/42\\
-R34 & 22/42 & 18/42 & 21/42\\
-\bottomrule
+\begin{tabular}{|l|r|r|r|}
+\hline
+Omitted requirement & 0.5B & 7B & 14B\\ \hline
+None & 22/51 & 21/51 & 24/51\\ \hline
+R2 & 20/42 & 20/42 & 21/42\\ \hline
+R3 & 16/45 & 15/45 & 24/45\\ \hline
+R4 & 16/42 & 19/42 & 18/42\\ \hline
+R6 & 20/42 & 16/42 & 18/42\\ \hline
+R13 & 16/42 & 17/42 & 18/42\\ \hline
+R34 & 22/42 & 18/42 & 21/42\\ \hline
 \end{tabular}
 \par}
 \smallskip
@@ -445,20 +429,18 @@ The bits activate explicit wording for the R3 not-found status, R6 PUT response 
 \caption{Vague FastAPI filtered coverage and qualified detections across support policies.}
 \label{tab:policies}
 \centering\small\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrrr}
-\toprule
- & \multicolumn{3}{c}{Coverage} & \multicolumn{3}{c}{Qualified detections}\\
-Policy & 0.5B & 7B & 14B & 0.5B & 7B & 14B\\
-\midrule
-000 & 18/48 & 20/48 & 24/48 & 22/51 & 21/51 & 24/51\\
-001 & 18/48 & 20/48 & 24/48 & 22/51 & 21/51 & 24/51\\
-010 & 16/36 & 14/36 & 18/36 & 20/51 & 16/51 & 18/51\\
-011 & 16/36 & 14/36 & 18/36 & 20/51 & 16/51 & 18/51\\
-100 & 18/45 & 20/45 & 24/45 & 22/51 & 21/51 & 24/51\\
-101 & 18/45 & 20/45 & 24/45 & 22/51 & 21/51 & 24/51\\
-110 & 16/33 & 14/33 & 18/33 & 20/51 & 16/51 & 18/51\\
-111 & 16/33 & 14/33 & 18/33 & 20/51 & 16/51 & 18/51\\
-\bottomrule
+\begin{tabular}{|l|r|r|r|r|r|r|}
+\hline
+ & \multicolumn{3}{c|}{Coverage} & \multicolumn{3}{c|}{Qualified detections}\\ \hline
+Policy & 0.5B & 7B & 14B & 0.5B & 7B & 14B\\ \hline
+000 & 18/48 & 20/48 & 24/48 & 22/51 & 21/51 & 24/51\\ \hline
+001 & 18/48 & 20/48 & 24/48 & 22/51 & 21/51 & 24/51\\ \hline
+010 & 16/36 & 14/36 & 18/36 & 20/51 & 16/51 & 18/51\\ \hline
+011 & 16/36 & 14/36 & 18/36 & 20/51 & 16/51 & 18/51\\ \hline
+100 & 18/45 & 20/45 & 24/45 & 22/51 & 21/51 & 24/51\\ \hline
+101 & 18/45 & 20/45 & 24/45 & 22/51 & 21/51 & 24/51\\ \hline
+110 & 16/33 & 14/33 & 18/33 & 20/51 & 16/51 & 18/51\\ \hline
+111 & 16/33 & 14/33 & 18/33 & 20/51 & 16/51 & 18/51\\ \hline
 \end{tabular}
 \end{table}
 
