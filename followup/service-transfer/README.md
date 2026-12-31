@@ -1,6 +1,8 @@
 # Held-out REST service transfer
 
-This draft extends the frozen FastAPI lexical selector to NestJS RealWorld and PocketBase. Each service directory contains the protocol and its SHA-256 digest, saved local Qwen2.5-7B selections with the exact prompts, HTTP observations, and scored per-case and aggregate tables. The primary support labels use documented author interpretations. Blinded outside-team ratings for the earlier additional FastAPI and TodoApp cohorts are pending in this draft.
+This study extends the frozen FastAPI lexical selector to NestJS RealWorld and PocketBase. Each service directory contains the protocol and its SHA-256 digest, saved local Qwen2.5-7B selections with the exact prompts, HTTP observations, and scored per-case and aggregate tables. The primary support labels for these two services use documented author interpretations.
+
+Two raters outside the author team independently assessed 248 items from the additional FastAPI and TodoApp cohorts and saved their judgments before discussing them. Before adjudication, they agreed on 247 items (99.60%, Cohen’s κ = 0.9906). The [independent support audit](../external-rating/README.md) provides the anonymized judgments, adjudication record, and replay.
 
 - NestJS RealWorld uses five purposively selected pairs from RESTestBench commit `4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae` and ten upstream functional mutants. The local run uses native NestJS handlers and an alternative SQL.js/SQLite test database. [RESTestBench](https://github.com/casablancahotelsoftware/RESTestBench/tree/4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae)
 - PocketBase uses four authored requirements for a small catalog collection implemented by the native records API from v0.25.9, with eight functionally scoped faults injected through request hooks. The reference collection and each individual mutant are run with fresh SQLite state. [PocketBase v0.25.9](https://github.com/pocketbase/pocketbase/releases/tag/v0.25.9)

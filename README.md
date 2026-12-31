@@ -1,8 +1,8 @@
 # Evaluating LLM-Selected Test Oracles for Underspecified Natural-Language Requirements
 
-Release v1.9.0 evaluates transfer of the frozen lexical filter across four services and adds an independent support audit of 248 items from the additional FastAPI and TodoApp cohorts. The release includes executable replays for NestJS RealWorld, PocketBase, and the audit. [Service studies](followup/service-transfer/README.md) · [Support audit](followup/external-rating/README.md).
+The study evaluates transfer of the frozen lexical filter across four services. Two raters outside the author team independently assessed 248 items from the additional FastAPI and TodoApp cohorts and agreed on 247/248 before adjudication (99.60%, Cohen’s κ = 0.9906). The package includes executable replays for NestJS RealWorld, PocketBase, and the support audit. [Service studies](followup/service-transfer/README.md) · [Support audit](followup/external-rating/README.md).
 
-[Manuscript source (`paper.tex`)](paper.tex) | [Compiled manuscript PDF (`paper.pdf`)](paper.pdf) | [Current replication release (v1.9.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.9.0) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
+[Manuscript source (`paper.tex`)](paper.tex) | [Compiled manuscript PDF (`paper.pdf`)](paper.pdf) | [Current replication release (v1.9.1)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.9.1) | [Original pilots (v1.0.0)](https://github.com/lythean2508/Evaluating-LLM-Selected-Test-Oracles-for-Underspecified-Natural-Language-Requirements/releases/tag/v1.0.0)
 
 This repository contains the manuscript and frozen evidence for a diagnostic study of requirement-supported assertion selection. The primary comparison uses Qwen2.5-7B-Instruct, frozen lexical rules, and their intersection on fixed REST API assertion menus with saved HTTP observations. The additional model sizes and gates remain available for sensitivity and exploratory comparisons. The archived CPU and threshold pilots remain available as supplemental checks.
 
@@ -16,7 +16,7 @@ Version 1.0.0 preserves the two original pilots as published on 20 November 2026
 - [TodoApp mutation study](followup/todoapp-mutation/README.md) documents frozen fixtures and labels, local observations, step-indexed results and offline replay.
 - The comparisons with SmolLM2, hosted Gemini, and the semantic validator document the exploratory runs and offline replay. [SmolLM2](followup/multimodel/README.md) · [Hosted model](followup/multimodel/commercial/README.md) · [Semantic validator](followup/semantic-validator/README.md)
 - [Gate costs](followup/semantic-validator/cost/README.md) · [Unsupported approvals](followup/semantic-validator/error-analysis/README.md) · [Additional FastAPI pairs](followup/fastapi-extension/README.md)
-- [Annotated source guide in Vietnamese (`SOURCES.md`)](SOURCES.md) maps the study claims to replication files and documents all 53 references.
+- [Annotated source guide in Vietnamese (`SOURCES.md`)](SOURCES.md) maps the study claims to replication files and indexes references from earlier versions.
 - [Comparison with closest work (`RELATED-WORK.md`)](RELATED-WORK.md): contrasts selective assertion gating with closest 2024–2026 oracle, abstention, and requirements-gating studies.
 - [Validation record (`VALIDATION.md`)](VALIDATION.md): documents regeneration of 120 model masks and live Docker re-observation of all 23 FastAPI cases.
 
@@ -28,7 +28,7 @@ Use Python 3.12 or later from the repository root:
 python verify_all.py --output verification-run
 ```
 
-This command verifies the published SHA-256 manifest and reproduces 35 follow-up CSVs and both pilot scores from saved observations and model responses.
+This command verifies the published SHA-256 manifest and reproduces the follow-up tables and both pilot scores from saved observations and model responses.
 
 It also reproduces the pre-adjudication agreement and the sensitivity analysis that applies the external judgments to the archived FastAPI extension and TodoApp suites. [Independent support audit](followup/external-rating/README.md).
 
