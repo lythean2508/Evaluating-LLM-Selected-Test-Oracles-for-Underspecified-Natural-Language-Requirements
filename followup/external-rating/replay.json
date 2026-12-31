@@ -1,0 +1,318 @@
+{
+  "agreement_before_adjudication": {
+    "all": {
+      "items": 248,
+      "agreeing": 247,
+      "both_supported": 77,
+      "a_supported_only": 1,
+      "b_supported_only": 0,
+      "both_unsupported": 170,
+      "observed_agreement": 0.9959677419354839,
+      "cohens_kappa": 0.9906160133192069
+    },
+    "fastapi-extension": {
+      "items": 86,
+      "agreeing": 86,
+      "both_supported": 33,
+      "a_supported_only": 0,
+      "b_supported_only": 0,
+      "both_unsupported": 53,
+      "observed_agreement": 1.0,
+      "cohens_kappa": 1.0
+    },
+    "todoapp-mutation": {
+      "items": 162,
+      "agreeing": 161,
+      "both_supported": 44,
+      "a_supported_only": 1,
+      "b_supported_only": 0,
+      "both_unsupported": 117,
+      "observed_agreement": 0.9938271604938271,
+      "cohens_kappa": 0.9845094664371773
+    }
+  },
+  "adjudication": {
+    "item_id": "M095",
+    "supported": false
+  },
+  "sensitivity": {
+    "fastapi-extension": {
+      "changes_from_frozen_labels": 5,
+      "frozen": {
+        "precise/llm": {
+          "suites": 18,
+          "empty": 0,
+          "supported_available": 63,
+          "supported_selected": 37,
+          "unsupported_selected": 19,
+          "retention_denominator": null,
+          "qualified": 5,
+          "qualified_detections": 6,
+          "mutant_opportunities": 42
+        },
+        "precise/llm+gate": {
+          "suites": 18,
+          "empty": 1,
+          "supported_available": 63,
+          "supported_selected": 26,
+          "unsupported_selected": 3,
+          "retention_denominator": 37,
+          "qualified": 14,
+          "qualified_detections": 16,
+          "mutant_opportunities": 42
+        },
+        "precise/rules": {
+          "suites": 6,
+          "empty": 0,
+          "supported_available": 21,
+          "supported_selected": 14,
+          "unsupported_selected": 1,
+          "retention_denominator": null,
+          "qualified": 5,
+          "qualified_detections": 7,
+          "mutant_opportunities": 14
+        },
+        "vague/llm": {
+          "suites": 18,
+          "empty": 0,
+          "supported_available": 27,
+          "supported_selected": 18,
+          "unsupported_selected": 34,
+          "retention_denominator": null,
+          "qualified": 3,
+          "qualified_detections": 3,
+          "mutant_opportunities": 42
+        },
+        "vague/llm+gate": {
+          "suites": 18,
+          "empty": 18,
+          "supported_available": 27,
+          "supported_selected": 0,
+          "unsupported_selected": 0,
+          "retention_denominator": 18,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 42
+        },
+        "vague/rules": {
+          "suites": 6,
+          "empty": 6,
+          "supported_available": 9,
+          "supported_selected": 0,
+          "unsupported_selected": 0,
+          "retention_denominator": null,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 14
+        }
+      },
+      "adjudicated_external": {
+        "precise/llm": {
+          "suites": 18,
+          "empty": 0,
+          "supported_available": 69,
+          "supported_selected": 40,
+          "unsupported_selected": 16,
+          "retention_denominator": null,
+          "qualified": 5,
+          "qualified_detections": 6,
+          "mutant_opportunities": 42
+        },
+        "precise/llm+gate": {
+          "suites": 18,
+          "empty": 1,
+          "supported_available": 69,
+          "supported_selected": 26,
+          "unsupported_selected": 3,
+          "retention_denominator": 40,
+          "qualified": 14,
+          "qualified_detections": 16,
+          "mutant_opportunities": 42
+        },
+        "precise/rules": {
+          "suites": 6,
+          "empty": 0,
+          "supported_available": 23,
+          "supported_selected": 14,
+          "unsupported_selected": 1,
+          "retention_denominator": null,
+          "qualified": 5,
+          "qualified_detections": 7,
+          "mutant_opportunities": 14
+        },
+        "vague/llm": {
+          "suites": 18,
+          "empty": 0,
+          "supported_available": 30,
+          "supported_selected": 18,
+          "unsupported_selected": 34,
+          "retention_denominator": null,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 42
+        },
+        "vague/llm+gate": {
+          "suites": 18,
+          "empty": 18,
+          "supported_available": 30,
+          "supported_selected": 0,
+          "unsupported_selected": 0,
+          "retention_denominator": 18,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 42
+        },
+        "vague/rules": {
+          "suites": 6,
+          "empty": 6,
+          "supported_available": 10,
+          "supported_selected": 0,
+          "unsupported_selected": 0,
+          "retention_denominator": null,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 14
+        }
+      }
+    },
+    "todoapp-mutation": {
+      "changes_from_frozen_labels": 5,
+      "frozen": {
+        "precise/rules": {
+          "suites": 7,
+          "empty": 0,
+          "supported_available": 25,
+          "supported_selected": 13,
+          "unsupported_selected": 1,
+          "retention_denominator": null,
+          "qualified": 6,
+          "qualified_detections": 5,
+          "mutant_opportunities": 12
+        },
+        "precise/llm": {
+          "suites": 21,
+          "empty": 0,
+          "supported_available": 75,
+          "supported_selected": 56,
+          "unsupported_selected": 46,
+          "retention_denominator": null,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 36
+        },
+        "precise/llm+gate": {
+          "suites": 21,
+          "empty": 2,
+          "supported_available": 75,
+          "supported_selected": 26,
+          "unsupported_selected": 3,
+          "retention_denominator": 56,
+          "qualified": 16,
+          "qualified_detections": 13,
+          "mutant_opportunities": 36
+        },
+        "vague/rules": {
+          "suites": 7,
+          "empty": 6,
+          "supported_available": 14,
+          "supported_selected": 1,
+          "unsupported_selected": 0,
+          "retention_denominator": null,
+          "qualified": 1,
+          "qualified_detections": 1,
+          "mutant_opportunities": 12
+        },
+        "vague/llm": {
+          "suites": 21,
+          "empty": 0,
+          "supported_available": 42,
+          "supported_selected": 38,
+          "unsupported_selected": 60,
+          "retention_denominator": null,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 36
+        },
+        "vague/llm+gate": {
+          "suites": 21,
+          "empty": 21,
+          "supported_available": 42,
+          "supported_selected": 0,
+          "unsupported_selected": 0,
+          "retention_denominator": 38,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 36
+        }
+      },
+      "adjudicated_external": {
+        "precise/rules": {
+          "suites": 7,
+          "empty": 0,
+          "supported_available": 26,
+          "supported_selected": 13,
+          "unsupported_selected": 1,
+          "retention_denominator": null,
+          "qualified": 6,
+          "qualified_detections": 5,
+          "mutant_opportunities": 12
+        },
+        "precise/llm": {
+          "suites": 21,
+          "empty": 0,
+          "supported_available": 78,
+          "supported_selected": 59,
+          "unsupported_selected": 43,
+          "retention_denominator": null,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 36
+        },
+        "precise/llm+gate": {
+          "suites": 21,
+          "empty": 2,
+          "supported_available": 78,
+          "supported_selected": 26,
+          "unsupported_selected": 3,
+          "retention_denominator": 59,
+          "qualified": 16,
+          "qualified_detections": 13,
+          "mutant_opportunities": 36
+        },
+        "vague/rules": {
+          "suites": 7,
+          "empty": 6,
+          "supported_available": 18,
+          "supported_selected": 1,
+          "unsupported_selected": 0,
+          "retention_denominator": null,
+          "qualified": 1,
+          "qualified_detections": 1,
+          "mutant_opportunities": 12
+        },
+        "vague/llm": {
+          "suites": 21,
+          "empty": 0,
+          "supported_available": 54,
+          "supported_selected": 50,
+          "unsupported_selected": 48,
+          "retention_denominator": null,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 36
+        },
+        "vague/llm+gate": {
+          "suites": 21,
+          "empty": 21,
+          "supported_available": 54,
+          "supported_selected": 0,
+          "unsupported_selected": 0,
+          "retention_denominator": 50,
+          "qualified": 0,
+          "qualified_detections": 0,
+          "mutant_opportunities": 36
+        }
+      }
+    }
+  }
+}

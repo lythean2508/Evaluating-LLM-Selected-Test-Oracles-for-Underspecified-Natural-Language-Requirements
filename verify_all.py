@@ -88,7 +88,8 @@ def main():
     args = parser.parse_args()
     output = args.output.resolve()
     verify_manifest()
-    subprocess.run([sys.executable, str(ROOT / 'verify_paper_results.py'), 'score'], check=True, cwd=ROOT)
+    subprocess.run([sys.executable, str(ROOT / 'verify_paper_results.py'), 'score',
+                    '--output', str(output / f'pilots-{uuid4().hex}')], check=True, cwd=ROOT)
     subprocess.run([sys.executable, str(ROOT / 'followup/sensitivity.py'), '--output', str(output)],
                    check=True, cwd=ROOT)
     published = ROOT / 'followup/results'
@@ -103,6 +104,10 @@ def main():
     verify_exploratory_comparisons(output)
     verify_hosted_comparison(output)
     verify_fastapi_transfer(output)
+    subprocess.run([sys.executable, '-B', str(ROOT / 'followup/service-transfer/verify.py'),
+                    '--output', str(output / 'service-transfer')], check=True, cwd=ROOT)
+    subprocess.run([sys.executable, '-B', str(ROOT / 'followup/external-rating/replay.py'),
+                    '--check'], check=True, cwd=ROOT)
     print('PASS: archived pilots and follow-up results, including all exploratory comparisons, reproduced.')
 
 

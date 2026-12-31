@@ -1,167 +1,60 @@
-\subsection{Matched FastAPI Comparison}
-Table~\ref{tab:api-model-size} compares the three model sizes under the original labels. In the order 0.5B, 7B, and 14B, supported retention on vague requirements is 18/31, 20/36, and 24/42. The corresponding filtered qualified detections are 22/51, 21/51, and 24/51, while pruning raw masks with the reference labels yields 29/51, 29/51, and 39/51. The pruning diagnostic uses labels that are unavailable in deployment. Table~\ref{tab:distinct-mutants} reports how many distinct mutants each model's filtered suites detect at least once and in every seed, alongside the deterministic rules in one pass.
+\subsection{Primary Comparison Across Cohorts}
+Table~\ref{tab:transfer-primary} reports the paired counts by cohort and wording. A model chooses a suite for each requirement and seed in both variants. Mutants and candidate assertions can differ by cohort, so we report each denominator separately. The FastAPI development results give a reference point for rules applied to requirements used in their design.
 
 \begin{table*}[t]
-\caption{Paired FastAPI evaluation with the Windows Vulkan build. Coverage is supported selections over available supported candidates. Detection rates use 51 repeated mutant opportunities. The raw-compatible column requires original pass and the remaining detection columns additionally require suite support.}
-\label{tab:api-model-size}
+\caption{Primary Qwen2.5-7B comparison. Retained is the number of supported filtered selections over supported raw selections. Empty is the number of filtered suites containing no assertion. Raw and filtered detections count qualified detections over mutant opportunities.}
+\label{tab:transfer-primary}
 \centering\small
-\begin{tabular}{|l|l|r|r|r|r|r|r|}
+\begin{tabular}{|l|l|r|r|r|r|}
 \hline
- & & \multicolumn{2}{c|}{Supported coverage} & \multicolumn{4}{c|}{Mutant detections}\\ \hline
-Variant & Model & Raw & Filtered & Raw-compatible & Raw-qualified & Filtered & Reference-pruned\\ \hline
-Precise & 0.5B & 50/81 & 50/81 & 7/51 & 7/51 & 36/51 & 36/51\\ \hline
-Precise & 7B & 47/81 & 47/81 & 18/51 & 18/51 & 37/51 & 37/51\\ \hline
-Precise & 14B & 72/81 & 72/81 & 42/51 & 42/51 & 48/51 & 48/51\\ \hline
-Vague & 0.5B & 31/48 & 18/48 & 2/51 & 2/51 & 22/51 & 29/51\\ \hline
-Vague & 7B & 36/48 & 20/48 & 23/51 & 5/51 & 21/51 & 29/51\\ \hline
-Vague & 14B & 42/48 & 24/48 & 27/51 & 9/51 & 24/51 & 39/51\\ \hline
+Cohort & Wording & Retained & Empty & Raw detections & Filtered detections\\ \hline
+FastAPI development & Precise & 47/47 & 0/18 & 18/51 & 37/51\\ \hline
+FastAPI development & Vague & 20/36 & 4/18 & 5/51 & 21/51\\ \hline
+FastAPI additional & Precise & 26/37 & 1/18 & 6/42 & 16/42\\ \hline
+FastAPI additional & Vague & 0/18 & 18/18 & 3/42 & 0/42\\ \hline
+TodoApp mutation & Precise & 26/56 & 2/21 & 0/36 & 13/36\\ \hline
+TodoApp mutation & Vague & 0/38 & 21/21 & 0/36 & 0/36\\ \hline
+NestJS RealWorld & Precise & 14/62 & 3/15 & 7/30 & 0/30\\ \hline
+NestJS RealWorld & Vague & 0/21 & 15/15 & 0/30 & 0/30\\ \hline
+PocketBase & Precise & 9/46 & 3/12 & 24/24 & 0/24\\ \hline
+PocketBase & Vague & 0/7 & 12/12 & 0/24 & 0/24\\ \hline
 \end{tabular}
 \end{table*}
 
-On vague FastAPI, the raw unsupported proportions are 49/80, 31/67, and 30/72 in increasing model-size order. The filtered suites contain zero unsupported choices under the original labels. From 7B to 14B on precise requirements, filtered qualified detections increase from 37/51 to 48/51, and the number of distinct mutants detected in every seed increases from 11 to 16. On vague requirements, repeated detections increase from 21/51 to 24/51 and detections in every seed increase from five to eight distinct mutants. The number of mutants detected at least once decreases from ten to eight. In R3 specifically, 7B detects 6/6 opportunities and 14B detects 0/6 after filtering. Table~\ref{tab:api-scale-by-requirement} gives the requirement-level results. Appendix~\ref{app:baselines} reports additional exploratory baselines.
-
-The exploratory paired cluster bootstrap enumerates all $6^6$ resamples of the six requirements, keeping all models, mutants, and seeds for each sampled requirement. The 14B minus 7B difference in filtered qualified detection is $+5.9$ percentage points for vague text (central 95\% of bootstrap values: $-31.1$ to $29.6$) and $+21.6$ for precise text ($3.9$ to $42.6$). These intervals describe sensitivity to requirement composition within this purposive sample.
-
-\begin{table}[t]
-\caption{Distinct FastAPI mutants detected by qualified suites. For filtered models, Any and All refer to three seeds. Rules are deterministic and evaluated once. The denominator is 17 for every column.}
-\label{tab:distinct-mutants}
-\centering\small\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{|l|r|r|r|r|r|r|r|}
-\hline
- & \multicolumn{2}{c|}{0.5B} & \multicolumn{2}{c|}{7B} & \multicolumn{2}{c|}{14B} & Rules\\ \hline
-Variant & Any & All & Any & All & Any & All & One pass\\ \hline
-Precise & 16 & 7 & 14 & 11 & 16 & 16 & 17\\ \hline
-Vague & 8 & 6 & 10 & 5 & 8 & 8 & 10\\ \hline
-\end{tabular}
-\end{table}
-
-\begin{table}[t]
-\caption{Filtered results for vague FastAPI requirements across three seeds. Coverage divides supported selections by available supported candidates. Kills count qualified detections over mutant opportunities.}
-\label{tab:api-scale-by-requirement}
-\centering\small\setlength{\tabcolsep}{3.8pt}
-\begin{tabular}{|l|r|r|r|r|r|r|}
-\hline
- & \multicolumn{3}{c|}{Coverage} & \multicolumn{3}{c|}{Kills}\\ \hline
-ID & 0.5B & 7B & 14B & 0.5B & 7B & 14B\\ \hline
-2 & 2/15 & 1/15 & 3/15 & 2/9 & 1/9 & 3/9\\ \hline
-3 & 3/6 & 3/6 & 0/6 & 6/6 & 6/6 & 0/6\\ \hline
-4 & 3/3 & 1/3 & 3/3 & 6/9 & 2/9 & 6/9\\ \hline
-6 & 4/15 & 8/15 & 9/15 & 2/9 & 5/9 & 6/9\\ \hline
-13 & 6/6 & 4/6 & 6/6 & 6/9 & 4/9 & 6/9\\ \hline
-34 & 0/3 & 3/3 & 3/3 & 0/9 & 3/9 & 3/9\\ \hline
-Total & 18/48 & 20/48 & 24/48 & 22/51 & 21/51 & 24/51\\ \hline
-\end{tabular}
-\end{table}
-
-\subsection{Held-out TodoApp Requirements}
-Table~\ref{tab:heldout-status} reports status-oracle outcomes. On precise text, filtered supported coverage is 7/24, 10/24, and 21/24 in increasing model-size order. On vague text the raw supported coverage is 5/12, 3/12, and 9/12. The frozen rules select no status assertion on any vague requirement, yielding 12/12 empty filtered suites per model.
-
-\begin{table}[t]
-\caption{Held-out TodoApp status assertions. Coverage uses available supported candidates. Unsupported uses all selections. Empty counts filtered model suites or rule suites. Rule coverage is reported for one deterministic pass. A dash marks an inapplicable ratio.}
-\label{tab:heldout-status}
-\centering\small
-\setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{|l|l|r|r|r|r|r|}
-\hline
- & & \multicolumn{2}{c|}{Coverage} & \multicolumn{2}{c|}{Unsupported} & Empty\\ \hline
-Variant & Selector & Raw & Filt. & Raw & Filt. & Filt./Rules\\ \hline
-Precise & 0.5B & 7/24 & 7/24 & 42/49 & 2/9 & 6/12\\ \hline
-Precise & 7B & 13/24 & 10/24 & 19/32 & 3/13 & 2/12\\ \hline
-Precise & 14B & 24/24 & 21/24 & 0/24 & 0/21 & 0/12\\ \hline
-Precise & Rules & 7/8 & -- & 1/8 & -- & 0/4\\ \hline
-Vague & 0.5B & 5/12 & 0/12 & 29/34 & -- & 12/12\\ \hline
-Vague & 7B & 3/12 & 0/12 & 30/33 & -- & 12/12\\ \hline
-Vague & 14B & 9/12 & 0/12 & 22/31 & -- & 12/12\\ \hline
-Vague & Rules & 0/4 & -- & -- & -- & 4/4\\ \hline
-\end{tabular}
-\end{table}
-
-In one deterministic pass, rules cover 7/8 supported precise candidates and contribute one unsupported selection out of eight. For the precise deletion requirement, HTTP 404 belongs to a follow-up retrieval. The rule sees 404 in the text and selects a rejection check for the measured DELETE. The filtered suites retain that unsupported check in 2/3, 3/3, and 0/3 seeds in increasing model-size order. Rule agreement therefore does not establish requirement support on the held-out service. The new sample is small and measures status selection only.
-
-\subsection{Rule Ceiling and Sensitivity to Support Labels}
-In one pass, the rules cover all 27 supported precise FastAPI candidates and 9 of 16 supported vague candidates under the original labels. Table~\ref{tab:partition} separates checks missed by the model from supported model choices the rules veto. On vague TodoApp the rule selector is empty before label-based scoring.
-
-\begin{table}[t]
-\caption{Partition of supported FastAPI opportunities under the original labels.}
-\label{tab:partition}
-\centering\small
-\setlength{\tabcolsep}{3.3pt}
-\begin{tabular}{|l|l|r|r|r|r|}
-\hline
-Variant & Model & Both & Model only & Rules only & Neither\\ \hline
-Precise & 0.5B & 50 & 0 & 31 & 0\\ \hline
-Precise & 7B & 47 & 0 & 34 & 0\\ \hline
-Precise & 14B & 72 & 0 & 9 & 0\\ \hline
-Vague & 0.5B & 18 & 13 & 9 & 8\\ \hline
-Vague & 7B & 20 & 16 & 7 & 5\\ \hline
-Vague & 14B & 24 & 18 & 3 & 3\\ \hline
-\end{tabular}
-\end{table}
-
-We replayed the FastAPI results under all combinations of three interpretive choices surfaced by \fastapipolicyreview{}. The review considered visible requirements, fixed scenarios, and candidate assertions. The full historical prompt was not archived. The stricter choices require explicit wording for the exact not-found HTTP code (R3), for fields of the PUT response as distinct from properties of the updated item (four checks in R6), and for the token component of a compound successful-login check (R34). Enabling a choice removes the corresponding label or labels from the original support set. All eight configurations reuse the same saved suites and observations. They are a deterministic sensitivity analysis of these six decisions.
-
-With all three stricter choices, vague filtered coverage is 16/33, 14/33, and 18/33, with 2/18, 6/20, and 6/24 unsupported selections in model-size order. On vague text, 14B detects more qualified mutant opportunities after filtering than 7B under each of the eight policies (Appendix~\ref{app:policies}).
-
-\subsection{Sensitivity to Unsupported Menu Options}
-We score the saved masks after deleting none, half (rounded down per scenario), or all reference-unsupported menu options. For vague requirements this reduces the six-to-eight-item menus to four to seven items or one to five items, respectively. For half-removal, we average uniformly over every subset of the specified size and keep the decisions for surviving options fixed. On vague FastAPI, half-removal yields expected raw qualified counts of 2.8, 12.7, and 15.5 out of 51 in increasing model-size order. Removing all unsupported options gives 29/51, 29/51, and 39/51. Filtered counts stay at 22/51, 21/51, and 24/51 because the filter already excludes the baseline-unsupported options. This diagnostic measures how unsupported options affect the score of a saved selection. It leaves open how the models would select assertions if prompted with shorter menus.
-
-\subsection{Independent FastAPI Annotation and Rescoring}
-\label{sec:annotation}
-Two study coauthors independently rated the same 88 FastAPI requirement-variant and assertion pairs using the visible requirement, the fixed scenario, and a shared binary rubric. The artifact includes the original rubric and an English translation (\nolinkurl{followup/annotation-rubric.md}). The study coordinator confirmed that each rater submitted labels and rationales separately before any discussion between them, and that neither had seen the baseline labels or AI ratings. The two raters agreed on all 88 items before any reconciliation, with 44 jointly supported, 44 jointly unsupported, and zero disagreements. Observed agreement was 100\%, expected agreement was 50\%, and unweighted Cohen's $\kappa$ was 1.000 \cite{cohen1960}.
-
-The two raters' unanimous labels agree with 87 of the 88 frozen labels. For vague R34, both raters support \texttt{can\_login} based on the scenario's credential check. The candidate mentions token receipt. The model prompts include an OpenAPI excerpt that covers signup only. The full specification defines the separate login response schema. The vague requirement leaves token receipt implicit, and the gate omits this check. We re-score the saved suites and HTTP observations under their labels as a separate sensitivity analysis. For vague FastAPI, the supported denominator increases from 48 to 51 across three seeds, and the observable mutant denominator increases from 39 to 42. In order of model size (0.5B, 7B, and 14B), filtering retains 18/32, 20/39, and 24/43 of the supported assertions selected by the raw models. Filtered coverage is 18/51, 20/51, and 24/51. Filtered qualified detections remain 22/51, 21/51, and 24/51 using the full associated mutant denominator. Reference-pruned detections increase to 30/51, 32/51, and 40/51. All precise labels and scores match the baseline.
-
-\subsection{Step-Indexed TodoApp Mutation Study}
-\label{sec:todoapp-mutation}
-We extend the four archived TodoApp status cases with missing-item retrieval (R4), missing-item deletion (R7), and a mismatched-ID update (R10). The seven paired menus contain 81 candidates: 72 status, five response-body, and four API-visible state checks. Each candidate refers to one request; checks after DELETE or PUT can observe absence or persistence. Menus and support rationales were frozen before collecting the new model outputs and mutation observations. \todoapplabeldrafter{} drafted the single interpretation from the visible requirements, fixtures, and the announced support rubric. Exact status codes and messages require sufficiently specific wording. The accompanying policies vary disputed inferences while retaining the same runs and observations.
-
-We collected 42 suites with Qwen2.5-7B-Instruct on the pinned Vulkan runtime. Both wording variants use the same fixture, menu and schema excerpts, with seeds 11, 23 and 47. We give the unchanged lexical selector access to the full requirement text and map its predicates to matching primary-step status checks. It abstains on the rest of the menu. We compare the full model suite with its status-only subset across all steps, holding its sampled choices fixed. Qualified detections require a nonempty suite of supported assertions passing on the original and at least one failed assertion on the mutant. The per-requirement artifact also records distinct mutants and each selected assertion's step and kind.
-
-The unmodified TodoApp and all 12 associated CRUD mutants were built from the pinned source with .NET SDK 9.0.200. Each reference fixture and fixture--mutant pair ran twice on loopback with fresh SQLite state. All 38 normalized traces matched within their repeat pairs, and a separate offline evaluator reproduced every predicate from the saved statuses and response bodies. Every check supported by the primary labels passes on the reference. For either wording, supported status checks across all observed steps distinguish 7/12 distinct mutants. Adding supported response-body and state checks raises this to 12/12 on precise and 10/12 on vague text. Two update mutants leave the status sequence unchanged while the later GET exposes a missed title or completion update. One deletion mutant returns DELETE 200 but leaves the item retrievable and present in the collection.
-
-\begin{table}[t]
-\centering\small
-\caption{Qualified detections on seven TodoApp pairs under the primary support labels. Model rows count 12 mutants across three seeds. Rules run once. The status subset prunes each saved model mask to status checks on every measured step.}
-\label{tab:todoapp-mutant}
-\begin{tabular}{|l|r|r|}
-\hline
-Selector & Precise & Vague \\ \hline
-LLM, full mask & 0/36 & 0/36 \\ \hline
-LLM, status subset & 0/36 & 0/36 \\ \hline
-LLM $\cap$ rules & 13/36 & 0/36 \\ \hline
-Rules, primary step & 5/12 & 1/12 \\ \hline
-\end{tabular}
-\end{table}
-
-Table~\ref{tab:todoapp-mutant} shows a gap between observable differences and selected qualified tests. None of the 42 unfiltered model suites qualifies. The precise intersection detects five distinct mutants at least once, all of which the rules also detect. All 21 vague intersections are empty. Under the primary labels, no qualified model suite detects a mutant solely through a body or state check. Neither alternative policy changes the qualified-detection counts. The stricter policy reduces vague observability to 4/12 with status and 7/12 with the full menu, keeping a three-mutant difference.
-
-\subsection{Exploratory Model and Gate Comparisons}
-\label{sec:exploratory-comparisons}
-We repeated the archived API selection task with SmolLM2-1.7B-Instruct (Q4\_K\_M), using the archived prompts, menus, grammars, sampler settings, seeds, and \texttt{llama.cpp} Vulkan build. We collected 36 FastAPI and 24 TodoApp status-only outputs on the original six and four pairs, respectively. Under the original labels, the lexical gate retains 8/21 supported choices on vague FastAPI and 0/6 on vague TodoApp. Under the unanimous FastAPI labels, it retains 8/23. On precise TodoApp deletion, two raw SmolLM2 suites are empty and one selects only \texttt{http\_200}. The unsupported \texttt{denied} check survived lexical filtering for two Qwen sizes on this case.
-
-The hosted \href{https://aistudio.google.com/docs/models/gemini-3.5-flash-lite}{Gemini~3.5 Flash-Lite} comparison uses the same requirement texts, measured steps, and ordered menus. We adapt the prompt to native chat roles and a fixed-length JSON schema for the mask. The API uses its default sampling and minimal thinking. Three repeats per variant yield 36 FastAPI and 24 TodoApp status-only responses. On vague FastAPI, the lexical gate retains 26/47 supported selections under the original labels and 26/50 under the unanimous labels. Qualified detections rise from 14/51 to 29/51 under either policy, covering ten distinct mutants after filtering. On vague TodoApp, it retains 0/12 supported choices and all 12 filtered suites are empty. Across both cohorts the Gemini intersections contain zero unsupported choices. In all three precise TodoApp deletion repeats, Gemini selects only the two supported DELETE checks, avoiding the cross-step denial seen with the earlier Qwen selectors.
-
-We also prompted Qwen2.5-7B as a step-aware semantic validator on each of the 20 archived requirement variants. Its inputs were the visible text, fixed fixture, measured request, and assertion menu. We intersected one greedy validator mask per variant with each saved Qwen selection. On vague TodoApp, the semantic gate reduces empty suites from 12/12 per model to 7/12, 0/12, and 6/12 in model-size order. Among the resulting selections, 8/10, 15/18, and 5/8 are unsupported. On vague FastAPI, qualified detections fall from 22/51, 21/51, and 24/51 with the lexical gate to 9/51, 6/51, and 6/51 with the semantic gate across the same repeated mutant opportunities. On precise TodoApp deletion, the validator selects the 404 and denial checks for DELETE even though the 404 applies to the later GET. These comparisons use the status-only TodoApp archive and the original FastAPI execution observations. The artifact provides the complete tables, prompts, and deterministic replay.
-
-\paragraph{Incremental gate cost.} Table~\ref{tab:gate-cost} uses the same 20 variants and measures the work to produce a gate mask, excluding the shared LLM selector and subsequent scoring. The lexical measurement times the in-process frozen rules in warmed batches. The semantic measurement uses the archived request wall time from the running Vulkan server with prompt caching, including request and response handling. The two timing sessions are separate. Of the 9,574 input tokens reported by the semantic server, 4,111 were evaluated after cache reuse. These are local timings and token counts.
-
-\begin{table}[t]
-\caption{Incremental gate cost on 20 requirement variants. Token counts are totals. Latency is per gate mask; the lexical distribution uses per-variant medians.}
-\label{tab:gate-cost}
-\centering\small
-\setlength{\tabcolsep}{4.8pt}
-\begin{tabular}{|l|r|r|r|r|r|}
-\hline
-Gate & LLM calls & Input & Output & Median & P95\\ \hline
-Lexical & 0 & 0 & 0 & 138.45\,\ensuremath{\mu}s & 356.49\,\ensuremath{\mu}s\\ \hline
-Semantic & 20 & 9,574 & 172 & 14.82\,s & 22.16\,s\\ \hline
-\end{tabular}
-\end{table}
-
 \subsection{FastAPI Transfer to Additional Requirements}
 \label{sec:fastapi-transfer}
-For RQ3, we add six distinct pairs from the same pinned RESTestBench FastAPI snapshot (R1, R5, R7, R9, R10, and R53). They cover creation, listing, a missing-item update, two deletion scenarios, and empty-title input validation. We recorded the candidate menus, supported sets, and mutant inventory before collecting 36 Qwen2.5-7B responses with the same decoding settings. The original lexical rules keep their frozen vocabulary and abstain on candidate IDs outside that vocabulary. The labels use a single recorded interpretation for this cohort, separate from the agreement study on the original six pairs.
+The within-service transfer test uses six distinct pairs from the same pinned RESTestBench FastAPI snapshot (R1, R5, R7, R9, R10, and R53). They cover creation, listing, a missing-item update, two deletion scenarios, and empty-title input validation. We recorded the candidate menus, supported sets, and mutant inventory before collecting 36 Qwen2.5-7B responses with the same decoding settings. The original lexical rules keep their frozen vocabulary and abstain on candidate IDs outside that vocabulary. The labels use a single recorded interpretation for this cohort, separate from the agreement study on the original six pairs.
 
 For precise text, the frozen intersection retains 26 of 37 supported model selections and leaves one of 18 suites empty. For vague text, the raw model selects 18 supported assertions and every lexical rule suite is empty, so all 18 intersections are empty. Seven of 21 precise supported candidates and one of nine vague supported candidates fall outside the frozen vocabulary. Precise R9 exposes a separate step error. The lexical match treats the follow-up GET's 404 as evidence for a general denial on DELETE, and the raw selector retains that check in all three repeats.
 
 We exercised six reference fixtures and 14 upstream functional mutants through the FastAPI ASGI app, using a fresh in-memory SQLite database per fixture. We report this cohort separately from the original Docker/PostgreSQL pilot. For precise requirements, the raw model detects 6 of 42 mutant opportunities with qualified suites, the intersection detects 16 of 42, and rules alone detect 7 of 14 in one pass. For vague requirements, the raw model detects 3 of 42, the intersection detects 0 of 42, and rules alone detect 0 of 14. All three raw vague detections come from R7. Requiring the text to state HTTP 404 explicitly reduces these detections to zero. Treating the absence of a new item as supported for vague R53 leaves these detection counts unchanged. These results delimit transfer of the frozen rules to the six additional requirements in the same service.
+\subsection{Transfer to TodoApp}
+\label{sec:todoapp-mutation}
+The seven-pair mutation-backed TodoApp extension builds on the four archived status-only cases. Its three additional cases concern missing-item retrieval, missing-item deletion, and an update with mismatched identifiers. The fixed menus total 81 candidates, comprising 72 status checks, five body checks, and four checks of API-visible state. Each candidate refers to its own request step. The lexical rules receive the full requirement text and their matching predicates are applied to primary-step status candidates. Menus and support rationales were fixed before collecting the 42 Qwen2.5-7B suites and mutation observations. \todoapplabeldrafter{} drafted the single support interpretation, and the artifact records the rationales and alternative policies.
+
+We built the reference and 12 CRUD mutants from the pinned source with .NET SDK 9.0.200. Each case ran twice locally with fresh SQLite state. All 38 normalized traces matched within their repeat pairs. On precise text, the filtered suites detect 13 of 36 qualified opportunities and five distinct mutants. Rules alone detect five of 12 mutants in one pass. On vague text the raw model selects 38 supported assertion instances, and all 21 filtered suites are empty. The rules-only selector detects one of 12 vague mutants in one pass.
+
+Supported status checks alone can distinguish seven of 12 distinct mutants under either wording. The full supported menu raises observability to all 12 mutants on precise text and ten mutants on vague text. None of the tested model suites detects a mutant solely through a body or state assertion while meeting qualification. This distinguishes the contribution of available oracle evidence from the performance of the selector.
+
+\subsection{Transfer to NestJS RealWorld and PocketBase}
+\label{sec:external-service-transfer}
+We froze the case inventories, fixed scenarios, assertion menus, and one support interpretation per variant before model generation. Both studies reuse the original lexical code and only map candidate IDs with matching assertion semantics. The selector receives the measured request and API contract excerpt along with the requirement and ordered menu. We collected three Qwen2.5-7B responses per variant under the same sampler settings as the FastAPI transfer study.
+
+The five NestJS RealWorld pairs concern article update and deletion, comment creation and deletion, and article filtering by tag \cite{restestrepo}. These pairs use ten upstream functional mutants from the same pinned RESTestBench snapshot. We exercised native NestJS handlers locally with a SQL.js-backed SQLite configuration. The four PocketBase pairs cover create, view, update, and delete for a seeded catalog collection served by the native records API in PocketBase v0.25.9 \cite{pocketbase0259}. We authored paired requirements for this separate service and injected two functional faults per case through scoped native request hooks. Those eight variants characterize the tested hook faults. Reference and faulty cases run separately with fresh storage; the artifact preserves the fault definitions and the measured request and follow-up observations.
+
+For NestJS RealWorld, qualified detections change from 7 to 0 of 30 opportunities on precise text and remain at 0 of 30 opportunities on vague text. The intersection leaves 3 of 15 precise suites and 15 of 15 vague suites empty.
+For PocketBase, qualified detections change from 24 to 0 of 24 opportunities on precise text and remain at 0 of 24 opportunities on vague text. The intersection leaves 3 of 12 precise suites and 12 of 12 vague suites empty.
+
+In NestJS requirement R7 the precise text asks for a 200 response to comment creation, and the native reference returns 201. We preserve the textual support label for the 200 assertion. A suite that selects it fails the original and cannot contribute a qualified detection.
+
+\subsection{Support-Label Sensitivity in the Development Cohort}
+\label{sec:annotation}
+Two study coauthors independently rated the same 88 original FastAPI assertion--requirement pairs using a shared binary rubric, before seeing existing labels or one another's responses. They agreed on 88 of 88 cases (44 supported and 44 unsupported, Cohen's $\kappa=1.000$ \cite{cohen1960}). Their labels match 87 of 88 frozen labels. The disagreement with the frozen labels is the compound login check in vague R34. Re-scoring with their labels changes the denominator for vague supported coverage from 48 to 51 and leaves the filtered qualified-detection counts at 22/51, 21/51, and 24/51 for 0.5B, 7B, and 14B. This rating study concerns only the development cohort. Other support policies and the supporting judgments are available in the artifact.
+
+\subsection{Independent Support Audit on Transfer Cases}
+\label{sec:transfer-annotation}
+Two raters outside the author team independently judged 248 assertion--requirement items using a binary support rubric. Each saw the requirement variant, fixed scenario, measured request step, and candidate assertion. Frozen labels and selector outputs were withheld. Both saved their judgments before discussion. Before adjudication, they agreed on 247/248 items (99.60\%, Cohen's $\kappa=0.9906$). Agreement was 86/86 for the additional FastAPI cohort ($\kappa=1.0000$) and 161/162 for TodoApp ($\kappa=0.9845$).
+
+The sole disagreement was M095, a check that the body of the TodoApp create response associates a validation error with the title field. The vague requirement calls for a validation error when the title is absent and leaves its response structure open. A separate AI-assisted application of the rubric classified the check as unsupported.
+
+The adjudicated audit labels match 238/248 frozen labels. Table~\ref{tab:transfer-primary} uses the frozen labels. Rescoring archived suites under the audit labels gives the same precise detection counts in both audited cohorts. For vague additional FastAPI, the raw count falls from 3/42 to 0/42. All 18 vague FastAPI and 21 vague TodoApp filtered suites are empty under either label set.

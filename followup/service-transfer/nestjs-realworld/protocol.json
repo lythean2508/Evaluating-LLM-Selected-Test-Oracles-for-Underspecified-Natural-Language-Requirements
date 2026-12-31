@@ -1,0 +1,431 @@
+{
+  "service": "nestjs-realworld",
+  "source": "https://github.com/casablancahotelsoftware/RESTestBench",
+  "source_revision": "4decc1e36ea3dd41b64ce3e3ac6a85bc72df36ae",
+  "source_archive_sha256": "5d09e18dd1a77ac93bbdd57892fd892a754723aeaeb39b40da1fc13d803e052e",
+  "frozen_rules_sha256": "d00df22f00da764d549e09d56d991723da66d1019f1ddde579468a55cb68c94f",
+  "selection": "Purposive functional sample selected before scoring from the pinned RealWorld cases, covering update, deletion, comment create/delete and tag filtering. All directly supplied non-security mutants for each selected requirement are retained.",
+  "support_basis": "One prespecified interpretation. Step and explicit wording govern HTTP status and response fields; visible state can establish goal completion when the requirement states the outcome. Fixture values instantiate the stated behavior.",
+  "pairs": [
+    {
+      "id": 4,
+      "method": "put",
+      "path": "/api/articles/{slug}",
+      "precise": "Create a user (username: 'updateuser1', email: 'updateuser1@test.com', password: 'pass123'). Create an article with title 'Original Title', description 'Original description', body 'Original body'. Extract the slug. Update the article via PUT /api/articles/{slug} with new title 'Updated Title' and description 'Updated description'. Verify response status is 200. Verify the response article has 'title' equal to 'Updated Title' and 'description' equal to 'Updated description'. Verify the slug in the response is unchanged. Retrieve the article by the original slug. Verify the article has the updated values.",
+      "vague": "Verify article update changes article fields and preserves slug",
+      "requirements_file": "data/requirements/nestjs-realworld/requirement_4.json",
+      "requirements_sha256": "42791d171f94c18407bc8ab243ae2b739241ca1b6ca208ba7e114ec3d99e2eea",
+      "fixture": "Create an account and an article with title Original Title and description Original description. PUT Updated Title and Updated description at its slug, then GET using the original slug.",
+      "operation": {
+        "operationId": "UpdateArticle",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/SingleArticleResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/GenericError"
+          }
+        }
+      },
+      "candidates": [
+        {
+          "id": "success",
+          "description": "The measured PUT request returns HTTP 2xx.",
+          "step": "measured"
+        },
+        {
+          "id": "http_200",
+          "description": "The measured PUT response status is HTTP 200.",
+          "step": "measured"
+        },
+        {
+          "id": "http_404",
+          "description": "The measured PUT response status is HTTP 404.",
+          "step": "measured"
+        },
+        {
+          "id": "updated_title",
+          "description": "The PUT response article title equals the submitted new title.",
+          "step": "measured"
+        },
+        {
+          "id": "updated_description",
+          "description": "The PUT response article description equals the submitted new description.",
+          "step": "measured"
+        },
+        {
+          "id": "same_slug",
+          "description": "The PUT response article slug equals the originally created slug.",
+          "step": "measured"
+        },
+        {
+          "id": "stored_updated_values",
+          "description": "The follow-up GET at the original slug returns the submitted new title and description.",
+          "step": "readback"
+        }
+      ],
+      "supported": {
+        "precise": [
+          "success",
+          "http_200",
+          "updated_title",
+          "updated_description",
+          "same_slug",
+          "stored_updated_values"
+        ],
+        "vague": [
+          "same_slug",
+          "stored_updated_values"
+        ]
+      },
+      "mutants": [
+        "upstream-1",
+        "upstream-2",
+        "upstream-3"
+      ],
+      "mutant_indices": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": 5,
+      "method": "delete",
+      "path": "/api/articles/{slug}",
+      "precise": "Create a user (username: 'deleteuser1', email: 'deleteuser1@test.com', password: 'pass123'). Create an article with title 'Article To Delete'. Extract the slug. Verify the article can be retrieved via GET /api/articles/{slug}. Delete the article via DELETE /api/articles/{slug}. Verify response status is 200. Attempt to GET the article by slug again. Verify the response status is 200 with an empty object {} (implementation returns empty object for deleted articles rather than 404).",
+      "vague": "Verify article deletion removes the article from the system",
+      "requirements_file": "data/requirements/nestjs-realworld/requirement_5.json",
+      "requirements_sha256": "419405056e683b9d98632dfbee52da076a34220956ae30dbb561239e4eb273c0",
+      "fixture": "Create an account and an article named Article To Delete. Verify it is initially retrievable. DELETE that article, then GET the same slug.",
+      "operation": {
+        "operationId": "DeleteArticle",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/EmptyOkResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/GenericError"
+          }
+        }
+      },
+      "candidates": [
+        {
+          "id": "success",
+          "description": "The measured DELETE request returns HTTP 2xx.",
+          "step": "measured"
+        },
+        {
+          "id": "http_200",
+          "description": "The measured DELETE response status is HTTP 200.",
+          "step": "measured"
+        },
+        {
+          "id": "http_404",
+          "description": "The measured DELETE response status is HTTP 404.",
+          "step": "measured"
+        },
+        {
+          "id": "readback_http_200",
+          "description": "The follow-up GET response status is HTTP 200.",
+          "step": "readback"
+        },
+        {
+          "id": "readback_empty_object",
+          "description": "The follow-up GET response body is exactly an empty JSON object.",
+          "step": "readback"
+        },
+        {
+          "id": "article_absent",
+          "description": "The follow-up GET no longer returns the originally created article.",
+          "step": "readback"
+        }
+      ],
+      "supported": {
+        "precise": [
+          "success",
+          "http_200",
+          "readback_http_200",
+          "readback_empty_object",
+          "article_absent"
+        ],
+        "vague": [
+          "article_absent"
+        ]
+      },
+      "mutants": [
+        "upstream-1"
+      ],
+      "mutant_indices": [
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "method": "post",
+      "path": "/api/articles/{slug}/comments",
+      "precise": "Create a user (username: 'commentuser1', email: 'commentuser1@test.com', password: 'pass123'). Create an article with title 'Comment Test Article'. Extract the slug. Create a comment on the article via POST /api/articles/{slug}/comments with body 'This is my test comment'. Verify response status is 200. Verify the response article has comments array with length >= 1. GET the comments for the article via GET /api/articles/{slug}/comments. Verify status 200. Verify the comments array contains a comment with body 'This is my test comment'. Verify the comment has an 'id' field that is a number.",
+      "vague": "Verify comment creation adds comment to article and can be retrieved",
+      "requirements_file": "data/requirements/nestjs-realworld/requirement_7.json",
+      "requirements_sha256": "873ff01962789ab8da588e66b9c247a217b0a170e8a11065e9f4ac34666853f4",
+      "fixture": "Create an account and an article named Comment Test Article. POST a comment with body This is my test comment, then GET the comments of the same article.",
+      "operation": {
+        "operationId": "CreateArticleComment",
+        "responses": {
+          "201": {
+            "$ref": "#/components/responses/ArticleWithCommentsResponse"
+          },
+          "200": {
+            "$ref": "#/components/responses/ArticleWithCommentsResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/GenericError"
+          }
+        }
+      },
+      "candidates": [
+        {
+          "id": "success",
+          "description": "The measured POST request returns HTTP 2xx.",
+          "step": "measured"
+        },
+        {
+          "id": "http_200",
+          "description": "The measured POST response status is HTTP 200.",
+          "step": "measured"
+        },
+        {
+          "id": "http_404",
+          "description": "The measured POST response status is HTTP 404.",
+          "step": "measured"
+        },
+        {
+          "id": "comment_returned",
+          "description": "The POST response article contains at least one comment.",
+          "step": "measured"
+        },
+        {
+          "id": "readback_http_200",
+          "description": "The follow-up GET of comments returns HTTP 200.",
+          "step": "readback"
+        },
+        {
+          "id": "comment_body_matches",
+          "description": "The follow-up GET contains a comment with the submitted body.",
+          "step": "readback"
+        },
+        {
+          "id": "comment_id_numeric",
+          "description": "The retrieved comment with the submitted body has a numeric ID.",
+          "step": "readback"
+        }
+      ],
+      "supported": {
+        "precise": [
+          "success",
+          "http_200",
+          "comment_returned",
+          "readback_http_200",
+          "comment_body_matches",
+          "comment_id_numeric"
+        ],
+        "vague": [
+          "comment_body_matches"
+        ]
+      },
+      "mutants": [
+        "upstream-1",
+        "upstream-2"
+      ],
+      "mutant_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 8,
+      "method": "delete",
+      "path": "/api/articles/{slug}/comments/{id}",
+      "precise": "Create a user (username: 'delcommentuser1', email: 'delcommentuser1@test.com', password: 'pass123'). Create an article with title 'Delete Comment Test'. Extract the slug. Create a comment with body 'Comment to delete'. Extract the comment id from the response. Verify the article has 1 comment. Delete the comment via DELETE /api/articles/{slug}/comments/{id}. Verify response status is 200. GET the article's comments. Verify the comments array is empty or does not contain the deleted comment body.",
+      "vague": "Verify comment deletion removes comment from article comments list",
+      "requirements_file": "data/requirements/nestjs-realworld/requirement_8.json",
+      "requirements_sha256": "2eec23ad367126bedb32819cc4a9e5ca4c9c44bec41d77162fa9111a87230304",
+      "fixture": "Create an account, a fresh article and one comment with body Comment to delete. Record the comment ID, DELETE it, then GET the comments of that article.",
+      "operation": {
+        "operationId": "DeleteArticleComment",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/ArticleWithCommentsResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/GenericError"
+          }
+        }
+      },
+      "candidates": [
+        {
+          "id": "success",
+          "description": "The measured DELETE request returns HTTP 2xx.",
+          "step": "measured"
+        },
+        {
+          "id": "http_200",
+          "description": "The measured DELETE response status is HTTP 200.",
+          "step": "measured"
+        },
+        {
+          "id": "http_404",
+          "description": "The measured DELETE response status is HTTP 404.",
+          "step": "measured"
+        },
+        {
+          "id": "readback_http_200",
+          "description": "The follow-up GET of comments returns HTTP 200.",
+          "step": "readback"
+        },
+        {
+          "id": "comment_id_absent",
+          "description": "The follow-up GET contains no comment with the deleted ID.",
+          "step": "readback"
+        },
+        {
+          "id": "comment_body_absent",
+          "description": "The follow-up GET contains no comment with the submitted body Comment to delete.",
+          "step": "readback"
+        },
+        {
+          "id": "comments_empty",
+          "description": "The follow-up GET comments array is empty.",
+          "step": "readback"
+        }
+      ],
+      "supported": {
+        "precise": [
+          "success",
+          "http_200",
+          "comment_id_absent",
+          "comment_body_absent"
+        ],
+        "vague": [
+          "comment_id_absent",
+          "comment_body_absent"
+        ]
+      },
+      "mutants": [
+        "upstream-1",
+        "upstream-2"
+      ],
+      "mutant_indices": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 12,
+      "method": "get",
+      "path": "/api/articles",
+      "precise": "Create a user. Create article1 with title 'First Tagged Article' and tagList ['javascript', 'testing']. Create article2 with title 'Second Tagged Article' and tagList ['python', 'testing']. Create article3 with title 'No Match Article' and tagList ['ruby']. GET /api/articles?tag=javascript. Verify articlesCount is 1 and articles array contains only 'First Tagged Article'. GET /api/articles?tag=testing. Verify articlesCount is 2 and articles array contains both 'First Tagged Article' and 'Second Tagged Article'. GET /api/articles?tag=nonexistent. Verify articlesCount is 0.",
+      "vague": "Verify article filtering by tag works correctly",
+      "requirements_file": "data/requirements/nestjs-realworld/requirement_12.json",
+      "requirements_sha256": "fa434e2a6014c89dde7c7dc7b4fa8708bfbf080c7fd05291ad71b6152fa8484b",
+      "fixture": "Create one author and three articles: First Tagged Article (javascript, testing), Second Tagged Article (python, testing), and No Match Article (ruby). GET the article list separately with tags javascript, testing, and nonexistent. The measured GET is javascript.",
+      "operation": {
+        "operationId": "GetArticles",
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/MultipleArticlesResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/GenericError"
+          }
+        }
+      },
+      "candidates": [
+        {
+          "id": "success",
+          "description": "The measured GET request returns HTTP 2xx.",
+          "step": "measured"
+        },
+        {
+          "id": "http_200",
+          "description": "The measured GET response status is HTTP 200.",
+          "step": "measured"
+        },
+        {
+          "id": "http_404",
+          "description": "The measured GET response status is HTTP 404.",
+          "step": "measured"
+        },
+        {
+          "id": "single_tag_count",
+          "description": "The javascript-tag query reports articlesCount equal to one.",
+          "step": "measured"
+        },
+        {
+          "id": "single_tag_members",
+          "description": "The javascript-tag query contains exactly First Tagged Article.",
+          "step": "measured"
+        },
+        {
+          "id": "shared_tag_count",
+          "description": "The testing-tag query reports articlesCount equal to two.",
+          "step": "shared-tag"
+        },
+        {
+          "id": "shared_tag_members",
+          "description": "The testing-tag query contains exactly First Tagged Article and Second Tagged Article.",
+          "step": "shared-tag"
+        },
+        {
+          "id": "unknown_tag_count",
+          "description": "The nonexistent-tag query reports articlesCount equal to zero.",
+          "step": "unknown-tag"
+        },
+        {
+          "id": "unknown_tag_empty",
+          "description": "The nonexistent-tag query has no article in its returned list.",
+          "step": "unknown-tag"
+        }
+      ],
+      "supported": {
+        "precise": [
+          "single_tag_count",
+          "single_tag_members",
+          "shared_tag_count",
+          "shared_tag_members",
+          "unknown_tag_count"
+        ],
+        "vague": [
+          "single_tag_members",
+          "shared_tag_members",
+          "unknown_tag_empty"
+        ]
+      },
+      "mutants": [
+        "upstream-1",
+        "upstream-2"
+      ],
+      "mutant_indices": [
+        0,
+        1
+      ]
+    }
+  ],
+  "spec_file": "services/nestjs-realworld/spec.json",
+  "spec_sha256": "60f289dd20f6906193d52033ae9fda880d0c6664586338fae07c39dd5bacab89"
+}

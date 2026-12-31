@@ -51,8 +51,12 @@ def fraction(row, numerator, denominator):
     return f'{row[numerator]}/{row[denominator]}'
 
 
-def score():
-    root = Path(mkdtemp(prefix='defense-score-'))
+def score(output=None):
+    if output is None:
+        root = Path(mkdtemp(prefix='defense-score-'))
+    else:
+        root = output.resolve()
+        root.mkdir(parents=True)
     synthetic = root / 'controlled'
     api = root / 'fastapi'
     threshold = recompute('replication-controlled-pilot.zip', 'study.py',
@@ -185,9 +189,15 @@ def live():
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('mode', choices=('score', 'live'))
-    mode = cli.parse_args().mode
+    cli.add_argument('--output', type=Path, help='New replay directory for score mode')
+    args = cli.parse_args()
+    if args.mode == 'live' and args.output is not None:
+        cli.error('--output is only supported in score mode')
     try:
-        {'score': score, 'live': live}[mode]()
+        if args.mode == 'score':
+            score(args.output)
+        else:
+            live()
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         if isinstance(error, subprocess.CalledProcessError) and error.stderr:
             print(error.stderr.strip(), file=sys.stderr)

@@ -1,0 +1,26 @@
+{
+  "service": "PocketBase",
+  "version": "0.25.9",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "source_release": "https://github.com/pocketbase/pocketbase/releases/tag/v0.25.9",
+  "binary_sha256": "6c58d9ee2bd2bb0915bd3a54540ac3c76b30d985541f323353e42c341a0f5202",
+  "migration_sha256": "82f2f008312bb4dd5cc7c5e3a9a484ad2c043879328c39bb77b84defadd62702",
+  "protocol_sha256": "2e97258bbd0eb119e07d25a539ab724c9791776668fe52254f7d63a62f881cdf",
+  "observation_sha256": "d9c9347379966e97e65a2eac74697014ecde7de9dbfa052b5f0939588fe0fd08",
+  "repetitions_per_case": 2,
+  "reference_cases": 4,
+  "functional_mutants": 8,
+  "hook_sha256": {
+    "create-wrong-title": "4632cb8dd532b74835994c325c79116a3614a92ef7aecdc740319e36916fd70e",
+    "create-wrong-category": "1bbf127c856fce2b55819b9bed84b207de439c38fc14c5627cdecd2d3fb66295",
+    "view-wrong-title": "b90e0f436b67e3bdaae3b669a28d8305297b2874b63f780d8badaf83ddd3162f",
+    "view-wrong-category": "9deb63195d271410e3c6b7ed4f57fd0af67a06fa6e18c8910632a6460fda106a",
+    "update-ignores-title": "093c65a315152c552b67a4df11bd7a1bcc5b8b402573f0d21d00d7f31e152c02",
+    "update-changes-category": "1b7a31b51de0572ca6aae663679d6b2f7a1c046e16b6b746ac5a2fd4bd6976a2",
+    "delete-leaves-record": "c1c503aaefe2d23de7bfb8a2b3f5f91a55099f73fd51df4d454f8bdb758f9912",
+    "delete-rejects-record": "07812eb5d67d735e663c6d1cbc70309c5bcccaada3c81d2ef0286a79b526b92b"
+  },
+  "fixture_isolation": "Fresh PocketBase SQLite data directory for each execution. Loopback HTTP only.",
+  "initialization": "A temporary test account disables the first-run browser installer. Catalog requests are unauthenticated.",
+  "retained_fields": "Status code, body emptiness, and catalog id/title/category when present."
+}

@@ -1,0 +1,84 @@
+{
+  "service": "PocketBase catalog records",
+  "source": "https://github.com/pocketbase/pocketbase/releases/tag/v0.25.9",
+  "source_revision": "v0.25.9",
+  "selection": "A small purposive check outside RESTestBench. Use one successful scenario for each of the native records create, view, update, and delete operations, in that order. Each scenario has a fixed seed fixture and two injected functional faults. Keep the original lexical rule implementation and apply it only to assertion IDs with matching semantics.",
+  "pairs": [
+    {
+      "id": 1,
+      "method": "post",
+      "path": "/api/collections/catalog/records",
+      "operation": {"operationId": "createRecord", "responses": {"200": {"content": {"application/json": {"schema": {"type": "object", "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "category": {"type": "string"}}}}}}, "400": {"description": "Validation failure"}}},
+      "fixture": "Submit a new catalog record with the fixed identifier catalognew00001, title Drafting Pen, and category stationery. Inspect the create response.",
+      "precise": "Creating the catalog record must return HTTP 200. The response must contain the supplied record ID and must echo the submitted title and category.",
+      "vague": "Creating a catalog record should succeed and its basic information should be returned.",
+      "candidates": [
+        {"id": "http_200", "description": "The create response status is exactly HTTP 200."},
+        {"id": "success", "description": "The primary response status is any HTTP 2xx."},
+        {"id": "same_id", "description": "The create response ID equals the submitted record ID."},
+        {"id": "submitted_title", "description": "The create response title equals the submitted title."},
+        {"id": "submitted_category", "description": "The create response category equals the submitted category."},
+        {"id": "http_400", "description": "The create response status is exactly HTTP 400."}
+      ],
+      "supported": {"precise": ["http_200", "success", "same_id", "submitted_title", "submitted_category"], "vague": ["success"]},
+      "mutants": ["create-wrong-title", "create-wrong-category"]
+    },
+    {
+      "id": 2,
+      "method": "get",
+      "path": "/api/collections/catalog/records/{id}",
+      "operation": {"operationId": "getRecord", "responses": {"200": {"content": {"application/json": {"schema": {"type": "object", "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "category": {"type": "string"}}}}}}, "404": {"description": "Record not found"}}},
+      "fixture": "Retrieve the known catalog record catalogold00001. Its seeded title is Graph Book and its seeded category is books. Inspect the retrieved record.",
+      "precise": "Retrieving the known catalog record must return HTTP 200. The response must identify that record and report its stored title and category unchanged.",
+      "vague": "Retrieving a catalog record should show that record's information.",
+      "candidates": [
+        {"id": "http_200", "description": "The view response status is exactly HTTP 200."},
+        {"id": "success", "description": "The primary response status is any HTTP 2xx."},
+        {"id": "same_id", "description": "The view response ID equals the requested record ID."},
+        {"id": "same_title", "description": "The view response title equals the stored title of the fixture record."},
+        {"id": "same_category", "description": "The view response category equals the stored category of the fixture record."},
+        {"id": "http_404", "description": "The view response status is exactly HTTP 404."}
+      ],
+      "supported": {"precise": ["http_200", "success", "same_id", "same_title", "same_category"], "vague": ["success", "same_id"]},
+      "mutants": ["view-wrong-title", "view-wrong-category"]
+    },
+    {
+      "id": 3,
+      "method": "patch",
+      "path": "/api/collections/catalog/records/{id}",
+      "operation": {"operationId": "updateRecord", "responses": {"200": {"content": {"application/json": {"schema": {"type": "object", "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "category": {"type": "string"}}}}}}, "400": {"description": "Validation failure"}, "404": {"description": "Record not found"}}},
+      "fixture": "Use PATCH to change catalogold00001 from Graph Book to Spiral Book, omitting category from the request. Retrieve the same record with GET afterward.",
+      "precise": "Changing only the title must return HTTP 200. The PATCH response must contain the new title. A later GET must show that the new title is stored and that the original category remains unchanged.",
+      "vague": "A requested catalog title change should succeed and be visible when the record is retrieved again.",
+      "candidates": [
+        {"id": "http_200", "description": "The PATCH status is exactly HTTP 200."},
+        {"id": "success", "description": "The primary response status is any HTTP 2xx."},
+        {"id": "updated_title", "description": "The PATCH response title equals the new title."},
+        {"id": "stored_title", "description": "The subsequent GET returns the new title."},
+        {"id": "stored_category", "description": "The subsequent GET returns the previous category unchanged."},
+        {"id": "http_400", "description": "The PATCH response status is exactly HTTP 400."}
+      ],
+      "supported": {"precise": ["http_200", "success", "updated_title", "stored_title", "stored_category"], "vague": ["success", "stored_title"]},
+      "mutants": ["update-ignores-title", "update-changes-category"]
+    },
+    {
+      "id": 4,
+      "method": "delete",
+      "path": "/api/collections/catalog/records/{id}",
+      "operation": {"operationId": "deleteRecord", "responses": {"204": {"description": "Record deleted, no content"}, "400": {"description": "Deletion failure"}, "404": {"description": "Record not found"}}},
+      "fixture": "Delete the existing catalog record catalogold00001. Then request the same record with GET to check whether it remains available.",
+      "precise": "Deleting the existing catalog record must return HTTP 204 with an empty response body. A subsequent GET for the deleted identifier must return HTTP 404.",
+      "vague": "A catalog record should no longer be available after successful deletion.",
+      "candidates": [
+        {"id": "http_204", "description": "The DELETE response status is exactly HTTP 204."},
+        {"id": "success", "description": "The primary response status is any HTTP 2xx."},
+        {"id": "response_empty", "description": "The DELETE response contains no body."},
+        {"id": "followup_http_404", "description": "The subsequent GET response status is exactly HTTP 404."},
+        {"id": "record_absent", "description": "The subsequent GET no longer retrieves the deleted catalog record."},
+        {"id": "denied", "description": "The DELETE response is a client-side rejection in the HTTP 4xx class."}
+      ],
+      "supported": {"precise": ["http_204", "success", "response_empty", "followup_http_404", "record_absent"], "vague": ["success", "record_absent"]},
+      "mutants": ["delete-leaves-record", "delete-rejects-record"]
+    }
+  ]
+}
